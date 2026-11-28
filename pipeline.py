@@ -309,7 +309,7 @@ def run(log=print, force=False, prev=None, extra=None):
             t0 = time.time(); box = {}
             try: name, mod = source_handle(m)
             except Exception as e: name = (m.get("id") if isinstance(m, dict) else m.split(":")[-1].split(".")[-1]); status[name] = {"ok": False, "error": "โหลดแหล่งไม่ได้: " + str(e)[:160]}; log(f"source {name} cannot load: {e}"); continue
-            meta = getattr(mod, "META", None) or {}; nm = meta.get("name") or name
+            meta = getattr(mod, "META", None) or {}; nm = meta.get("name") or name; log(f"source {name}: start")
             def work(mod=mod, box=box):
                 try: box["r"] = mod.fetch()
                 except Exception as e: box["e"] = e
@@ -319,7 +319,7 @@ def run(log=print, force=False, prev=None, extra=None):
             elif "e" in box: status[name] = {"ok": False, "name": nm, "error": str(box["e"])[:200]}; log(f"source {name} failed: {box['e']}")
             else:
                 r, rep = validate.clean(box["r"], name)           # กันข้อมูลผิดรูปแบบ (โดยเฉพาะจากแหล่งที่เพิ่มทีหลัง) พร้อมรายงานเหตุผล ไม่หายเงียบ
-                raw += r; status[name] = {"ok": True, "name": nm, "programs": len(r), "seconds": round(time.time() - t0, 1)}
+                raw += r; status[name] = {"ok": True, "name": nm, "programs": len(r), "seconds": round(time.time() - t0, 1)}; log(f"source {name}: {len(r)} programs in {time.time() - t0:.0f}s")
                 if rep["rejected"] or rep["departures_rejected"]: status[name]["validation"] = {k: rep[k] for k in ("programs_in", "rejected", "departures_rejected", "reasons", "examples")}; log(f"source {name}: validation rejected {rep['rejected']} programs, {rep['departures_rejected']} departures")
                 if r and len(r) < 0.5 * max(1, rep["programs_in"]): status[name]["ok"] = False; status[name]["error"] = f"ข้อมูลไม่ผ่านตรวจ {rep['rejected']}/{rep['programs_in']} โปรแกรม"
     finally:

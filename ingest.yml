@@ -1,0 +1,30 @@
+# ดึงข้อมูลทัวร์ทุก 20 นาทีแล้วเขียนเข้า Supabase  (ตั้งค่า Secrets: SUPABASE_URL, SUPABASE_SERVICE_KEY)
+# หมายเหตุโควตา: repo สาธารณะใช้ฟรีไม่จำกัด · repo ส่วนตัวฟรี 2,000 นาที/เดือน (รอบละ ~3 นาที → ควรปรับ cron เป็นรายชั่วโมง)
+name: ingest
+on:
+  schedule: [{cron: "*/20 * * * *"}]
+  workflow_dispatch:
+    inputs:
+      fresh: {description: "1 = ดึงหน้ารายการใหม่ทันทีและให้แคชรายละเอียดอายุ ≤30 นาที (ปุ่ม Update)", required: false, default: "0"}
+concurrency: {group: ingest, cancel-in-progress: false}
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/cache@v4            # แคชหน้ารายละเอียดข้ามรอบ (ลดจำนวนคำขอไปยังเว็บต้นทาง)
+        with:
+          path: cache
+          key: tf-cache-${{ github.run_id }}
+          restore-keys: tf-cache-
+      - run: python ingest/run_ingest.py
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          INGEST_INTERVAL_MIN: "20"
+          SOURCE_BUDGET: "240"          # วินาทีต่อแหล่ง: แหล่งที่ช้าเกินถูกข้าม ไม่ให้ทั้งรอบเกินเวลา
+          FIRE_HTTP_TIMEOUT: "20"
+          FORCE_FRESH: ${{ inputs.fresh || '0' }}
