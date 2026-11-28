@@ -81,6 +81,8 @@ def parse_detail(h):
     d["hotels"] = list(dict.fromkeys(x.strip()[:80] for x in hot))[:8]
     mm = re.search(r"(?:ทัวร์ \S+ \d+ วัน \d+ คืน.*?)(Thai \S+|การบินไทย|[A-Z][A-Za-z ]+Airlines?|[A-Z][A-Za-z ]+Air\b)", d["title"])
     d["airline"] = mm.group(1) if mm else None
+    try: from . import common as _C; d["image"] = _C.og_image(h)
+    except Exception: d["image"] = None
     return d
 
 def fetch(max_pages=40, details=True):

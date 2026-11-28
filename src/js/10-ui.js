@@ -30,7 +30,7 @@
     const dp = V.dparts(next.start), seat = V.seat(next), fav = TF.fav.has(p.key), inC = TF.cmp.has(p.key);
     return `<article class="row" data-k="${esc(p.key)}">
       <a class="dt" href="${V.href.dep(p.key, next.start)}" title="ดูรอบ ${esc(u.dfull(next.start))}"><b>${dp.d} ${dp.m}</b><span>${dp.wd}. · อีก ${next.days_left} วัน</span></a>
-      <div class="bd"><div class="kick"><b>${esc(p.country)}</b>${p.destination && p.destination !== p.country ? `<span>${esc(p.destination)}</span>` : ""}<span>${esc(p.source)}</span></div>
+      <div class="bd">${p.thumb ? `<a class="thm" href="${V.href.tour(p.key)}" tabindex="-1" aria-hidden="true"><img src="${esc(p.thumb)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></a>` : ""}<div class="kick"><b>${esc(p.country)}</b>${p.destination && p.destination !== p.country ? `<span>${esc(p.destination)}</span>` : ""}<span>${esc(p.source)}</span></div>
         <h3 class="ti"><a href="${V.href.tour(p.key)}">${esc(p.title || p.code || p.id)}</a></h3>
         <div class="meta">${p.days ? `<span>${p.days} วัน${p.nights ? " " + p.nights + " คืน" : ""}</span>` : ""}${p._air || p.airline ? `<span>${esc(p._air || p.airline)}${p.direct ? " · บินตรง" : ""}</span>` : p.direct ? "<span>บินตรง</span>" : ""}${p.no_shop ? "<span>ไม่ลงร้าน</span>" : ""}${p.code ? `<span class="mono">${esc(p.code)}</span>` : ""}</div>
         <div class="marks">${V.marks(ds)}</div>${o.noTicks ? "" : V.ticks(p)}</div>
@@ -82,7 +82,7 @@
   V.footer = function () {
     u.$("#foot").innerHTML = `<div class="wrap g"><div><h4>TOUR FIRE</h4><p>ที่รวมรอบเดินทางทัวร์ที่ใกล้ออกเดินทางและราคาลดจากหลายเว็บ เพื่อเปรียบเทียบก่อนตัดสินใจ — ไม่ใช่ผู้จำหน่ายทัวร์ ไม่รับจองในระบบ</p></div>
       <div><h4>เมนู</h4><a href="#tours">ค้นหาทัวร์</a><a href="#deals">Deal</a><a href="#calendar">ปฏิทิน</a><a href="#compare">เปรียบเทียบ</a></div>
-      <div><h4>ข้อมูล</h4><a href="#sources">แหล่งข้อมูลและคุณภาพ</a><button class="lnk" data-modal="rank">เกณฑ์จัดอันดับ</button><button class="lnk" data-modal="update">การอัปเดตล่าสุด</button></div>
+      <div><h4>ข้อมูล</h4><a href="#sources">แหล่งข้อมูลและคุณภาพ</a><a href="#admin">สำหรับผู้ดูแล</a><button class="lnk" data-modal="rank">เกณฑ์จัดอันดับ</button><button class="lnk" data-modal="update">การอัปเดตล่าสุด</button></div>
       <div><h4>ข้อควรรู้</h4><p>ราคา ที่นั่ง และเงื่อนไขอาจเปลี่ยนได้ทุกเมื่อ โปรดยืนยันกับผู้จัดทัวร์ก่อนจอง ราคาเป็นราคาต่อท่าน (ผู้ใหญ่) ตามที่เว็บต้นทางแสดง</p></div></div>`;
   };
   V.tray = function () {

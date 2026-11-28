@@ -98,3 +98,22 @@ def robots_allowed(url, agent="FireTourAggregator"):
         _robots[p.netloc] = rp
     if rp is False: return None
     return rp.can_fetch(agent, url)
+
+
+_IMG_BAD = ("logo", "favicon", "placeholder", "default", "country-image", "/gen/", "no-image", "noimage", "blank")
+def og_image(html):
+    """รูปปกของโปรแกรมจากหน้ารายละเอียด (og:image) — คืน URL https เท่านั้น; ไม่ใช่รูปโลโก้/รูปประเทศทั่วไป/ค่าเริ่มต้น; ไม่พบ = None (ไม่เดา ไม่แต่ง)"""
+    import html as _h
+    m = re.search(r'<meta[^>]+property=["\']og:image["\'][^>]*content=["\']([^"\']+)', html) or re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]*property=["\']og:image["\']', html)
+    if not m: return None
+    u = _h.unescape(m.group(1)).strip()
+    if not u.startswith("https://") or len(u) > 500 or any(b in u.lower() for b in _IMG_BAD): return None
+    return u
+
+def thumb_url(u):
+    """ตัวย่อรูปสำหรับรายการ เฉพาะโฮสต์ที่ปรับขนาดได้จริง (ทดสอบแล้ว): Next Trip (Cloudflare Images) และ Tourwow; ที่อื่นคืน None (ไม่ย่อ → ไม่แสดงในรายการ เพื่อไม่ให้โหลดหนัก) ยกเว้นไฟล์เล็กอยู่แล้ว"""
+    if not u: return None
+    if "imagedelivery.net" in u and u.endswith("/public"): return u[:-len("public")] + "w=480,q=60,f=auto"
+    if "tourwow-pools-for-chatbot.vercel.app/api/v3/img" in u: return u + ("&" if "?" in u else "?") + "w=480"
+    if "travelzeed.com/images/tour/" in u: return u        # ~150 KB
+    return None

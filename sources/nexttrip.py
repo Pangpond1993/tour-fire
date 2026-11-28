@@ -36,7 +36,7 @@ def detail(h, path):
         now = C.num(price); left = int(n) if n else (0 if st == "เต็ม" else 99)
         deps.append({"start": s.isoformat(), "end": e.isoformat(), "adult": now, "adult_old": normal if normal and normal > now else None,
                      "seat": C.seat_class(left), "seats_left": left, "fire": bool(normal and normal > now)})
-    d["departures"] = deps
+    d["departures"] = deps; d["image"] = C.og_image(h)
     return d
 
 def fetch():

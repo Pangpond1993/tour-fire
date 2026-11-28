@@ -93,7 +93,10 @@ def normalize(raw, today):
                 "country": country, "region": region_of(country), "destination": (clean_country(p.get("destination") or p.get("dest_list") or "") if (p.get("destination") or p.get("dest_list")) else ""), "code": p.get("code"),
                 "days": p.get("days"), "nights": p.get("nights"), "airline": p.get("airline"), "direct": bool(p.get("direct")),
                 "no_shop": bool(p.get("no_shop")), "highlights": p.get("highlights", ""), "perks": p.get("perks", ""),
-                "hotels": p.get("hotels") or ([p["hotel_note"]] if p.get("hotel_note") else []), "max_discount": p.get("max_discount", 0)}
+                "image": (p.get("image") if str(p.get("image") or "").startswith("https://") else None), "thumb": None, "hotels": p.get("hotels") or ([p["hotel_note"]] if p.get("hotel_note") else []), "max_discount": p.get("max_discount", 0)}
+        if prog["image"]:
+            try: from sources import common as _C; prog["thumb"] = _C.thumb_url(prog["image"])
+            except Exception: pass
         ds = []
         for d in p.get("departures", []):
             stats["departures_raw"] += 1

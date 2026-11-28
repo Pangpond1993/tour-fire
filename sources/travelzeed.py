@@ -46,7 +46,7 @@ def detail(h):
         s, e = C.th_date(d1, m1, y1), C.th_date(d2, m2, y2)
         deps.append({"start": s.isoformat(), "end": e.isoformat(), "adult": now, "adult_old": old if old and old > now else None,
                      "seat": "full" if st == "เต็ม" else "available", "fire": bool(old and old > now)})
-    d["departures"] = deps
+    d["departures"] = deps; d["image"] = C.og_image(h)
     return d
 
 def fetch():

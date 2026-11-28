@@ -1,0 +1,1396 @@
+<!doctype html>
+<html lang="th" data-shell="supabase">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TOUR FIRE — รอบเดินทางทัวร์ที่ใกล้ออกและราคาลด เทียบจากหลายเว็บ</title>
+<meta name="description" content="รวมรอบเดินทางและราคาทัวร์ไฟไหม้จากหลายเว็บ เทียบราคา ตรวจที่มา แล้วไปจองกับผู้จัดโดยตรง">
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Noto+Serif+Thai:wght@500;600;700&display=swap">
+<style>
+/* TOUR FIRE design tokens — ดูเหตุผลใน docs/DESIGN.md */
+:root{
+ --paper:#F4F5F3;--surface:#FFFFFF;--ink:#10181F;--ink-2:#3C4852;--mute:#5D6972;--rule:#CDD2D5;--rule-soft:#E3E6E8;--hover:#ECEEEC;
+ --board:#0E1317;--board-rule:#25303A;--board-ink:#E9EDEF;--board-mute:#8A98A3;--amber:#F4B63F;
+ --fire:#C5330F;--marine:#1E5266;--ok:#1B7F4B;--warn:#9A6200;--bad:#B3261E;
+ --serif:"Noto Serif Thai","Noto Serif",Georgia,serif;--sans:"IBM Plex Sans Thai","Noto Sans Thai",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+ --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:72px;--gutter:24px;--max:1200px;--r:2px;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0C1115;--surface:#141C22;--ink:#E8EDF0;--ink-2:#BFCBD3;--mute:#8C9BA6;--rule:#2A3640;--rule-soft:#1E2831;--hover:#18222A;--board:#06090B;--fire:#FF7048;--marine:#6FB7CE;--ok:#4CC38A;--warn:#E8B04A;--bad:#FF8A80;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0C1115;--surface:#141C22;--ink:#E8EDF0;--ink-2:#BFCBD3;--mute:#8C9BA6;--rule:#2A3640;--rule-soft:#1E2831;--hover:#18222A;--board:#06090B;--fire:#FF7048;--marine:#6FB7CE;--ok:#4CC38A;--warn:#E8B04A;--bad:#FF8A80;color-scheme:dark}
+@media(max-width:700px){:root{--gutter:16px}}
+
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 15px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}
+:focus-visible{outline:2px solid var(--marine);outline-offset:2px}
+::selection{background:var(--amber);color:#10181F}
+.wrap{max-width:calc(var(--max) + 2*var(--gutter));margin:0 auto;padding-inline:max(var(--gutter),env(safe-area-inset-left,0px)) max(var(--gutter),env(safe-area-inset-right,0px))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.serif{font-family:var(--serif)}
+.mute{color:var(--mute)}.nowrap{white-space:nowrap}
+/* type */
+h1,h2,h3,h4,p{margin:0}
+.h1{font:600 clamp(30px,4.6vw,42px)/1.25 var(--serif);letter-spacing:0;text-wrap:balance}
+.h2{font:600 clamp(22px,2.6vw,28px)/1.3 var(--serif);text-wrap:balance}
+.h3{font:600 19px/1.4 var(--serif)}
+.label{font:500 12px/1.4 var(--sans);color:var(--mute);letter-spacing:.04em;text-transform:uppercase}
+.lede{font-size:17px;color:var(--ink-2);max-width:56ch}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;font-weight:500}
+/* rules & sections */
+.sec{padding-block:var(--s8) 0}.sec:last-of-type{padding-bottom:var(--s8)}
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s4);border-top:2px solid var(--ink);padding-top:var(--s3);margin-bottom:var(--s5)}
+.sec-h .label{color:var(--ink)}
+.rule{border:0;border-top:1px solid var(--rule);margin:0}
+/* links & buttons */
+.lnk{background:none;border:0;padding:0;color:var(--marine);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;font-weight:500}
+.lnk:hover{text-decoration-thickness:2px}
+.btn{display:inline-flex;align-items:center;gap:var(--s2);border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:var(--r);padding:9px 16px;font-weight:500;font-size:14px;text-decoration:none;line-height:1.3;white-space:nowrap}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.pri{background:var(--ink);color:var(--paper)}.btn.pri:hover{background:var(--marine);border-color:var(--marine);color:#fff}
+.btn.sm{padding:6px 11px;font-size:13px}.btn[disabled]{opacity:.45;cursor:not-allowed}.btn[disabled]:hover{background:transparent;color:var(--ink)}
+.btn.on{background:var(--ink);color:var(--paper)}
+.ib{display:inline-grid;place-items:center;width:36px;height:36px;border:0;background:transparent;border-radius:var(--r);color:var(--ink)}.ib:hover{background:var(--hover)}.ib.on{color:var(--fire)}
+.ic{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:square;stroke-linejoin:miter}
+.ic.fill{fill:currentColor}
+/* form */
+.field{display:flex;flex-direction:column;gap:2px;min-width:0}
+.field>label{font:500 12px/1.4 var(--sans);color:var(--mute)}
+.field input,.field select{border:0;border-bottom:1px solid var(--rule);background:transparent;padding:6px 0;border-radius:0;min-width:0;width:100%;outline:0;font-size:16px}
+.field input:focus,.field select:focus{border-bottom-color:var(--ink);box-shadow:0 1px 0 var(--ink)}
+.sel{border:1px solid var(--rule);background:var(--surface);border-radius:var(--r);padding:7px 10px;font-size:14px}
+.chk{display:flex;align-items:center;gap:var(--s2);padding:3px 0;font-size:14px;cursor:pointer}
+.chk input{appearance:none;width:15px;height:15px;border:1.5px solid var(--ink-2);border-radius:var(--r);background:var(--surface);flex:none;display:grid;place-items:center;margin:0}
+.chk input:checked{background:var(--ink);border-color:var(--ink)}.chk input:checked::after{content:"";width:7px;height:4px;border:2px solid var(--paper);border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.chk .n{margin-left:auto;font:400 12px var(--mono);color:var(--mute)}.chk.z{opacity:.4}
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font:500 12px/1.4 var(--sans);color:var(--mute);text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--ink);white-space:nowrap}
+td{padding:11px 12px 11px 0;border-bottom:1px solid var(--rule-soft);vertical-align:top}
+td.r,th.r{text-align:right;padding-right:0}
+.tw{overflow-x:auto}
+/* markers (ไม่ใช้แคปซูล) */
+.mk{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink-2);white-space:nowrap}
+.mk::before{content:"";width:7px;height:7px;background:var(--mute);flex:none}
+.mk.fire::before{background:var(--fire)}.mk.fire{color:var(--fire);font-weight:600}.mk.ok::before{background:var(--ok)}.mk.warn::before{background:var(--amber)}.mk.bad::before{background:var(--bad)}.mk.info::before{background:var(--marine)}
+.tag{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rule);padding:2px 4px 2px 9px;font-size:13px;border-radius:var(--r)}.tag button{border:0;background:none;padding:2px;display:grid;place-items:center;color:var(--mute)}.tag button:hover{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* ---------- masthead ---------- */
+.mast{border-bottom:1px solid var(--rule);background:var(--paper);position:sticky;top:0;z-index:40}
+.mast .in{display:flex;align-items:center;gap:var(--s5);min-height:60px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 17px/1 var(--sans);letter-spacing:.06em;white-space:nowrap}
+.brand svg{width:22px;height:22px}
+.nav{display:flex;gap:var(--s5);margin-left:var(--s4)}
+.nav a{text-decoration:none;font-size:14.5px;color:var(--ink-2);padding:20px 0 17px;border-bottom:3px solid transparent;white-space:nowrap}
+.nav a:hover{color:var(--ink)}.nav a[aria-current="page"]{color:var(--ink);font-weight:600;border-bottom-color:var(--fire)}
+.nav sup{font:500 11px var(--mono);color:var(--fire);margin-left:3px}
+.mast .sp{flex:1}.mast .tools{display:flex;align-items:center;gap:var(--s2)}
+.upd-btn{display:inline-flex;align-items:center;gap:7px;border:0;background:none;font:500 14px var(--sans);padding:8px 6px;color:var(--ink)}.upd-btn:hover:not(:disabled){text-decoration:underline;text-underline-offset:3px}
+.upd-btn:disabled{color:var(--mute);cursor:not-allowed}.upd-btn.busy .ic{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.live-btn{display:inline-flex;align-items:center;gap:8px;border:0;background:none;font:400 13px var(--sans);color:var(--ink-2);padding:8px 6px;white-space:nowrap}
+.dot{width:8px;height:8px;background:var(--mute);flex:none}.dot.live{background:var(--ok);animation:blink 2.4s infinite}.dot.cached{background:var(--amber)}.dot.snapshot{background:var(--marine)}.dot.offline{background:var(--bad)}.dot.connecting{background:var(--amber);animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.35}}
+.pop{position:absolute;right:0;top:calc(100% + 6px);width:min(380px,92vw);background:var(--surface);border:1px solid var(--ink);padding:var(--s4);display:none;z-index:60}.pop.on{display:block}
+.pop h4{font:600 14px var(--sans);margin-bottom:6px}.pop p{font-size:13px;color:var(--ink-2);margin:6px 0}
+.kv{display:flex;justify-content:space-between;gap:var(--s3);padding:5px 0;border-top:1px solid var(--rule-soft);font-size:13px}.kv:first-of-type{border-top:0}.kv span:last-child{color:var(--mute);text-align:right}
+.menu-btn{display:none}
+/* ---------- board (ป้ายขาออก) ---------- */
+.board{background:var(--board);color:var(--board-ink);padding:var(--s4) var(--s5) var(--s3)}
+.board-h{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);padding-bottom:var(--s3);border-bottom:1px solid var(--amber)}
+.board-h b{font:500 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--amber)}.board-h span{font:400 12px var(--mono);color:var(--board-mute)}
+.brow{display:grid;grid-template-columns:78px minmax(0,1fr) 58px 92px;gap:var(--s3);align-items:baseline;padding:11px 0;border-bottom:1px solid var(--board-rule);text-decoration:none;color:inherit}
+.brow:hover{background:#151D23}.brow.flash{animation:flash .9s}@keyframes flash{0%,60%{background:#3A2E0F}100%{background:transparent}}
+.brow .d{font:500 15px var(--mono);color:var(--amber)}.brow .d small{display:block;font:400 11px var(--sans);color:var(--board-mute)}
+.brow .t{font-size:14.5px;line-height:1.4;min-width:0}.brow .t small{display:block;font-size:12px;color:var(--board-mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.brow .s{font:400 12px var(--mono);color:var(--board-mute);text-align:right}.brow .s.lo{color:var(--amber)}
+.brow .p{font:500 16px var(--mono);text-align:right;color:#fff}
+.board-f{padding-top:var(--s3);font-size:12px;color:var(--board-mute)}.board-f a{color:var(--board-ink)}
+/* ---------- deal row ---------- */
+.rows{border-bottom:1px solid var(--rule)}
+.row{display:grid;grid-template-columns:118px minmax(0,1fr) 112px 156px;column-gap:var(--s5);padding:var(--s5) 0;border-top:1px solid var(--rule);position:relative}
+.row:hover{background:var(--hover);box-shadow:-12px 0 0 var(--hover),12px 0 0 var(--hover)}
+.row .dt{font-family:var(--mono);text-decoration:none;display:block}.row .dt b{display:block;font-size:22px;line-height:1.1;font-weight:500;letter-spacing:-.02em;white-space:nowrap}.row .dt span{display:block;font-size:12.5px;color:var(--mute);margin-top:4px;font-family:var(--sans)}
+.row .dt:hover b{text-decoration:underline;text-underline-offset:4px}
+.row .kick{font-size:12.5px;color:var(--mute);display:flex;flex-wrap:wrap;gap:2px 12px;align-items:center}.row .kick b{color:var(--ink);font-weight:600}
+.row .ti{font:600 18px/1.45 var(--serif);margin:3px 0 4px;text-wrap:pretty}.row .ti a{text-decoration:none}.row .ti a:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.row .meta{font-size:13px;color:var(--ink-2);display:flex;flex-wrap:wrap;gap:2px 14px}
+.row .marks{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px}
+.row .seat{font-size:13px;color:var(--ink-2)}.row .seat b{display:block;font:500 15px var(--mono)}.row .seat.lo b{color:var(--warn)}
+.row .pr{text-align:right}.row .pr .l{font-size:12px;color:var(--mute)}.row .pr b{display:block;font:500 25px/1.15 var(--mono);letter-spacing:-.02em}
+.row .pr s{font:400 13px var(--mono);color:var(--mute)}.row .pr .off{font:600 13px var(--mono);color:var(--fire);margin-left:6px}
+.row .acts{grid-column:2/-1;display:flex;gap:var(--s4);margin-top:var(--s3);align-items:center}
+.row .acts .ib{width:30px;height:30px}
+.row .acts .go{margin-left:auto;font-size:13px}
+/* tick timeline: เส้นเวลารอบเดินทาง 120 วัน (ความสูง = ถูกกว่าสูงกว่า) */
+.tl{display:block;width:100%;max-width:440px;height:46px;margin-top:10px;overflow:visible}
+.tl .ax{stroke:var(--rule);stroke-width:1}.tl rect{fill:var(--ink-2)}.tl rect.f{fill:var(--fire)}.tl a:hover rect{fill:var(--marine)}
+.tl text{font:400 11px var(--mono);fill:var(--mute)}
+/* ---------- filters ---------- */
+.fgrp{border-top:1px solid var(--rule);padding:var(--s4) 0}.fgrp:first-child{border-top:2px solid var(--ink)}
+.fgrp>h3{font:600 13px var(--sans);display:flex;justify-content:space-between;margin-bottom:var(--s2)}.fgrp>h3 button{font-weight:400;font-size:12px}
+.freg{font:500 11.5px var(--sans);color:var(--mute);margin:10px 0 2px;letter-spacing:.04em}
+.seg{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--rule);border-radius:var(--r);overflow:hidden;width:max-content;max-width:100%}
+.seg button{border:0;border-right:1px solid var(--rule);background:transparent;padding:6px 11px;font-size:13px;white-space:nowrap}.seg button:last-child{border-right:0}.seg button:hover{background:var(--hover)}.seg button.on{background:var(--ink);color:var(--paper)}
+.range{display:flex;gap:var(--s3);align-items:end}.range .field{flex:1}
+.tabs{display:flex;gap:var(--s5);border-bottom:1px solid var(--rule);overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tabs button{border:0;background:none;padding:10px 0;font-size:14px;color:var(--mute);border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap}.tabs button:hover{color:var(--ink)}.tabs button.on{color:var(--ink);font-weight:600;border-bottom-color:var(--fire)}
+.tabs button sup{font:400 11px var(--mono);margin-left:3px}
+/* ---------- states ---------- */
+.state{padding:var(--s8) 0;max-width:560px}.state h2{font:600 24px/1.35 var(--serif);margin-bottom:var(--s3)}.state p{color:var(--ink-2);margin-bottom:var(--s4)}.state .acts{display:flex;gap:var(--s3);flex-wrap:wrap}
+.sk{border-top:1px solid var(--rule);padding:var(--s5) 0;display:grid;grid-template-columns:96px 1fr 150px;gap:var(--s5)}
+.sk i{display:block;height:14px;background:var(--rule-soft);margin-bottom:10px;animation:pulse 1.4s ease-in-out infinite}.sk i:nth-child(2){width:70%}.sk i:nth-child(3){width:45%}@keyframes pulse{50%{opacity:.45}}
+/* ---------- toast / modal / sheet ---------- */
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:var(--s5);display:flex;flex-direction:column;gap:var(--s2);z-index:90;width:min(520px,calc(100vw - 32px));pointer-events:none}
+.toastmsg{background:var(--ink);color:var(--paper);padding:12px 16px;font-size:14px;border-left:4px solid var(--amber);pointer-events:auto}
+.modal{position:fixed;inset:0;background:rgba(10,15,19,.55);z-index:80;display:none;align-items:start;justify-content:center;padding:var(--s7) var(--s4);overflow:auto}.modal.on{display:flex}
+.mbox{background:var(--surface);border-top:3px solid var(--ink);max-width:760px;width:100%;padding:var(--s5) var(--s5) var(--s6)}
+.mbox .top{display:flex;justify-content:space-between;align-items:start;margin-bottom:var(--s4)}
+.scrim{position:fixed;inset:0;background:rgba(10,15,19,.5);z-index:70;display:none}.scrim.on{display:block}
+/* ---------- footer ---------- */
+.foot{border-top:2px solid var(--ink);margin-top:var(--s8);padding:var(--s6) 0 var(--s8);font-size:13px;color:var(--ink-2)}
+.foot .g{display:grid;grid-template-columns:2fr 1fr 1fr 1.4fr;gap:var(--s6)}.foot h4{font:600 12px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);margin-bottom:var(--s2)}.foot p,.foot a{display:block;margin:5px 0}
+.menu-sheet{border-top:1px solid var(--rule);background:var(--paper)}.menu-sheet a{display:block;padding:14px 0;border-bottom:1px solid var(--rule-soft);text-decoration:none;font-size:17px}.menu-sheet a[aria-current="page"]{font-weight:600;color:var(--fire)}
+
+/* ---------- home ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:var(--s7);padding-block:var(--s7) 0;align-items:start}
+.hero .copy .h1{margin:var(--s3) 0 var(--s4)}
+.sform{margin-top:var(--s6);border-top:2px solid var(--ink);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(138px,1fr) minmax(138px,1fr) minmax(0,.9fr);gap:var(--s5);padding-top:var(--s3)}
+.sform .go{grid-column:1/-1;display:flex;gap:var(--s4);align-items:center;flex-wrap:wrap}
+.quick{display:flex;flex-wrap:wrap;gap:6px var(--s4);font-size:13.5px;margin-top:var(--s3)}
+.facts{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-top:var(--s7)}
+.facts>div{padding:var(--s4) var(--s4) var(--s4) 0;border-right:1px solid var(--rule);margin-right:var(--s4)}.facts>div:last-child{border:0;margin:0}
+.facts b{display:block;font:500 26px/1.2 var(--mono);letter-spacing:-.02em}.facts span{font-size:12.5px;color:var(--mute)}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:var(--s7)}
+.list-plain{list-style:none;margin:0;padding:0}.list-plain li{display:grid;grid-template-columns:1fr auto;gap:var(--s4);padding:11px 0;border-top:1px solid var(--rule-soft);font-size:14px}.list-plain li:first-child{border-top:0}
+.list-plain .v{font:500 14px var(--mono);text-align:right;white-space:nowrap}.list-plain .v s{color:var(--mute);font-weight:400;margin-right:6px}
+.counts{display:flex;flex-wrap:wrap;gap:6px var(--s5);margin-bottom:var(--s4);font-size:14px}.counts b{font:500 15px var(--mono)}
+.dest{columns:3;column-gap:var(--s6)}
+.dest .reg{break-inside:avoid;margin-bottom:var(--s5)}
+.dest .reg h3{font:500 12px var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--mute);border-bottom:1px solid var(--ink);padding-bottom:6px;margin-bottom:2px}
+.dest a{display:grid;grid-template-columns:1fr auto;gap:var(--s3);align-items:baseline;padding:9px 0;border-bottom:1px solid var(--rule-soft);text-decoration:none}
+.dest a:hover b{text-decoration:underline;text-underline-offset:4px}.dest a b{font:600 18px var(--serif)}.dest a span{font:400 12.5px var(--mono);color:var(--mute);text-align:right}
+.picks{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s6)}
+.pick{border-top:2px solid var(--ink);padding-top:var(--s3)}.pick .h3{margin:6px 0 8px}.pick .h3 a{text-decoration:none}.pick .h3 a:hover{text-decoration:underline}
+.pick .fig{display:flex;align-items:baseline;gap:var(--s3);margin:var(--s3) 0}.pick .fig b{font:500 28px var(--mono);letter-spacing:-.02em}.pick .fig s{font:400 13px var(--mono);color:var(--mute)}.pick .fig em{font:600 14px var(--mono);color:var(--fire);font-style:normal}
+.why{font-size:13px;color:var(--ink-2);margin:0;padding:0;list-style:none}.why li{padding:3px 0;border-top:1px solid var(--rule-soft);display:flex;justify-content:space-between;gap:var(--s3)}.why li span:last-child{font-family:var(--mono)}
+/* ---------- tours ---------- */
+.page-h{padding-block:var(--s7) var(--s5)}.page-h .h1{margin-top:var(--s2)}
+.tlayout{display:grid;grid-template-columns:248px minmax(0,1fr);gap:var(--s7);align-items:start;padding-bottom:var(--s7)}
+.fcol{position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto;padding-right:var(--s2);scrollbar-width:thin}
+.resbar{display:flex;justify-content:space-between;align-items:center;gap:var(--s4);flex-wrap:wrap;padding:var(--s4) 0}.resbar h2{font:600 15px var(--sans)}.resbar h2 small{font-weight:400;color:var(--mute);margin-left:6px}
+.activef{display:flex;flex-wrap:wrap;gap:var(--s2);padding-bottom:var(--s3)}
+.more-row{display:block;margin:var(--s5) auto 0}
+.shead{display:none}
+/* ---------- detail ---------- */
+.crumb{font-size:13px;color:var(--mute);padding-top:var(--s5)}.crumb a{color:var(--mute)}.crumb a:hover{color:var(--ink)}
+.dgrid{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:var(--s7);align-items:start}
+.dhead{padding-block:var(--s5) var(--s6)}.dhead .kick{font-size:13px;color:var(--mute)}.dhead .h1{margin:var(--s2) 0 var(--s4)}
+.facts-dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0 var(--s5);border-top:1px solid var(--rule);margin:0}
+.facts-dl div{padding:11px 0;border-bottom:1px solid var(--rule-soft)}.facts-dl dt{font-size:12px;color:var(--mute)}.facts-dl dd{margin:0;font-size:15px;font-weight:500}
+.dsec{margin-top:var(--s7)}.dsec>h2{font:600 13px var(--sans);letter-spacing:.05em;text-transform:uppercase;border-top:2px solid var(--ink);padding-top:var(--s3);margin-bottom:var(--s4)}
+.month{font:600 17px var(--serif);margin:var(--s5) 0 var(--s2)}
+.dtab td a{text-decoration:none}.dtab tr:hover td{background:var(--hover)}.dtab td.d{font:500 14px var(--mono);white-space:nowrap}.dtab .p{font:500 15px var(--mono);text-align:right;white-space:nowrap}
+.side-p{position:sticky;top:84px;border-top:2px solid var(--ink);padding-top:var(--s4)}
+.side-p .big{font:500 36px/1.1 var(--mono);letter-spacing:-.03em}.side-p s{font:400 14px var(--mono);color:var(--mute)}.side-p .off{font:600 15px var(--mono);color:var(--fire);margin-left:8px}
+.side-p .btn{width:100%;justify-content:center;margin-top:var(--s3)}.side-p .src{font-size:12.5px;color:var(--mute);margin-top:var(--s4);line-height:1.6}
+.scorebar{display:grid;grid-template-columns:120px 1fr 54px;gap:var(--s3);align-items:center;font-size:13px;padding:6px 0;border-top:1px solid var(--rule-soft)}.scorebar i{height:6px;background:var(--rule-soft);position:relative}.scorebar i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--ink)}.scorebar b{font:500 13px var(--mono);text-align:right}
+.ticket{display:grid;grid-template-columns:auto 1fr;gap:var(--s6);border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);padding:var(--s5) 0;align-items:start}
+.ticket .bigd{font:500 76px/0.95 var(--mono);letter-spacing:-.05em}.ticket .bigm{font:600 20px var(--serif);margin-top:6px}.ticket .bigw{font-size:13px;color:var(--mute)}
+.ticket .tt{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:0 var(--s5)}.ticket .tt div{padding:10px 0;border-bottom:1px solid var(--rule-soft)}.ticket dt{font-size:12px;color:var(--mute)}.ticket dd{margin:0;font:500 20px var(--mono)}
+.ticket dd.t{font:500 15px var(--sans)}
+.pn{display:flex;justify-content:space-between;gap:var(--s4);margin-top:var(--s4);font-size:14px}
+.hist svg{width:100%;height:96px;display:block}
+.callout{border-left:3px solid var(--amber);padding:6px 0 6px var(--s3);font-size:13.5px;color:var(--ink-2);margin:var(--s3) 0}
+/* ---------- calendar / compare / sources ---------- */
+.mbars{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--s3);align-items:end;height:130px;border-bottom:1px solid var(--ink);margin-top:var(--s4)}
+.mbars button{border:0;background:none;padding:0;display:flex;flex-direction:column;justify-content:end;align-items:stretch;height:100%;text-align:center}.mbars i{display:block;background:var(--rule);transition:height .2s}.mbars button.on i{background:var(--ink)}.mbars button:hover i{background:var(--marine)}.mbars b{font:500 12px var(--mono);margin-bottom:4px}
+.mlab{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--s3);font-size:12.5px;text-align:center;color:var(--mute);margin-top:6px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-left:1px solid var(--rule);border-top:1px solid var(--rule)}
+.cal .h{font:500 12px var(--sans);color:var(--mute);padding:8px;border-right:1px solid var(--rule);border-bottom:1px solid var(--ink)}
+.day{min-height:92px;border:0;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);background:transparent;padding:8px;text-align:left;display:flex;flex-direction:column;gap:2px;position:relative;min-width:0}
+.day.e{background:repeating-linear-gradient(135deg,transparent 0 6px,var(--rule-soft) 6px 7px)}.day.has{cursor:pointer}.day.has:hover{background:var(--hover)}.day.in,.day.in:hover{background:var(--ink);color:var(--paper)}.day.in .p{color:var(--paper)}.day.in .c,.day.in .dn{color:var(--board-mute)}
+.day .dn{font:500 12px var(--mono);color:var(--mute)}.day .p{font:500 15px var(--mono)}.day .c{font-size:11.5px;color:var(--mute)}.day.past{opacity:.4}
+.day .m{position:absolute;top:8px;right:8px;display:flex;gap:3px}.day .m i{width:6px;height:6px;display:block;background:var(--fire)}.day .m i.a{background:var(--amber)}
+.legend{display:flex;gap:var(--s5);flex-wrap:wrap;font-size:12.5px;color:var(--mute);margin:var(--s3) 0}
+.cmp{overflow:auto;border-top:2px solid var(--ink)}.cmp table{min-width:640px}.cmp th{border-bottom:1px solid var(--rule);vertical-align:top;padding:12px 16px 12px 0;white-space:normal;font:600 15px/1.45 var(--serif);color:var(--ink)}
+.cmp td{padding:11px 16px 11px 0;white-space:normal;min-width:180px;font-size:14px}.cmp td:first-child,.cmp th:first-child{min-width:130px;font:500 12.5px var(--sans);color:var(--mute);position:sticky;left:0;background:var(--paper)}
+.cmp tr.diff td:not(:first-child){background:color-mix(in srgb,var(--amber) 14%,transparent)}.cmp .best{color:var(--ok);font-weight:700}
+.srcblock{border-top:1px solid var(--rule);padding:var(--s5) 0;display:grid;grid-template-columns:200px 1fr 1fr;gap:var(--s6)}.srcblock h3{font:600 20px var(--serif)}.srcblock .bar{height:5px;background:var(--rule-soft);margin:3px 0 8px;position:relative}.srcblock .bar::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--ink)}
+.srcblock .cov{display:grid;grid-template-columns:1fr auto;gap:2px var(--s3);font-size:13px}.srcblock .cov span:nth-child(even){font-family:var(--mono)}
+.excl{display:grid;grid-template-columns:200px 1fr;gap:var(--s5);padding:10px 0;border-top:1px solid var(--rule-soft);font-size:14px}
+/* ---------- responsive ---------- */
+@media(max-width:1099px){
+ .hero{grid-template-columns:1fr;gap:var(--s6)}.facts{grid-template-columns:repeat(3,1fr)}.facts>div:nth-child(3){border-right:0}
+ .dest{columns:2}.picks{grid-template-columns:1fr 1fr}.twocol{grid-template-columns:1fr;gap:var(--s6)}
+ .tlayout{grid-template-columns:1fr}.fcol{position:fixed;inset:0 0 0 auto;width:min(380px,92vw);max-height:none;background:var(--paper);z-index:75;transform:translateX(105%);transition:transform .25s;padding:0 var(--s5) var(--s6);border-left:1px solid var(--ink)}.fcol.on{transform:none}
+ .shead{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--paper);padding:var(--s4) 0;border-bottom:1px solid var(--rule);z-index:2}
+ .dgrid{grid-template-columns:1fr}.side-p{position:static}.srcblock{grid-template-columns:1fr 1fr}.srcblock>div:first-child{grid-column:1/-1}
+ .foot .g{grid-template-columns:1fr 1fr}
+}
+@media(min-width:1100px){.only-small{display:none!important}}
+@media(max-width:860px){.nav{display:none}.menu-btn{display:inline-grid}.mast .tools .upd-btn span,.live-btn .lt{display:none}}
+@media(max-width:700px){
+ .sec{padding-top:var(--s7)}.hero{padding-top:var(--s5)}.sform{grid-template-columns:1fr 1fr;gap:var(--s4)}.sform .field:first-child{grid-column:1/-1}
+ .facts{grid-template-columns:repeat(2,1fr)}.facts>div{border-right:0;margin-right:0;border-bottom:1px solid var(--rule-soft)}.facts>div:nth-child(odd){border-right:1px solid var(--rule);margin-right:var(--s3)}
+ .dest{columns:1}.picks{grid-template-columns:1fr}
+ .row{grid-template-columns:1fr auto;grid-template-areas:"dt pr" "bd bd" "st st" "ac ac";column-gap:var(--s4);padding:var(--s4) 0}
+ .row .dt{grid-area:dt;display:flex;align-items:baseline;gap:8px}.row .dt b{font-size:20px}.row .dt span{margin:0}.row .bd{grid-area:bd;margin-top:var(--s2)}.row .pr{grid-area:pr}.row .pr b{font-size:21px}
+ .row .seat{grid-area:st;display:flex;gap:8px;align-items:baseline;margin-top:6px}.row .seat b{font-size:13px}.row .acts{grid-area:ac;grid-column:auto}
+ .row:hover{box-shadow:none}.row .ti{font-size:16.5px}
+ .brow{grid-template-columns:62px minmax(0,1fr) 78px}.brow .s{display:none}.board{padding-inline:var(--s4)}
+ .ticket{grid-template-columns:1fr;gap:var(--s4)}.ticket .bigd{font-size:60px}
+ .scorebar{grid-template-columns:96px 1fr 46px}.srcblock{grid-template-columns:1fr}.excl{grid-template-columns:1fr;gap:2px}
+ .day{min-height:58px;padding:4px}.day .p{font-size:11.5px}.day .c{display:none}.cal .h{padding:6px 2px}
+ .foot .g{grid-template-columns:1fr}.dtab{font-size:13px}
+ .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--paper);border-top:1px solid var(--ink);padding:10px var(--gutter) calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:var(--s3);align-items:center}.sticky-cta .big{font:500 20px var(--mono)}.sticky-cta .btn{margin-left:auto}
+ .page-bottom-pad{padding-bottom:84px}
+}
+@media(min-width:701px){.sticky-cta{display:none}}
+.tray{position:fixed;left:0;right:0;bottom:0;z-index:55;background:var(--ink);color:var(--paper);display:none;padding:10px max(var(--gutter),env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(var(--gutter),env(safe-area-inset-left,0px))}
+.tray.on{display:block}.tray .in{max-width:var(--max);margin:0 auto;display:flex;gap:var(--s4);align-items:center;flex-wrap:wrap}.tray .its{display:flex;gap:var(--s4);flex:1;min-width:0;flex-wrap:wrap}.tray .it{font-size:13px;display:inline-flex;gap:6px;align-items:center;max-width:260px;border-bottom:1px solid var(--board-mute)}.tray .it span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tray .it button{border:0;background:none;color:inherit;padding:0;display:grid;place-items:center}
+.tray .btn{border-color:var(--paper);color:var(--paper)}.tray .btn:hover{background:var(--paper);color:var(--ink)}
+
+td.pl,th.pl{padding-left:var(--s5)}
+.field input[type=date]{font-size:15px}
+
+.tlayout>*,.row>*,.dgrid>*,.hero>*,.twocol>*,.srcblock>*{min-width:0}
+.tabs{max-width:100%}
+@media(max-width:700px){.brow{grid-template-columns:76px minmax(0,1fr) 78px}.brow .d{font-size:14px;white-space:nowrap}.row .dt b{font-size:19px}}
+@media (max-width:720px){.srcblock{grid-template-columns:1fr}#addf{grid-template-columns:1fr!important}}
+
+.row .thm{display:block;float:right;width:112px;height:76px;margin:0 0 var(--s2) var(--s4);background:var(--rule-soft);overflow:hidden}.row .thm img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-img{margin:0 0 var(--s4);max-width:640px}.hero-img img{display:block;width:100%;max-height:360px;object-fit:cover;background:var(--rule-soft)}.hero-img figcaption{font-size:12px;color:var(--mute);margin-top:6px}
+@media(max-width:700px){.row .thm{width:88px;height:62px;margin-left:var(--s3)}}
+
+</style>
+</head>
+<body>
+<a class="sr" href="#main">ข้ามไปเนื้อหา</a>
+<header class="mast" id="hdr"></header>
+<main id="main" tabindex="-1"></main>
+<footer class="foot" id="foot"></footer>
+<div class="tray" id="tray" aria-live="polite"></div>
+<div class="scrim" id="scrim"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="รายละเอียด"><div class="mbox" id="modalbox"></div></div>
+
+<script src="/config.js"></script>
+<script>
+/* TOUR FIRE — 00 util: ตัวช่วยพื้นฐาน (ไม่มีสถานะแอป) */
+window.TF = window.TF || {};
+(function () {
+  const u = TF.u = {};
+  const MON = ["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."], WD = ["อา","จ","อ","พ","พฤ","ศ","ส"];
+  const MONF = ["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"];
+  u.MON = MON; u.MONF = MONF; u.WD = WD;
+  u.$ = (s, r) => (r || document).querySelector(s);
+  u.$$ = (s, r) => [...(r || document).querySelectorAll(s)];
+  u.esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  u.fmt = n => n == null || n === "" ? "-" : Number(n).toLocaleString("th-TH");
+  u.pd = s => new Date(s + "T00:00:00");
+  u.iso = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  u.today = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
+  u.addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+  u.dshort = s => { const d = u.pd(s); return WD[d.getDay()] + " " + d.getDate() + " " + MON[d.getMonth()]; };
+  u.dfull = s => { const d = u.pd(s); return d.getDate() + " " + MON[d.getMonth()] + " " + String(d.getFullYear() + 543).slice(2); };
+  u.daysUntil = s => Math.round((u.pd(s) - u.today()) / 864e5);
+  u.debounce = (fn, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
+  u.store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+  };
+  u.toast = (m, ms = 6500) => { const t = document.createElement("div"); t.className = "toastmsg"; t.textContent = m; u.$("#toast").append(t); setTimeout(() => t.remove(), ms); };
+  u.hue = s => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };
+  u.median = a => { if (!a.length) return 0; const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+  /* ชื่อสายการบินเดียวกันสะกดต่างกัน -> ชื่อกลางสำหรับ "กรอง/แสดง" เท่านั้น (ข้อมูลต้นฉบับไม่ถูกแก้) */
+  const AIR = [[/ไทยเวียตเจ็ท|thai\s*viet\s*jet/i, "Thai Vietjet"], [/vietjet|เวียตเจ็ท|viet\s*jet/i, "VietJet Air"], [/ไทยแอร์เอเชีย\s*เอ็?กซ์|thai\s*airasia\s*x|air\s*asia\s*x/i, "Thai AirAsia X"],
+    [/ไทยแอร์เอเชีย|thai\s*air\s*asia|air\s*asia/i, "AirAsia"], [/การบินไทย|thai\s*airways/i, "Thai Airways"], [/lion/i, "Thai Lion Air"], [/china\s*southern|\bcz\b/i, "China Southern"],
+    [/shenzhen/i, "Shenzhen Airlines"], [/sichuan/i, "Sichuan Airlines"], [/emirates/i, "Emirates"], [/vietnam\s*airlines/i, "Vietnam Airlines"], [/west\s*air/i, "West Air"], [/air\s*changan|แอร์ฉางอัน/i, "Air Changan"],
+    [/scoot/i, "Scoot"], [/peach|พีช/i, "Peach"], [/jeju/i, "Jeju Air"], [/t.?way/i, "T'way Air"], [/9\s*air/i, "9 Air"], [/turkish/i, "Turkish Airlines"], [/qatar/i, "Qatar Airways"], [/eva/i, "EVA Air"], [/china\s*airlines/i, "China Airlines"]];
+  u.airline = a => { if (!a) return ""; for (const [re, n] of AIR) if (re.test(a)) return n; return String(a).trim(); };
+})();
+
+/* TOUR FIRE — 01 state: สถานะกลางของแอป */
+(function () {
+  const u = TF.u;
+  TF.S = {
+    D: { programs: [], events: [], status: {}, matches: {}, quality: {}, version: 0 },
+    byKey: new Map(), mode: "connecting", modeNote: "", sse: false, updated: null, nextRun: null, running: false, intervalSec: 600,
+    view: "search", shown: 20, open: new Set(), cmp: [], F: null, cal: { y: null, m: null }
+  };
+  TF.defaultF = () => ({ q: "", from: "", to: "", country: new Set(), source: new Set(), airline: new Set(), city: new Set(), pmin: "", pmax: "", dmin: 0, days: "", nights: "", seat: "",
+    fire: true, direct: false, noshop: false, badge: "", sort: "score", holiday: "" });
+  TF.S.F = TF.defaultF();
+  /* วันหยุดที่เป็นข้อมูลจริงตามปฏิทินราชการ (ปรับปีได้) — ใช้เป็นปุ่มลัดช่วงวันที่ */
+  TF.HOLIDAYS = [
+    { id: "king", label: "วันพ่อ–รัฐธรรมนูญ", from: "2026-12-04", to: "2026-12-10" },
+    { id: "ny", label: "ปีใหม่", from: "2026-12-30", to: "2027-01-03" },
+    { id: "cny", label: "ตรุษจีน", from: "2027-02-05", to: "2027-02-10" },
+    { id: "songkran", label: "สงกรานต์", from: "2027-04-12", to: "2027-04-17" }
+  ];
+})();
+
+/* TOUR FIRE — 02 data: โหลดข้อมูล / สถานะการเชื่อมต่อ / ดัชนี
+   โหมดข้อมูล (แยกชัดเจน):  live = เชื่อมต่อเซิร์ฟเวอร์และรับ SSE อยู่จริง | cached = ได้ข้อมูลจากเซิร์ฟเวอร์แล้วแต่ขาดการเชื่อมต่อสด
+                          snapshot = ข้อมูลฝัง/ไฟล์คงที่ ไม่อัปเดต | offline = ไม่มีข้อมูลเลย | connecting = กำลังเชื่อมต่อ */
+(function () {
+  const S = TF.S, u = TF.u;
+  const SHELL = document.documentElement.dataset.shell || "standalone";
+  function prepare(D) {
+    S.byKey = new Map();
+    for (const p of D.programs) {
+      S.byKey.set(p.key, p);
+      p._deps = p.departures.filter(d => !d.dup);                          // รอบซ้ำเหมือนกันทุกช่อง: ซ่อนเฉพาะการแสดงผล (ข้อมูลยังอยู่)
+      p._air = u.airline(p.airline);
+      p._hay = [p.title, p.country, p.region, p.destination, p._air, p.airline, p.code, p.id, p.highlights, p.perks, (p.hotels || []).join(" "), p.source,
+        p.no_shop ? "ไม่ลงร้าน ไม่เข้าร้านรัฐบาล" : "", p.direct ? "บินตรง" : ""].join(" ").toLowerCase();
+    }
+    D.matches = D.matches || {}; D.quality = D.quality || {}; D.events = D.events || [];
+    S.D = D;
+  }
+  function setData(D, mode, note) {
+    const prev = S.D, hadData = prev.programs.length > 0, prevUpdated = S.updated, prevLog = (prev.update_log || [])[0] ? prev.update_log[0].ts : null;
+    prepare(D);
+    S.updated = D.updated; S.nextRun = D.next_run; S.running = !!D.running;
+    if (D.updated && D.next_run) S.intervalSec = Math.max(60, Math.round((new Date(D.next_run) - new Date(D.updated)) / 1000));
+    if (mode) { S.mode = mode; S.modeNote = note || ""; }
+    TF.notify.onData(hadData ? prev : null, D);
+    TF.app.rerender();
+    TF.update.onData(hadData, prevUpdated, prevLog);
+  }
+  async function fetchJSON(url, opts) { const r = await fetch(url, opts); if (!r.ok) throw new Error(r.status); return r.json(); }
+  async function loadLive(quiet) {
+    try { const j = await fetchJSON("/api/deals", { cache: "no-cache" });
+      setData(j, S.sse ? "live" : "cached", S.sse ? "" : "เชื่อมต่อสดยังไม่พร้อม");
+    }
+    catch (e) { if (!S.D.programs.length) { S.mode = "offline"; S.modeNote = "ติดต่อเซิร์ฟเวอร์ไม่ได้"; } else { S.mode = "cached"; S.modeNote = "ติดต่อเซิร์ฟเวอร์ไม่ได้ ใช้ข้อมูลล่าสุดที่โหลดไว้"; } TF.app.rerender(); }
+  }
+  function connect() {
+    if (!window.EventSource) return;
+    const es = new EventSource("/events");
+    es.onopen = () => { S.sse = true; if (S.D.programs.length) { S.mode = "live"; S.modeNote = ""; TF.app.rerender(); } };
+    es.onmessage = m => { let e; try { e = JSON.parse(m.data); } catch (x) { return; }
+      if (e.type === "running") { S.running = true; TF.app.rerender(true); }
+      else if (e.type === "update") loadLive(true);
+      else if (e.type === "tick") { S.nextRun = e.next_run; S.running = false; TF.app.rerender(true); } };
+    es.onerror = () => { S.sse = false; if (S.D.programs.length) { S.mode = "cached"; S.modeNote = "ขาดการเชื่อมต่อสด กำลังเชื่อมต่อใหม่"; TF.app.rerender(true); } };
+  }
+  /* ---------------- โหมด supabase (Cloudflare Pages + Supabase): ข้อมูลจากฐานข้อมูล, Realtime ผ่าน WebSocket ของ Supabase ---------------- */
+  const CFG = window.TF_CONFIG || {};
+  const sbOK = () => CFG.supabaseUrl && CFG.supabaseAnonKey && !/YOUR[-_]/i.test(CFG.supabaseUrl + CFG.supabaseAnonKey);
+  const sbH = () => ({ apikey: CFG.supabaseAnonKey, Authorization: "Bearer " + CFG.supabaseAnonKey });
+  const sbGet = p => fetchJSON(CFG.supabaseUrl.replace(/\/$/, "") + "/rest/v1/" + p, { headers: sbH() });
+  let sbPoll = null;
+  async function sbLoad(quiet) {
+    try {
+      const lv = (await sbGet("tf_live?id=eq.1&select=*"))[0];                       // แถวเล็ก: ใช้รู้ว่าเวอร์ชันล่าสุดคืออะไร
+      let j;
+      if (CFG.useProxy && lv && lv.version) j = await fetchJSON("/api/deals?v=" + lv.version);    // ผ่าน Cloudflare edge cache แยกตามเวอร์ชัน (ไม่เสีย egress ของ Supabase ซ้ำ)
+      else { const r = await sbGet("tf_snapshots?select=payload&order=version.desc&limit=1"); j = r[0] && r[0].payload; }
+      if (!j || !j.programs) throw new Error("ยังไม่มีข้อมูลในฐานข้อมูล (ตัวดึงข้อมูลยังไม่เคยรัน)");
+      if (lv) { j.next_run = lv.next_run; j.running = !!lv.running; if (lv.updated) j.updated = lv.updated; }
+      setData(j, S.sse ? "live" : "cached", S.sse ? "" : (S.modeNote || "ยังไม่ได้เชื่อมต่อ Realtime"));
+
+    } catch (e) {
+      if (!S.D.programs.length) { S.mode = "offline"; S.modeNote = String(e.message || e).slice(0, 120); } else { S.mode = "cached"; S.modeNote = "ติดต่อฐานข้อมูลไม่ได้ ใช้ข้อมูลล่าสุดที่โหลดไว้"; } TF.app.rerender();
+    }
+  }
+  async function sbCheck() { try { const lv = (await sbGet("tf_live?id=eq.1&select=version,updated,running,next_run"))[0]; if (lv && lv.version !== S.D.version) sbLoad(true); else if (lv) { S.nextRun = lv.next_run; S.updated = lv.updated || S.updated; S.running = !!lv.running; TF.app.rerender(true); } } catch (e) {} }
+  function sbStartPolling(note) { S.sse = false; S.modeNote = note; if (S.D.programs.length) S.mode = "cached"; if (!sbPoll) sbPoll = setInterval(sbCheck, 60000); TF.app.rerender(true); }
+  function sbRealtime() {
+    const sc = document.createElement("script");
+    sc.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js";
+    sc.onerror = () => sbStartPolling("โหลดไลบรารี Realtime ไม่ได้ — ตรวจข้อมูลใหม่ทุก 60 วินาที (ไม่ใช่การเชื่อมต่อสด)");
+    sc.onload = () => {
+      try {
+        const cl = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey);
+        cl.channel("tf-live").on("postgres_changes", { event: "*", schema: "public", table: "tf_live" }, pl => {
+          const n = pl.new || {}; S.running = !!n.running; S.nextRun = n.next_run || S.nextRun;
+          if (n.version != null && n.version !== S.D.version) sbLoad(true); else { if (n.updated) S.updated = n.updated; TF.app.rerender(true); }
+        }).subscribe(st => {
+          if (st === "SUBSCRIBED") { S.sse = true; if (sbPoll) { clearInterval(sbPoll); sbPoll = null; } if (S.D.programs.length) { S.mode = "live"; S.modeNote = ""; } sbCheck(); TF.app.rerender(true); }
+          else if (st === "CHANNEL_ERROR" || st === "TIMED_OUT" || st === "CLOSED") sbStartPolling("ขาดการเชื่อมต่อ Realtime — ตรวจข้อมูลใหม่ทุก 60 วินาที");
+        });
+      } catch (e) { sbStartPolling("เริ่ม Realtime ไม่ได้ — ตรวจข้อมูลใหม่ทุก 60 วินาที"); }
+    };
+    document.head.appendChild(sc);
+  }
+  TF.data = {
+    SHELL, sb: { ok: sbOK, get: sbGet }, hasHistory: SHELL === "live" || SHELL === "supabase",
+    reload: q => (SHELL === "supabase" ? sbLoad(q) : loadLive(q)), check: () => (SHELL === "supabase" ? sbCheck() : loadLive(true)),
+    async init() {
+      const emb = u.$("#data");
+      if (emb) { setData(JSON.parse(emb.textContent), "snapshot", "ข้อมูลฝังในไฟล์นี้ ไม่อัปเดตอัตโนมัติ"); return; }
+      if (SHELL === "remote") { try { setData(await fetchJSON(document.documentElement.dataset.src || "deals.json"), "snapshot", "ข้อมูลจากไฟล์สแนปช็อต"); } catch (e) { S.mode = "offline"; S.modeNote = "โหลดไฟล์ข้อมูลไม่สำเร็จ"; TF.app.rerender(); } return; }
+      if (SHELL === "supabase") {
+        if (!sbOK()) { S.mode = "offline"; S.modeNote = "ยังไม่ได้ตั้งค่า config.js (supabaseUrl / supabaseAnonKey)"; TF.app.rerender(); return; }
+        await sbLoad(false); sbRealtime(); setInterval(() => { if (!S.sse) sbCheck(); }, 300000); return;
+      }
+      await loadLive(false); connect(); setInterval(() => loadLive(true), 180000);
+    },
+    async history(key, start) {
+      try {
+        if (SHELL === "live") return await fetchJSON("/api/history?key=" + encodeURIComponent(key) + "&start=" + encodeURIComponent(start));
+        if (SHELL === "supabase" && sbOK()) return { points: await sbGet("tf_price_changes?select=ts,price,price_old&key=eq." + encodeURIComponent(key) + "&start=eq." + encodeURIComponent(start) + "&order=ts") };
+      } catch (e) {} return null;
+    }
+  };
+})();
+
+/* TOUR FIRE — 03 search: Smart Search + Filter Engine + Sort
+   ทุกตัวกรองทำงานกับ "รอบเดินทาง" (departure) แล้วโปรแกรมจะแสดงเมื่อมีรอบที่ผ่านทุกเงื่อนไข ราคาที่แสดงคือราคาต้นฉบับของรอบนั้น */
+(function () {
+  const S = TF.S, u = TF.u;
+  /* ---- Smart query: ดึงเงื่อนไขจากข้อความที่พิมพ์ (งบ/จำนวนวัน/ไม่ลงร้าน/บินตรง/ที่นั่ง) ที่เหลือใช้เป็นคำค้น */
+  const RULES = [
+    { re: /(?:งบ|ไม่เกิน|ต่ำกว่า|under|<=?)\s*([\d,]+)(?:\s*บาท)?/i, apply: (q, m) => { q.pmax = +m[1].replace(/,/g, ""); q.why.push("ราคาไม่เกิน ฿" + u.fmt(q.pmax)); } },
+    { re: /(?:เกิน|มากกว่า|ตั้งแต่)\s*([\d,]{4,})(?:\s*บาท)?/i, apply: (q, m) => { q.pmin = +m[1].replace(/,/g, ""); q.why.push("ราคาตั้งแต่ ฿" + u.fmt(q.pmin)); } },
+    { re: /(\d{1,2})\s*วัน(?:\s*(\d{1,2})\s*คืน)?/, apply: (q, m) => { q.days = +m[1]; q.why.push(m[1] + " วัน"); if (m[2]) { q.nights = +m[2]; q.why[q.why.length - 1] += " " + m[2] + " คืน"; } } },
+    { re: /ไม่ลงร้าน|ไม่เข้าร้าน/, apply: q => { q.noshop = true; q.why.push("ไม่ลงร้าน"); } },
+    { re: /บินตรง/, apply: q => { q.direct = true; q.why.push("บินตรง"); } },
+    { re: /ใกล้เต็ม|เหลือน้อย|ที่นั่งน้อย/, apply: q => { q.almost = true; q.why.push("ที่นั่งใกล้เต็ม"); } }
+  ];
+  function parseQuery(raw) {
+    const q = { text: "", pmin: null, pmax: null, days: null, nights: null, noshop: false, direct: false, almost: false, why: [] };
+    let s = (raw || "").toLowerCase();
+    for (const r of RULES) { const m = s.match(r.re); if (m) { r.apply(q, m); s = s.replace(r.re, " "); } }
+    q.tokens = s.split(/\s+/).filter(Boolean); q.text = q.tokens.join(" "); return q;
+  }
+  let PQ = parseQuery(""), PQraw = "";
+  const pq = () => { if (PQraw !== S.F.q) { PQraw = S.F.q; PQ = parseQuery(PQraw); } return PQ; };
+
+  /* ---- predicate ระดับรอบ (departure) */
+  function depOK(d, F, skip) {
+    const Q = pq();
+    if (d.seat === "full") return false;
+    if (skip !== "date") { if (F.from && d.start < F.from) return false; if (F.to && d.start > F.to) return false; }
+    if (skip !== "price") {
+      const lo = F.pmin !== "" ? +F.pmin : Q.pmin, hi = F.pmax !== "" ? +F.pmax : Q.pmax;
+      if (lo != null && d.price < lo) return false; if (hi != null && d.price > hi) return false;
+    }
+    if (skip !== "disc" && F.dmin && d.discount < F.dmin) return false;
+    if (skip !== "fire" && F.fire && !d.fire) return false;
+    if (skip !== "seat") {
+      if (F.seat === "low" && !(d.seat === "low" || d.seat === "almost_full" || (d.seats_left != null && d.seats_left <= 9))) return false;
+      if (F.seat === "almost" && !(d.seat === "almost_full" || (d.seats_left != null && d.seats_left <= 5))) return false;
+      if (Q.almost && !(d.seat === "almost_full" || d.seat === "low" || (d.seats_left != null && d.seats_left <= 9))) return false;
+    }
+    if (skip !== "badge" && F.badge && !(d.badges && d.badges.includes(F.badge))) return false;
+    return true;
+  }
+  const inRange = (n, rng) => { if (!rng) return true; const [a, b] = rng.split("-").map(Number); return n != null && n >= a && n <= b; };
+  /* ---- predicate ระดับโปรแกรม */
+  function progOK(p, F, skip) {
+    const Q = pq();
+    if (skip !== "country" && F.country.size && !F.country.has(p.country)) return false;
+    if (skip !== "source" && F.source.size && !F.source.has(p.source)) return false;
+    if (skip !== "airline" && F.airline.size && !F.airline.has(p._air)) return false;
+    if (skip !== "city" && F.city.size && !F.city.has(p.destination)) return false;
+    if (skip !== "days" && F.days && !inRange(p.days, F.days)) return false;
+    if (skip !== "nights" && F.nights && !inRange(p.nights, F.nights)) return false;
+    if (Q.days != null && p.days !== Q.days) return false; if (Q.nights != null && p.nights !== Q.nights) return false;
+    if ((F.direct || Q.direct) && !p.direct) return false;
+    if ((F.noshop || Q.noshop) && !p.no_shop) return false;
+    for (const t of Q.tokens) if (!p._hay.includes(t)) return false;
+    return true;
+  }
+  /* ---- view: รอบที่ผ่านเงื่อนไขของโปรแกรม (หรือ null) */
+  function view(p, skip) {
+    const F = S.F; if (!progOK(p, F, skip)) return null;
+    const ds = p._deps.filter(d => depOK(d, F, skip)); return ds.length ? ds : null;
+  }
+  const SORTS = {
+    score: ([, a], [, b]) => bestRank(b) - bestRank(a),
+    date: ([, a], [, b]) => (a[0].start < b[0].start ? -1 : a[0].start > b[0].start ? 1 : minPrice(a) - minPrice(b)),
+    price: ([, a], [, b]) => minPrice(a) - minPrice(b),
+    disc: ([, a], [, b]) => maxDisc(b) - maxDisc(a),
+    scarce: ([, a], [, b]) => minSeats(a) - minSeats(b)
+  };
+  const bestRank = ds => ds.reduce((m, d) => Math.max(m, d.rank || 0), 0), minPrice = ds => ds.reduce((m, d) => Math.min(m, d.price), 1e12), maxDisc = ds => ds.reduce((m, d) => Math.max(m, d.discount), 0);
+  const minSeats = ds => ds.reduce((m, d) => Math.min(m, d.seats_left != null && d.seats_left < 99 ? d.seats_left : d.seat === "almost_full" ? 4 : d.seat === "low" ? 8 : 99), 99);
+  function results() {
+    const rows = []; for (const p of S.D.programs) { const ds = view(p); if (ds) rows.push([p, ds]); }
+    rows.sort(SORTS[S.F.sort] || SORTS.score); return rows;
+  }
+  /* ---- facet: นับจำนวนโปรแกรมของแต่ละตัวเลือก โดย "ไม่นับตัวกรองของกลุ่มตัวเอง" */
+  function facet(key, fn, multi) {
+    const m = new Map();
+    for (const p of S.D.programs) { const ds = view(p, key); if (!ds) continue; const v = fn(p, ds); for (const k of (multi ? v : [v])) if (k !== "" && k != null) m.set(k, (m.get(k) || 0) + 1); }
+    return m;
+  }
+  const bucketDays = n => !n ? "" : n <= 3 ? "1-3" : n <= 5 ? "4-5" : n <= 7 ? "6-7" : "8-99";
+  const bucketNights = n => n == null ? "" : n <= 2 ? "0-2" : n <= 4 ? "3-4" : n <= 6 ? "5-6" : "7-99";
+  /* ---- ปฏิทิน: รวมรอบตามวัน (ใช้ตัวกรองทั้งหมดยกเว้นวันที่) */
+  function calendar() {
+    const days = new Map(), F = S.F;
+    for (const p of S.D.programs) {
+      if (!progOK(p, F, "date")) continue;
+      for (const d of p._deps) {
+        if (!depOK(d, F, "date")) continue;
+        let c = days.get(d.start); if (!c) days.set(d.start, c = { n: 0, min: 1e12, fire: 0, scarce: 0, items: [] });
+        c.n++; c.min = Math.min(c.min, d.price); if (d.fire) c.fire++; if (d.seat === "almost_full" || (d.seats_left != null && d.seats_left <= 5)) c.scarce++;
+        c.items.push([p, d]);
+      }
+    }
+    return days;
+  }
+  TF.search = { parseQuery, pq, depOK, progOK, view, results, facet, calendar, bucketDays, bucketNights, bestRank, minPrice, maxDisc, SORTS };
+})();
+
+/* TOUR FIRE — 04 rank: Deal Score + ป้าย (badge) — เกณฑ์ตรงกับ pipeline.rank_deals() และเปิดเผยให้ผู้ใช้เห็นทั้งหมด */
+(function () {
+  const u = TF.u;
+  TF.rank = {
+    PARTS: [["discount", "ส่วนลด", 40, "ส่วนลดจริงจากราคาเดิมที่เว็บต้นทางแสดง (เต็มที่ 50% = 40 คะแนน)"], ["price", "ราคาเทียบกลุ่ม", 25, "ตำแหน่งราคาเทียบรอบอื่นในประเทศและช่วงจำนวนวันเดียวกัน (ถูกสุด = 25) ถ้ากลุ่มมีน้อยกว่า 8 รอบ ให้คะแนนกลาง"],
+      ["urgency", "ใกล้วันเดินทาง", 15, "≤7 วัน = 15 · ≤14 = 11 · ≤30 = 7 · ≤60 = 3"], ["scarcity", "ที่นั่งใกล้เต็ม", 10, "ใช้จำนวนที่นั่งจริงถ้าเว็บแจ้ง (≤3 = 10) ไม่งั้นใช้สถานะ (ใกล้เต็ม = 8, เหลือน้อย = 5)"],
+      ["completeness", "ความครบของข้อมูล", 10, "ข้อมูลที่รู้จริง: ราคาเดิม, จำนวนที่นั่ง, สายการบิน, จำนวนวัน, ไฮไลท์ (ข้อละ 2)"]],
+    BADGES: {
+      recommended: { label: "แนะนำ", tone: "ok", tip: "Deal Score ≥ 70, ข้อมูลครบ ≥ 6/10 และไม่มีธงข้อมูลผิดปกติ" },
+      cheapest: { label: "ถูกที่สุดในกลุ่ม", tone: "ok", tip: "ราคาต่ำสุดในประเทศ+ช่วงจำนวนวันเดียวกัน (กลุ่มต้องมี ≥ 8 รอบ)" },
+      biggest_discount: { label: "ลดมาก", tone: "fire", tip: "ส่วนลดจากราคาเดิมที่เว็บแสดง ≥ 35%" },
+      last_minute: { label: "ใกล้วันเดินทาง", tone: "warn", tip: "ออกเดินทางภายใน 14 วัน" },
+      almost_full: { label: "ที่นั่งใกล้เต็ม", tone: "warn", tip: "เหลือ ≤ 5 ที่ (ถ้าเว็บบอกจำนวน) หรือสถานะ 'ใกล้เต็ม'" },
+      best_value: { label: "คุ้มค่า", tone: "info", tip: "ราคาอยู่ในส่วนล่าง 25% ของกลุ่ม และลด ≥ 15%" },
+      price_check: { label: "ตรวจราคา", tone: "bad", tip: "ราคาต่ำกว่ากึ่งกลางของกลุ่มเกินครึ่ง ไม่ได้แปลว่าผิด แต่ควรตรวจกับผู้จัดก่อนจอง" }
+    },
+    /* ลำดับที่ใช้เป็นแท็บเลือกดู */
+    TABS: [["", "ทั้งหมด"], ["recommended", "แนะนำ"], ["cheapest", "ถูกที่สุด"], ["biggest_discount", "ลดมาก"], ["last_minute", "ใกล้วันเดินทาง"], ["almost_full", "ใกล้เต็ม"], ["best_value", "คุ้มค่า"]],
+    badge(code) { const b = this.BADGES[code]; return b ? `<span class="b ${b.tone}" title="${u.esc(b.tip)}">${u.esc(b.label)}</span>` : ""; },
+    explain(d) {
+      if (!d || !d.sp) return "";
+      return this.PARTS.map(([k, l, max], i) => `${l} ${d.sp[i]}/${max}`).join(" · ");
+    },
+    howHTML() {
+      return `<p style="font-size:14.5px;margin-bottom:var(--s4)">Deal Score (0–100) คำนวณจาก<b>ข้อมูลจริงของแต่ละรอบเดินทาง</b> ไม่มีการปรับแต่งด้วยมือ</p><div class="tw"><table><tr><th>องค์ประกอบ</th><th class="r">เต็ม</th><th>วิธีคิด</th></tr>${this.PARTS.map(p => `<tr><td>${p[1]}</td><td class="r mono">${p[2]}</td><td style="white-space:normal">${u.esc(p[3])}</td></tr>`).join("")}</table></div>
+      <p style="font-size:14.5px;margin:var(--s5) 0 var(--s2)"><b>ป้าย</b> แต่ละป้ายมีเงื่อนไขตายตัว</p>${Object.entries(this.BADGES).map(([k, b]) => `<div class="kv" style="font-size:14px;padding:9px 0"><span class="mk ${b.tone}" style="min-width:140px">${u.esc(b.label)}</span><span style="text-align:right;white-space:normal">${u.esc(b.tip)}</span></div>`).join("")}
+      <p class="mute" style="font-size:13px;margin-top:var(--s4)">ข้อจำกัด: ราคาเดิมและส่วนลดเป็นตัวเลขที่เว็บต้นทางแจ้ง ระบบไม่ตรวจว่าราคาเดิมเคยถูกขายจริงหรือไม่</p>`;
+    }
+  };
+})();
+
+/* TOUR FIRE — 05 compare: เลือกเปรียบเทียบ + จับคู่โปรแกรมคล้ายกันข้ามเว็บ (ผลจับคู่คำนวณที่ pipeline.match_programs และแสดงความมั่นใจ/เหตุผลทุกครั้ง) */
+(function () {
+  const S = TF.S, u = TF.u;
+  const MAX = 4;
+  TF.cmp = {
+    MAX,
+    has: k => S.cmp.includes(k),
+    toggle(k) {
+      const i = S.cmp.indexOf(k);
+      if (i >= 0) S.cmp.splice(i, 1);
+      else { if (S.cmp.length >= MAX) { u.toast("เปรียบเทียบได้สูงสุด " + MAX + " โปรแกรม"); return false; } S.cmp.push(k); }
+      u.store.set("tf.cmp", S.cmp); return true;
+    },
+    clear() { S.cmp = []; u.store.set("tf.cmp", S.cmp); },
+    load() { S.cmp = (u.store.get("tf.cmp", []) || []).filter(k => S.byKey.has(k)).slice(0, MAX); },
+    confLevel: c => c >= 0.7 ? ["h", "ความมั่นใจสูง"] : c >= 0.58 ? ["m", "ความมั่นใจปานกลาง"] : ["l", "ใกล้เคียง (ควรตรวจสอบ)"],
+    matchesOf(p) { return ((S.D.matches || {})[p.key] || []).map(m => ({ ...m, p: S.byKey.get(m.key) })).filter(m => m.p); },
+    reasons(w) {
+      const r = [`ข้อความโปรแกรมคล้ายกัน ${Math.round(w.text * 100)}%`, `ออกเดินทางตรงกัน ${w.shared_dates} วัน`];
+      r.push(w.days === 1 ? "จำนวนวันตรงกัน" : w.days === 0 ? "จำนวนวันไม่ตรงกัน" : "ไม่ทราบจำนวนวันของอีกฝั่ง");
+      r.push(w.airline === 1 ? "สายการบินตรงกัน" : w.airline === 0 ? "สายการบินต่างกัน" : "ไม่ทราบสายการบินของอีกฝั่ง"); return r;
+    },
+    /* เปรียบเทียบราคารอบเดียวกันข้ามเว็บ: คืนแถว {start, mine, others:[{src, price, key}]} */
+    priceRows(p) {
+      const ms = this.matchesOf(p); if (!ms.length) return [];
+      const mine = new Map(p._deps.filter(d => d.seat !== "full").map(d => [d.start, d.price])), rows = [];
+      for (const [start, price] of mine) {
+        const others = [];
+        for (const m of ms) { const o = m.p._deps.filter(d => d.start === start && d.seat !== "full"); if (o.length) others.push({ src: m.p.source, price: Math.min(...o.map(d => d.price)), key: m.key, conf: m.conf }); }
+        if (others.length) rows.push({ start, mine: price, others });
+      }
+      return rows.sort((a, b) => a.start < b.start ? -1 : 1).slice(0, 6);
+    }
+  };
+})();
+
+/* TOUR FIRE — 06 update: ปุ่ม Update + สรุปการอัปเดต (ตรวจล่าสุดเมื่อไหร่ มีอะไรเพิ่ม/หาย/เปลี่ยนเท่าไหร่)
+   สรุปคำนวณที่ pipeline.summarize() เทียบกับรอบก่อนหน้า — หน้านี้แค่แสดงผล ไม่คิดตัวเลขเอง */
+(function () {
+  const S = TF.S, u = TF.u, esc = u.esc, fmt = u.fmt;
+  const NAME = { programs_new: "โปรแกรมใหม่", departures_new: "รอบเดินทางใหม่", price_drops: "ราคาลด", price_rises: "ราคาขึ้น", fire_new: "ดีลไฟไหม้ใหม่", programs_gone: "โปรแกรมที่หายไป", departures_closed: "รอบที่ปิด/หายไป", departures_departed: "รอบที่ออกเดินทางแล้ว", now_full: "รอบที่เต็มใหม่" };
+  const MAIN = ["programs_new", "departures_new", "price_drops", "price_rises", "fire_new", "programs_gone"];
+  const tm = s => s ? new Date(s).toLocaleString("th-TH", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "-";
+  const U = TF.update = {
+    pending: false, base: null, timer: null, poll: null,
+    last: () => (S.D.update_log || [])[0] || null,
+    mode() { const sh = TF.data.SHELL; return sh === "live" ? "server" : sh === "supabase" ? ((window.TF_CONFIG || {}).refresh ? "remote" : "recheck") : "none"; },
+    parts(c, keys) { return (keys || MAIN).filter(k => c[k]).map(k => `${NAME[k]} ${k === "programs_gone" ? "−" : (k === "price_drops" || k === "price_rises") ? "" : "+"}${fmt(c[k])}`); },
+    line(sm) { if (!sm) return ""; if (sm.first) return "ชุดข้อมูลแรก (ยังไม่มีรอบก่อนหน้าให้เทียบ)"; const p = U.parts(sm.counts); return p.length ? p.join(" · ") : "ไม่มีการเปลี่ยนแปลง"; },
+    btn() {
+      const b = u.$("#updbtn"); if (!b) return; const m = U.mode(), busy = U.pending || (S.running && m !== "none" && m !== "recheck");
+      b.disabled = m === "none" || busy; b.classList.toggle("busy", busy);
+      b.querySelector("span").textContent = busy ? "กำลังอัปเดต…" : "อัปเดต";
+      b.title = m === "none" ? "โหมดสแนปช็อต: ไม่มีเซิร์ฟเวอร์ให้อัปเดต (เปิดเวอร์ชันออนไลน์เพื่อใช้ปุ่มนี้)" : m === "recheck" ? "ตรวจว่ามีข้อมูลใหม่ในฐานข้อมูลหรือไม่ (ตัวดึงข้อมูลทำงานตามรอบของมันเอง)" : "สั่งดึงข้อมูลจากเว็บต้นทางทันที (ใช้เวลา ~3–6 นาที)";
+    },
+    done(msg) { U.pending = false; clearTimeout(U.timer); clearInterval(U.poll); if (msg) u.toast(msg, 9000); U.btn(); },
+    async run() {
+      const m = U.mode(); if (m === "none") { u.toast("โหมดสแนปช็อต: ไม่มีเซิร์ฟเวอร์ให้อัปเดต"); return; }
+      U.base = S.updated;
+      if (m === "recheck") { U.pending = true; U.btn(); await TF.data.reload(true); U.pending = false; U.btn(); if (S.updated === U.base) u.toast("ตรวจแล้ว: ยังไม่มีข้อมูลใหม่ในฐานข้อมูล (ตัวดึงข้อมูลอัปเดตตามรอบ)"); return; }
+      try {
+        const r = await fetch("/api/refresh", { method: "POST" }), j = await r.json().catch(() => ({}));
+        if (r.status === 429) { u.toast("เพิ่งอัปเดตไป — ลองใหม่ได้ใน " + (j.retry_after || 120) + " วินาที"); return; }
+        if (r.status === 501) { u.toast("เซิร์ฟเวอร์ยังไม่ได้ตั้งค่าปุ่มอัปเดต (GITHUB_TOKEN/GITHUB_REPO)"); return; }
+        if (!r.ok) { u.toast("สั่งอัปเดตไม่สำเร็จ (" + r.status + ")"); return; }
+        U.pending = true; U.btn(); u.toast(j.status === "running" ? "กำลังอัปเดตอยู่แล้ว รอสักครู่…" : "เริ่มอัปเดตแล้ว — ใช้เวลาประมาณ " + (m === "remote" ? "3–6" : "3–6") + " นาที", 6000);
+        clearTimeout(U.timer); U.timer = setTimeout(() => U.done("การอัปเดตใช้เวลานานกว่าปกติ — ลองดูสถานะที่หน้า “ระบบ”"), 12 * 60000);
+        clearInterval(U.poll); if (m === "remote" || !S.sse) U.poll = setInterval(() => TF.data.check(), 20000);
+      } catch (e) { u.toast("ติดต่อเซิร์ฟเวอร์ไม่ได้"); }
+    },
+    /* เรียกทุกครั้งที่ได้ข้อมูลใหม่ */
+    onData(hadData, prevUpdated, prevLogTs) {
+      U.btn();
+      const lg = U.last(), newChange = lg && lg.ts !== prevLogTs && hadData;
+      if (U.pending && S.updated !== U.base) U.done(newChange ? "อัปเดตแล้ว: " + U.line(lg) : "อัปเดตแล้ว: ไม่มีการเปลี่ยนแปลง");
+      else if (hadData && newChange && !U.pending) u.toast("ข้อมูลอัปเดต: " + U.line(lg), 8000);
+    },
+    banner() {
+      const el = u.$("#updbanner"); if (!el) return; const lg = U.last();
+      el.innerHTML = `<div class="upd"><div class="u1"><b>ตรวจข้อมูลล่าสุด</b> ${esc(tm(S.updated))}${S.updated ? ` <span class="mut">(${TF.views.ago(S.updated)}ที่แล้ว)</span>` : ""}</div>
+        <div class="u2">${lg ? `<b>เปลี่ยนแปลงล่าสุด</b> ${esc(tm(lg.ts))} — ${lg.first ? esc(U.line(lg)) + ` · ${fmt(lg.totals.programs)} โปรแกรม` : esc(U.line(lg))}` : "ยังไม่มีบันทึกการเปลี่ยนแปลง (รอรอบถัดไป)"}</div>
+        <button class="lnk" data-modal="update">รายละเอียดการอัปเดต ›</button></div>`;
+    },
+    html() {
+      const L = S.D.update_log || [], lg = L[0], c = lg && lg.counts, T = lg && lg.totals, P = lg && lg.totals_prev, ic = TF.ic;
+      const sign = (k, n) => n ? ((k === "programs_gone" || k === "departures_closed" || k === "departures_departed") ? "−" : (k === "price_drops" || k === "price_rises" || k === "now_full") ? "" : "+") : "";
+      const grid = c ? `<div class="facts" style="grid-template-columns:repeat(3,1fr);margin:var(--s4) 0">${Object.keys(NAME).map(k => `<div style="margin-right:0;padding-right:var(--s3)"><b style="font-size:22px">${sign(k, c[k])}${fmt(c[k])}</b><span>${NAME[k]}</span></div>`).join("")}</div>` : "";
+      const by = lg && Object.keys(lg.by_source || {}).length ? `<div class="tw"><table><tr><th>เว็บ</th><th class="r">โปรแกรมใหม่</th><th class="r">รอบใหม่</th><th class="r">ราคาลด</th><th class="r">ราคาขึ้น</th><th class="r">ไฟไหม้ใหม่</th><th class="r">หาย</th></tr>${Object.entries(lg.by_source).map(([k, v]) => `<tr><td>${esc(k)}</td>${["programs_new", "departures_new", "price_drops", "price_rises", "fire_new", "programs_gone"].map(f => `<td class="r mono">${fmt(v[f] || 0)}</td>`).join("")}</tr>`).join("")}</table></div>` : "";
+      const sm = lg && lg.samples || {}, lst = (arr, f) => (arr || []).length ? `<ul class="list-plain">${arr.map(f).join("")}</ul>` : "";
+      const href = x => x.key && S.byKey.has(x.key) ? TF.views.href.tour(x.key) : x.url, ext = x => x.key && S.byKey.has(x.key) ? "" : ' target="_blank" rel="noopener noreferrer"';
+      return `<div class="top"><h2 class="h2">การอัปเดตข้อมูล</h2><button class="ib" data-close aria-label="ปิด">${ic("close")}</button></div>
+        <div class="kv" style="font-size:14px"><b>ตรวจข้อมูลล่าสุด</b><span>${esc(tm(S.updated))}${S.updated ? " (" + TF.views.ago(S.updated) + "ที่แล้ว)" : ""}</span></div>
+        <div class="kv" style="font-size:14px"><b>รอบตรวจถัดไป</b><span>${S.nextRun ? esc(tm(S.nextRun)) : "-"}</span></div>
+        ${lg ? `<div class="kv" style="font-size:14px"><b>เปลี่ยนแปลงล่าสุด</b><span>${esc(tm(lg.ts))}${lg.seconds ? " · ดึง " + Math.round(lg.seconds) + " วินาที" : ""}${lg.manual ? " · สั่งด้วยปุ่มอัปเดต" : ""}</span></div>` : ""}
+        ${!lg ? '<p class="mute" style="margin-top:var(--s4)">ยังไม่มีการเปลี่ยนแปลงที่บันทึกไว้</p>' : lg.first ? `<p style="margin-top:var(--s4)">ชุดข้อมูลแรก: ${fmt(T.programs)} โปรแกรม · ${fmt(T.departures)} รอบเดินทาง · ไฟไหม้ ${fmt(T.fire_programs)} โปรแกรม (ยังไม่มีรอบก่อนหน้าให้เทียบ)</p>` : `${grid}
+        <p style="font-size:13.5px;margin:0 0 var(--s3)">รวมตอนนี้: <b class="mono">${fmt(T.programs)}</b> โปรแกรม (เดิม ${fmt(P.programs)}) · <b class="mono">${fmt(T.departures)}</b> รอบ (เดิม ${fmt(P.departures)}) · ไฟไหม้ <b class="mono">${fmt(T.fire_programs)}</b> (เดิม ${fmt(P.fire_programs)})</p>${by}
+        ${(sm.programs_new || []).length ? '<h3 class="label" style="margin:var(--s5) 0 4px">โปรแกรมใหม่ (ตัวอย่าง)</h3>' : ""}${lst(sm.programs_new, x => `<li><span><a href="${esc(href(x))}"${ext(x)}>${esc(x.title)}</a><br><span class="mute" style="font-size:12.5px">${esc(x.source)} · ${esc(x.country)}</span></span><span class="v">${x.price ? fmt(x.price) : ""}</span></li>`)}
+        ${(sm.price_drops || []).length ? '<h3 class="label" style="margin:var(--s5) 0 4px">ราคาลดมากสุด</h3>' : ""}${lst(sm.price_drops, x => `<li><span><a href="${esc(href(x))}"${ext(x)}>${esc(x.title)}</a><br><span class="mute" style="font-size:12.5px">${esc(u.dshort(x.start))} · ${esc(x.source)}</span></span><span class="v"><s>${fmt(x.was)}</s>${fmt(x.now)} <span style="color:var(--fire)">−${Math.round((1 - x.now / x.was) * 100)}%</span></span></li>`)}
+        ${(sm.programs_gone || []).length ? '<h3 class="label" style="margin:var(--s5) 0 4px">หายไปจากเว็บต้นทาง (ตัวอย่าง)</h3>' : ""}${lst(sm.programs_gone, x => `<li><span>${esc(x.title)}</span><span class="v">${esc(x.source)}</span></li>`)}`}
+        ${L.length > 1 ? `<h3 class="label" style="margin:var(--s6) 0 4px">ประวัติการเปลี่ยนแปลง (${L.length} ครั้งล่าสุด)</h3>${L.slice(0, 12).map(x => `<div class="kv" style="font-size:13.5px"><span class="mono">${esc(tm(x.ts))}${x.manual ? " *" : ""}</span><span style="white-space:normal">${esc(U.line(x))}</span></div>`).join("")}` : ""}
+        <p class="mute" style="font-size:12px;margin-top:var(--s4)">นับเทียบกับรอบก่อนหน้า · “รอบเดินทาง” นับเป็นคู่ (โปรแกรม, วันออกเดินทาง) ที่ราคาต่ำสุด · ราคาลด/ขึ้น = ราคาต่ำสุดของรอบเปลี่ยน · * = สั่งด้วยปุ่มอัปเดต</p>`;
+    }
+  };
+})();
+
+/* TOUR FIRE — 07 favorites: เก็บใน localStorage ของเบราว์เซอร์นี้เท่านั้น (ไม่ซิงก์ข้ามอุปกรณ์) พร้อมราคา ณ วันที่บันทึก เพื่อดูการเปลี่ยนแปลงจริง */
+(function () {
+  const S = TF.S, u = TF.u, KEY = "tf.fav";
+  const load = () => u.store.get(KEY, {}) || {};
+  TF.fav = {
+    all: load,
+    has: k => !!load()[k],
+    toggle(p) {
+      const f = load();
+      if (f[p.key]) { delete f[p.key]; u.store.set(KEY, f); return false; }
+      const live = p._deps.filter(d => d.seat !== "full"), best = live.length ? Math.min(...live.map(d => d.price)) : null;
+      f[p.key] = { key: p.key, title: p.title, source: p.source, country: p.country, savedAt: new Date().toISOString(), price: best, lastSeen: best };
+      if (!u.store.set(KEY, f)) u.toast("บันทึกไม่ได้ (เบราว์เซอร์ปิดการเก็บข้อมูล) รายการโปรดจะหายเมื่อปิดหน้านี้");
+      return true;
+    },
+    update(key, patch) { const f = load(); if (f[key]) { Object.assign(f[key], patch); u.store.set(KEY, f); } },
+    count: () => Object.keys(load()).length,
+    bestNow(p) { const l = p._deps.filter(d => d.seat !== "full"); return l.length ? Math.min(...l.map(d => d.price)) : null; }
+  };
+})();
+
+/* TOUR FIRE — 08 notify: แจ้งเตือนในหน้าเว็บ (ทำงานเฉพาะตอนเปิดหน้านี้อยู่) เทียบข้อมูลจริงกับรายการโปรด/ประเทศที่ติดตาม
+   ยังไม่มีการแจ้งเตือนเบื้องหลัง (อีเมล/LINE/Push) — ต้องมีบริการฝั่งเซิร์ฟเวอร์เพิ่ม */
+(function () {
+  const S = TF.S, u = TF.u, LOG = "tf.alerts", CFG = "tf.alertcfg";
+  const cfg = () => ({ watch: [], desktop: false, ...(u.store.get(CFG, {}) || {}) });
+  const TYPE = { drop: "ราคาลด", rise: "ราคาขึ้น", new: "โปรแกรมใหม่", scarce: "ที่นั่งใกล้เต็ม", expiring: "ใกล้วันเดินทาง", gone: "หายจากรายการ" };
+  function push(a) {
+    const log = u.store.get(LOG, []) || [];
+    if (log.some(x => x.id === a.id)) return false;       // ไม่แจ้งซ้ำเรื่องเดิม
+    log.unshift({ ...a, ts: new Date().toISOString() }); u.store.set(LOG, log.slice(0, 60));
+    u.toast(TYPE[a.type] + ": " + a.title.slice(0, 60));
+    const c = cfg(); if (c.desktop && window.Notification && Notification.permission === "granted") { try { new Notification("TOUR FIRE · " + TYPE[a.type], { body: a.title }); } catch (e) {} }
+    return true;
+  }
+  TF.notify = {
+    TYPE, cfg, log: () => u.store.get(LOG, []) || [],
+    save(c) { u.store.set(CFG, c); },
+    clearLog() { u.store.set(LOG, []); },
+    async enableDesktop() {
+      if (!window.Notification) { u.toast("เบราว์เซอร์นี้ไม่รองรับการแจ้งเตือน"); return false; }
+      const p = await Notification.requestPermission(); const c = cfg(); c.desktop = p === "granted"; this.save(c);
+      if (p !== "granted") u.toast("ไม่ได้รับอนุญาตให้แจ้งเตือน"); return c.desktop;
+    },
+    /* เรียกทุกครั้งที่ข้อมูลเปลี่ยน: prev = ข้อมูลก่อนหน้า (หรือ null ถ้าเพิ่งเปิดหน้า) */
+    onData(prev, next) {
+      const favs = TF.fav ? TF.fav.all() : {}, byKey = new Map(next.programs.map(p => [p.key, p]));
+      for (const f of Object.values(favs)) {
+        const p = byKey.get(f.key);
+        if (!p) { if (prev) push({ id: "gone:" + f.key, type: "gone", title: f.title, key: f.key }); continue; }
+        const live = p.departures.filter(d => d.seat !== "full" && !d.dup); if (!live.length) continue;
+        const now = Math.min(...live.map(d => d.price));
+        if (f.lastSeen != null && now < f.lastSeen) push({ id: `drop:${f.key}:${now}`, type: "drop", title: `${p.title} · ฿${u.fmt(f.lastSeen)} → ฿${u.fmt(now)}`, key: f.key });
+        else if (f.lastSeen != null && now > f.lastSeen) push({ id: `rise:${f.key}:${now}`, type: "rise", title: `${p.title} · ฿${u.fmt(f.lastSeen)} → ฿${u.fmt(now)}`, key: f.key });
+        if (f.lastSeen !== now) TF.fav.update(f.key, { lastSeen: now });
+        if (live.some(d => d.badges && d.badges.includes("almost_full"))) { const d = live.find(x => x.badges && x.badges.includes("almost_full")); push({ id: `scarce:${f.key}:${d.start}`, type: "scarce", title: `${p.title} · ${u.dshort(d.start)}`, key: f.key }); }
+        const soon = live.find(d => d.days_left <= 3); if (soon) push({ id: `exp:${f.key}:${soon.start}`, type: "expiring", title: `${p.title} · ออกเดินทาง ${u.dshort(soon.start)}`, key: f.key });
+      }
+      const w = cfg().watch;
+      if (prev && w.length) { const old = new Set(prev.programs.map(p => p.key)); for (const p of next.programs) if (!old.has(p.key) && w.includes(p.country)) push({ id: "new:" + p.key, type: "new", title: `${p.title} (${p.country})`, key: p.key }); }
+    }
+  };
+})();
+
+/* TOUR FIRE — 09 icons: ชุดไอคอนเส้น 1.5px วาดเอง (ไม่ใช้อีโมจิ) */
+(function () {
+  const P = {
+    search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/>',
+    heart: '<path d="M12 20.5S4 15.8 4 9.8A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 8 2.2c0 6-8 10.7-8 10.7z"/>',
+    compare: '<path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/>',
+    calendar: '<path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/>',
+    refresh: '<path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5"/>',
+    arrow: '<path d="M4 12h16M14 6l6 6-6 6"/>',
+    ext: '<path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>',
+    check: '<path d="M4 12.5l5 5L20 6.5"/>',
+    close: '<path d="M5 5l14 14M19 5L5 19"/>',
+    filter: '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',
+    alert: '<path d="M12 4l9 16H3zM12 10v4M12 17v.5"/>',
+    clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/>',
+    menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+    theme: '<circle cx="12" cy="12" r="8"/><path d="M12 4v16" /><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>',
+    seat: '<path d="M7 4v9a2 2 0 0 0 2 2h8M7 15v5M17 15v5M7 9h5"/>',
+    chevron: '<path d="M9 5l7 7-7 7"/>',
+    plane: '<path d="M3 13l18-8-6 16-3-7z"/>'
+  };
+  TF.ic = (n, cls) => `<svg class="ic${cls ? " " + cls : ""}" viewBox="0 0 24 24" aria-hidden="true">${P[n] || ""}</svg>`;
+  TF.logoMark = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#D93A12" d="M12.4 1.5c.6 3.8 5.6 5.7 5.6 11.2a6 6 0 0 1-12 0c0-2.4 1.3-4 2.6-5.1.1 1.8.9 2.9 2 3.3-.7-3.2.2-6.5 1.8-9.4z"/><path fill="#fff" d="M12 22a3 3 0 0 1-3-3c0-1.4 1-2.3 1.7-3 .3 1 .8 1.4 1.4 1.5-.2-1.4.2-2.6.9-3.4.2 1.6 2 2.7 2 4.9A3 3 0 0 1 12 22z" opacity=".92"/></svg>';
+})();
+
+/* TOUR FIRE — 10 ui: ส่วนประกอบร่วม (masthead, แถวดีล, ป้ายขาออก, เส้นเวลารอบเดินทาง, สถานะ, footer) */
+(function () {
+  const S = TF.S, u = TF.u, esc = u.esc, fmt = u.fmt, R = TF.rank, ic = TF.ic;
+  const MODES = {
+    live: ["LIVE", "เชื่อมต่อและรับข้อมูลสดอยู่จริง"], cached: ["ไม่สด", "ได้ข้อมูลแล้วแต่ขาดการเชื่อมต่อสดชั่วคราว"], snapshot: ["สแนปช็อต", "ข้อมูลคงที่ ณ เวลาที่บันทึก ไม่อัปเดตเอง"],
+    offline: ["ออฟไลน์", "ไม่มีข้อมูลให้แสดง"], connecting: ["กำลังเชื่อมต่อ", "กำลังโหลดข้อมูล"]
+  };
+  const ago = s => { const a = Math.max(0, Math.round((Date.now() - new Date(s)) / 1000)); return a < 60 ? a + " วินาที" : a < 3600 ? Math.round(a / 60) + " นาที" : Math.round(a / 3600) + " ชั่วโมง"; };
+  const V = TF.views = { MODES, ago };
+  /* ---------- เส้นทาง ---------- */
+  V.href = { tour: k => "#t." + encodeURIComponent(k), dep: (k, d) => "#d." + d + "." + encodeURIComponent(k) };
+  /* ---------- ข้อมูลที่ใช้ซ้ำ ---------- */
+  V.open = p => p._deps.filter(d => d.seat !== "full");
+  V.seat = d => d.seats_left != null && d.seats_left > 0 && d.seats_left < 99 ? { t: "เหลือ " + d.seats_left, lo: d.seats_left <= 5 } : ({ available: { t: "ว่าง" }, low: { t: "เหลือน้อย", lo: 1 }, almost_full: { t: "ใกล้เต็ม", lo: 1 }, full: { t: "เต็ม" } }[d.seat] || { t: "-" });
+  V.dparts = s => { const d = u.pd(s); return { wd: u.WD[d.getDay()], d: String(d.getDate()).padStart(2, "0"), m: u.MON[d.getMonth()], y: String(d.getFullYear() + 543) }; };
+  V.mk = code => { const b = R.BADGES[code]; return b ? `<span class="mk ${b.tone}" title="${esc(b.tip)}">${esc(b.label)}</span>` : ""; };
+  V.marks = ds => { const set = new Set(ds.flatMap(d => d.badges || [])), order = ["recommended", "cheapest", "biggest_discount", "best_value", "last_minute", "almost_full", "price_check"]; return (ds.some(d => d.fire) ? '<span class="mk fire" title="ลด ≥20% และออกเดินทางใน 60 วัน (หรือเว็บต้นทางติดป้ายไฟไหม้และลด ≥10%)">ไฟไหม้</span>' : "") + order.filter(b => set.has(b)).slice(0, 3).map(V.mk).join(""); };
+  V.srcLink = (p, label) => `<a class="lnk" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${label || "ดูที่ " + esc(p.source)} ${ic("ext")}</a>`;
+  /* ---------- เส้นเวลารอบเดินทาง: แต่ละแท่ง = 1 รอบ ตำแหน่ง = ออกเดินทางอีกกี่วัน ความสูง = ยิ่งถูกยิ่งสูง ---------- */
+  V.ticks = (p, hi) => {
+    const ds = V.open(p); if (ds.length < 2) return ""; const H = Math.min(240, Math.max(90, Math.max(...ds.map(d => d.days_left)) + 6)), W = 400, mn = Math.min(...ds.map(d => d.price)), mx = Math.max(...ds.map(d => d.price)), x = n => 6 + n / H * (W - 12);
+    const t = u.today(), labs = []; for (let k = 0; k < 9; k++) { const m = new Date(t.getFullYear(), t.getMonth() + k, 1), n = Math.round((m - t) / 864e5); if (n > H) break; if (n >= 0) labs.push([n, u.MON[m.getMonth()]]); }
+    return `<svg class="tl" viewBox="0 0 ${W} 46" role="img" aria-label="เส้นเวลา ${ds.length} รอบเดินทาง ภายใน ${H} วัน"><line class="ax" x1="0" y1="32" x2="${W}" y2="32"/>${labs.map(([n, m]) => `<text x="${x(n)}" y="44">${m}</text><line class="ax" x1="${x(n)}" y1="32" x2="${x(n)}" y2="35"/>`).join("")}<text x="2" y="44" style="display:none"></text>
+      ${ds.map(d => { const h = 6 + (mx === mn ? 0.5 : 1 - (d.price - mn) / (mx - mn)) * 22; return `<a href="${V.href.dep(p.key, d.start)}"><title>${esc(u.dshort(d.start))} · ฿${fmt(d.price)}${d.discount ? " · ลด " + d.discount + "%" : ""}</title><rect class="${d.fire ? "f" : ""}" x="${x(d.days_left) - 2}" y="${32 - h}" width="4" height="${h}"/></a>`; }).join("")}</svg>`;
+  };
+  /* ---------- แถวดีล ---------- */
+  V.row = function (p, ds, o) {
+    o = o || {}; ds = ds.slice().sort((a, b) => a.start < b.start ? -1 : a.start > b.start ? 1 : a.price - b.price);
+    const next = ds[0], byDisc = S.F.sort === "disc" && S.view === "tours", best = byDisc ? ds.reduce((a, d) => d.discount > a.discount || (d.discount === a.discount && d.price < a.price) ? d : a) : ds.reduce((a, d) => d.price < a.price ? d : a);
+    const dp = V.dparts(next.start), seat = V.seat(next), fav = TF.fav.has(p.key), inC = TF.cmp.has(p.key);
+    return `<article class="row" data-k="${esc(p.key)}">
+      <a class="dt" href="${V.href.dep(p.key, next.start)}" title="ดูรอบ ${esc(u.dfull(next.start))}"><b>${dp.d} ${dp.m}</b><span>${dp.wd}. · อีก ${next.days_left} วัน</span></a>
+      <div class="bd">${p.thumb ? `<a class="thm" href="${V.href.tour(p.key)}" tabindex="-1" aria-hidden="true"><img src="${esc(p.thumb)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></a>` : ""}<div class="kick"><b>${esc(p.country)}</b>${p.destination && p.destination !== p.country ? `<span>${esc(p.destination)}</span>` : ""}<span>${esc(p.source)}</span></div>
+        <h3 class="ti"><a href="${V.href.tour(p.key)}">${esc(p.title || p.code || p.id)}</a></h3>
+        <div class="meta">${p.days ? `<span>${p.days} วัน${p.nights ? " " + p.nights + " คืน" : ""}</span>` : ""}${p._air || p.airline ? `<span>${esc(p._air || p.airline)}${p.direct ? " · บินตรง" : ""}</span>` : p.direct ? "<span>บินตรง</span>" : ""}${p.no_shop ? "<span>ไม่ลงร้าน</span>" : ""}${p.code ? `<span class="mono">${esc(p.code)}</span>` : ""}</div>
+        <div class="marks">${V.marks(ds)}</div>${o.noTicks ? "" : V.ticks(p)}</div>
+      <div class="seat${seat.lo ? " lo" : ""}"><span class="label">ที่นั่ง</span><b>${esc(seat.t)}</b></div>
+      <div class="pr"><div class="l">${best !== next ? "รอบ " + esc(u.dshort(best.start)) : ds.length > 1 ? "เริ่มต้น/ท่าน" : "ราคา/ท่าน"}</div><b>฿${fmt(best.price)}</b>${best.price_old ? `<s>฿${fmt(best.price_old)}</s><span class="off">−${best.discount}%</span>` : ""}</div>
+      <div class="acts"><button class="ib${fav ? " on" : ""}" data-fav aria-pressed="${fav}" aria-label="${fav ? "เอาออกจากรายการโปรด" : "บันทึกรายการโปรด"}" title="${fav ? "บันทึกแล้ว" : "บันทึก"}">${ic("heart", fav ? "fill" : "")}</button>
+        <button class="ib${inC ? " on" : ""}" data-cmp aria-pressed="${inC}" aria-label="${inC ? "เอาออกจากการเปรียบเทียบ" : "เลือกเปรียบเทียบ"}" title="${inC ? "เลือกเปรียบเทียบแล้ว" : "เปรียบเทียบ"}">${ic(inC ? "check" : "compare")}</button>
+        <span class="mute" style="font-size:13px">${V.open(p).length} รอบ · <a class="lnk" href="${V.href.tour(p.key)}">รายละเอียด</a></span>
+        <span class="go">${V.srcLink(p)}</span></div></article>`;
+  };
+  /* ---------- ป้ายขาออก ---------- */
+  V.boardRows = n => {
+    const c = []; for (const p of S.D.programs) { const ds = V.open(p).filter(d => d.fire); if (ds.length) { const d = ds.reduce((a, x) => x.days_left < a.days_left || (x.days_left === a.days_left && x.price < a.price) ? x : a); c.push([p, d]); } }
+    c.sort((a, b) => a[1].days_left - b[1].days_left || (b[1].rank || 0) - (a[1].rank || 0)); return c.slice(0, n);
+  };
+  V._boardSig = new Map();
+  V.board = function (n) {
+    const rows = V.boardRows(n || 8), prev = V._boardSig, next = new Map();
+    const h = rows.map(([p, d]) => { const k = p.key + "|" + d.start, sig = d.price + "|" + (d.seats_left ?? d.seat); next.set(k, sig); const dp = V.dparts(d.start), st = V.seat(d), flash = prev.size && prev.get(k) !== sig;
+      return `<a class="brow${flash ? " flash" : ""}" href="${V.href.dep(p.key, d.start)}"><span class="d">${dp.d} ${dp.m}<small>${dp.wd}. · อีก ${d.days_left} วัน</small></span><span class="t">${esc(p.destination && p.destination !== p.country ? p.destination : p.country)}<small>${[p.destination && p.destination !== p.country ? p.country : "", p.days ? p.days + "ว" + (p.nights ? p.nights + "ค" : "") : "", p.source].filter(Boolean).map(esc).join(" · ")}</small></span><span class="s${st.lo ? " lo" : ""}">${esc(st.t)}</span><span class="p">${fmt(d.price)}</span></a>`; }).join("");
+    V._boardSig = next;
+    return `<div class="board" aria-label="ป้ายรอบเดินทางที่ออกเร็วที่สุด"><div class="board-h"><b>ออกเดินทางเร็วที่สุด · ไฟไหม้</b><span>${S.updated ? new Date(S.updated).toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit" }) : ""}</span></div>${h || '<p style="padding:24px 0;color:var(--board-mute)">ยังไม่มีรอบไฟไหม้ในข้อมูลตอนนี้</p>'}<div class="board-f">ราคาต่อท่าน (บาท) ตามที่เว็บต้นทางแจ้ง · <a href="#tours">ดูทั้งหมด</a></div></div>`;
+  };
+  /* ---------- masthead / footer / สถานะ ---------- */
+  V.header = function () {
+    const cur = S.view === "program" || S.view === "departure" ? "tours" : S.view, fav = TF.fav.count(), cm = S.cmp.length;
+    const nav = [["", "หน้าแรก", "home"], ["tours", "ค้นหาทัวร์", "tours"], ["deals", "Deal", "deals"], ["calendar", "ปฏิทิน", "calendar"], ["compare", "เปรียบเทียบ", "compare", cm], ["favorites", "รายการโปรด", "favorites", fav], ["sources", "แหล่งข้อมูล", "sources"]];
+    u.$("#hdr").innerHTML = `<div class="wrap in"><a class="brand" href="#" aria-label="TOUR FIRE หน้าแรก">${TF.logoMark}TOUR FIRE</a>
+      <nav class="nav" aria-label="เมนูหลัก">${nav.map(([h, l, v, n]) => `<a href="#${h}"${cur === v ? ' aria-current="page"' : ""}>${l}${n ? `<sup>${n}</sup>` : ""}</a>`).join("")}</nav><span class="sp"></span>
+      <div class="tools" style="position:relative"><button class="upd-btn" id="updbtn" aria-label="อัปเดตข้อมูล">${ic("refresh")}<span>อัปเดต</span></button>
+        <button class="live-btn" id="statbtn" aria-expanded="false" aria-haspopup="true"><span class="dot ${S.mode}" id="sdot"></span><span class="lt" id="slab"></span></button><div class="pop" id="pop"></div>
+        <button class="ib" id="themebtn" aria-label="สลับธีมสว่าง/มืด" title="สลับธีม">${ic("theme")}</button><button class="ib menu-btn" id="menubtn" aria-label="เมนู">${ic("menu")}</button></div></div>
+      <div class="menu-sheet" id="menusheet" hidden><div class="wrap"><nav>${nav.map(([h, l, v, n]) => `<a href="#${h}"${cur === v ? ' aria-current="page"' : ""}>${l}${n ? ` (${n})` : ""}</a>`).join("")}</nav></div></div>`;
+    V.statusChip(); TF.update.btn();
+  };
+  V.statusChip = function () {
+    const m = S.mode, el = u.$("#slab"); if (!el) return; let t = MODES[m][0];
+    if (m === "live") { const stale = S.updated && (Date.now() - new Date(S.updated)) / 1000 > 3 * S.intervalSec + 180; t = S.running ? "LIVE · กำลังอัปเดต" : "LIVE" + (S.updated ? " · " + ago(S.updated) + "ที่แล้ว" : ""); if (stale) t = "LIVE · ข้อมูลเก่า " + ago(S.updated); }
+    else if (m === "snapshot" && S.updated) t = "สแนปช็อต · " + new Date(S.updated).toLocaleString("th-TH", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+    else if (m === "cached" && S.updated) t = "ไม่สด · " + ago(S.updated) + "ที่แล้ว";
+    el.textContent = t; u.$("#sdot").className = "dot " + m;
+    const st = S.D.status || {}, nx = S.nextRun ? Math.max(0, Math.round((new Date(S.nextRun) - Date.now()) / 1000)) : null, lg = TF.update.last();
+    u.$("#pop").innerHTML = `<h4>${MODES[m][0]} — ${MODES[m][1]}</h4>${S.modeNote ? `<p>${esc(S.modeNote)}</p>` : ""}
+      ${S.updated ? `<div class="kv"><b>ตรวจล่าสุด</b><span>${new Date(S.updated).toLocaleString("th-TH")}</span></div>` : ""}${lg ? `<div class="kv"><b>เปลี่ยนแปลงล่าสุด</b><span>${new Date(lg.ts).toLocaleString("th-TH")}</span></div><p>${esc(TF.update.line(lg))}</p>` : ""}
+      ${m === "live" && nx != null ? `<div class="kv"><b>รอบถัดไป</b><span>${nx >= 60 ? Math.ceil(nx / 60) + " นาที" : nx + " วินาที"}</span></div>` : ""}
+      ${Object.entries(st).map(([k, v]) => `<div class="kv"><b>${esc(V.srcName ? V.srcName(k) : k)}</b><span>${v.ok ? v.programs + " โปรแกรม" : v.stale ? "ใช้ข้อมูลรอบก่อน" : "ผิดพลาด"}</span></div>`).join("")}
+      <p><a class="lnk" href="#sources">รายละเอียดแหล่งข้อมูล</a> · <button class="lnk" data-modal="update">การอัปเดตล่าสุด</button></p>`;
+  };
+  V.footer = function () {
+    u.$("#foot").innerHTML = `<div class="wrap g"><div><h4>TOUR FIRE</h4><p>ที่รวมรอบเดินทางทัวร์ที่ใกล้ออกเดินทางและราคาลดจากหลายเว็บ เพื่อเปรียบเทียบก่อนตัดสินใจ — ไม่ใช่ผู้จำหน่ายทัวร์ ไม่รับจองในระบบ</p></div>
+      <div><h4>เมนู</h4><a href="#tours">ค้นหาทัวร์</a><a href="#deals">Deal</a><a href="#calendar">ปฏิทิน</a><a href="#compare">เปรียบเทียบ</a></div>
+      <div><h4>ข้อมูล</h4><a href="#sources">แหล่งข้อมูลและคุณภาพ</a><a href="#admin">สำหรับผู้ดูแล</a><button class="lnk" data-modal="rank">เกณฑ์จัดอันดับ</button><button class="lnk" data-modal="update">การอัปเดตล่าสุด</button></div>
+      <div><h4>ข้อควรรู้</h4><p>ราคา ที่นั่ง และเงื่อนไขอาจเปลี่ยนได้ทุกเมื่อ โปรดยืนยันกับผู้จัดทัวร์ก่อนจอง ราคาเป็นราคาต่อท่าน (ผู้ใหญ่) ตามที่เว็บต้นทางแสดง</p></div></div>`;
+  };
+  V.tray = function () {
+    const ps = S.cmp.map(k => S.byKey.get(k)).filter(Boolean), t = u.$("#tray");
+    t.classList.toggle("on", ps.length > 0 && S.view !== "compare");
+    t.innerHTML = ps.length ? `<div class="in"><b style="font-size:13px">เปรียบเทียบ ${ps.length}/${TF.cmp.MAX}</b><div class="its">${ps.map(p => `<span class="it"><span>${esc(p.title).slice(0, 44)}</span><button data-uncmp="${esc(p.key)}" aria-label="เอาออก">${ic("close")}</button></span>`).join("")}</div><a class="btn sm" href="#compare">เปรียบเทียบ ${ic("arrow")}</a></div>` : "";
+  };
+  /* ---------- สถานะ: loading / empty / error ---------- */
+  V.loading = () => `<div class="wrap" aria-busy="true" aria-label="กำลังโหลดข้อมูล"><div class="page-h"><span class="label">กำลังโหลด</span><h1 class="h1">กำลังรวบรวมรอบเดินทาง…</h1></div>${'<div class="sk"><div><i></i><i></i></div><div><i></i><i></i><i></i></div><div><i></i></div></div>'.repeat(5)}</div>`;
+  V.empty = (title, text, acts) => `<div class="state"><span class="label">ไม่พบข้อมูล</span><h2>${esc(title)}</h2><p>${esc(text || "")}</p><div class="acts">${acts || ""}</div></div>`;
+  V.error = (title, text, acts) => `<div class="wrap"><div class="state"><span class="label" style="color:var(--bad)">เกิดข้อผิดพลาด</span><h2>${esc(title)}</h2><p>${esc(text || "")}</p><div class="acts">${acts || ""}</div></div></div>`;
+  V.modal = function (kind) {
+    const b = u.$("#modalbox");
+    if (kind === "update") b.innerHTML = TF.update.html(); else if (kind === "rank") b.innerHTML = `<div class="top"><h2 class="h2">เกณฑ์จัดอันดับความคุ้มค่า</h2><button class="ib" data-close aria-label="ปิด">${ic("close")}</button></div>${R.howHTML()}`;
+    u.$("#modal").classList.add("on"); const f = b.querySelector("button,a"); f && f.focus();
+  };
+})();
+
+/* TOUR FIRE — 11 home: หน้าแรก (ป้ายขาออก · ค้นหา · เปลี่ยนแปลงล่าสุด · ดัชนีประเทศ · Deal แนะนำ · แหล่งข้อมูล) */
+(function () {
+  const S = TF.S, u = TF.u, V = TF.views, esc = u.esc, fmt = u.fmt, ic = TF.ic, R = TF.rank;
+  const secHead = (label, right) => `<div class="sec-h"><span class="label">${label}</span>${right || ""}</div>`;
+  V.srcName = k => { const sv = (S.D.status || {})[k]; if (sv && sv.name) return sv.name; const n = k.toLowerCase().replace(/ /g, ""); const p = S.D.programs.find(x => x.source.toLowerCase().replace(/ /g, "").startsWith(n)); return p ? p.source : k; };
+  V.stats = function () {
+    const P = S.D.programs; let deps = 0, minD = null, maxD = null, fire = 0;
+    for (const p of P) { let f = false; for (const d of p._deps) { if (d.seat === "full") continue; deps++; if (d.fire) { f = true; if (!minD || d.price < minD.d.price) minD = { p, d }; } if (!maxD || d.discount > maxD.d.discount) maxD = { p, d }; } if (f) fire++; }
+    const st = S.D.status || {}, ok = Object.values(st).filter(x => x.ok).length;
+    return { programs: P.length, fire, countries: new Set(P.map(p => p.country)).size, deps, minD, maxD, ok, total: Object.keys(st).length };
+  };
+  V.destIndex = function () {
+    const m = new Map(); for (const p of S.D.programs) { const o = V.open(p); if (!o.length) continue; let c = m.get(p.country); if (!c) m.set(p.country, c = { n: 0, min: 1e12, region: p.region }); c.n++; c.min = Math.min(c.min, ...o.map(d => d.price)); }
+    const regs = {}; for (const [k, v] of m) (regs[v.region] ??= []).push([k, v]);
+    return Object.entries(regs).map(([r, a]) => [r, a.sort((x, y) => y[1].n - x[1].n)]).sort((a, b) => b[1].reduce((s, x) => s + x[1].n, 0) - a[1].reduce((s, x) => s + x[1].n, 0));
+  };
+  V.picks = function () {
+    const c = []; for (const p of S.D.programs) { const o = V.open(p); if (!o.length) continue; const d = o.reduce((a, x) => (x.rank || 0) > (a.rank || 0) ? x : a); if ((d.badges || []).includes("recommended")) c.push([p, d]); }
+    c.sort((a, b) => b[1].rank - a[1].rank); const out = [], seen = new Set(); for (const [p, d] of c) { if (seen.has(p.country)) continue; seen.add(p.country); out.push([p, d]); if (out.length === 3) break; } return out;
+  };
+  const lnk = x => x.key && S.byKey.has(x.key) ? V.href.tour(x.key) : x.url, ext = x => x.key && S.byKey.has(x.key) ? "" : ' target="_blank" rel="noopener noreferrer"';
+  V.home = function () {
+    const s = V.stats(), F = S.F, lg = TF.update.last(), dest = V.destIndex(), pk = V.picks(), srcs = Object.entries(S.D.status || {});
+    const sm = (lg && lg.samples) || {}, c = (lg && lg.counts) || {};
+    u.$("#main").innerHTML = `<div class="wrap">
+    <section class="hero"><div class="copy"><span class="label">รอบเดินทางที่ใกล้ออก · ราคาลดตามที่เว็บต้นทางแจ้ง</span>
+      <h1 class="h1">ดูก่อนว่ารอบไหนออกเดินทางเร็ว และราคาลดลงเท่าไหร่</h1>
+      <p class="lede">รวมโปรแกรมและรอบเดินทางจริงจาก ${s.total} เว็บทัวร์ไว้ที่เดียว เทียบราคาข้ามเว็บ ตรวจที่มาของข้อมูลได้ทุกรายการ แล้วไปจองกับผู้จัดโดยตรง</p>
+      <form class="sform" id="hsearch" role="search"><div class="field"><label for="hq">ค้นหา</label><input id="hq" value="${esc(F.q)}" placeholder="จุดหมาย ไม่ลงร้าน 5 วัน งบ 20000" autocomplete="off"></div>
+        <div class="field"><label for="hfrom">ออกเดินทางตั้งแต่</label><input type="date" id="hfrom" value="${esc(F.from)}"></div><div class="field"><label for="hto">ถึงวันที่</label><input type="date" id="hto" value="${esc(F.to)}"></div>
+        <div class="field"><label for="hmax">งบสูงสุด (บาท)</label><input type="number" inputmode="numeric" min="0" step="500" id="hmax" value="${esc(F.pmax)}" placeholder="ไม่จำกัด"></div>
+        <div class="go"><button class="btn pri" type="submit">${ic("search")}ค้นหาทัวร์</button><span class="mute" style="font-size:13px">หรือ <a class="lnk" href="#deals">ดู Deal ที่คัดตามเกณฑ์</a> · <a class="lnk" href="#calendar">เปิดปฏิทิน</a></span></div></form>
+    </div><div id="board">${V.board(8)}</div></section>
+    <div class="facts" aria-label="ภาพรวมข้อมูล"><div><b>${fmt(s.programs)}</b><span>โปรแกรมทั้งหมด</span></div><div><b>${fmt(s.fire)}</b><span>โปรแกรมไฟไหม้</span></div><div><b>${fmt(s.countries)}</b><span>ประเทศ</span></div><div><b>${fmt(s.deps)}</b><span>รอบเดินทางที่ยังไม่เต็ม</span></div>
+      <div><b>${s.minD ? "฿" + fmt(s.minD.d.price) : "-"}</b><span>ไฟไหม้ถูกที่สุด</span></div><div><b>${s.maxD ? "−" + s.maxD.d.discount + "%" : "-"}</b><span>ลดสูงสุด</span></div></div>
+
+    <section class="sec">${secHead("เปลี่ยนไปล่าสุด", `<button class="lnk" data-modal="update">รายละเอียดการอัปเดต</button>`)}
+      <p class="mute" style="font-size:14px;margin-bottom:var(--s4)">ตรวจข้อมูลล่าสุด <b class="mono" style="color:var(--ink)">${S.updated ? esc(new Date(S.updated).toLocaleString("th-TH", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })) : "-"}</b>${lg ? ` · เปลี่ยนแปลงล่าสุด <b class="mono" style="color:var(--ink)">${esc(new Date(lg.ts).toLocaleString("th-TH", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }))}</b>` : ""}</p>
+      ${!lg ? '<p class="mute">ยังไม่มีบันทึกการเปลี่ยนแปลง จะแสดงเมื่อมีการอัปเดตรอบถัดไป</p>' : lg.first ? `<p>ชุดข้อมูลแรก: ${fmt(lg.totals.programs)} โปรแกรม · ${fmt(lg.totals.departures)} รอบเดินทาง (ยังไม่มีรอบก่อนหน้าให้เทียบ)</p>` : `
+      <div class="counts">${TF.update.parts(c).map(x => `<span>${esc(x.replace(/([+−]?[\d,]+)$/, "")).trim()} <b>${esc(x.match(/([+−]?[\d,]+)$/)[1])}</b></span>`).join("") || "<span>ไม่มีการเปลี่ยนแปลงในรอบล่าสุด</span>"}</div>
+      <div class="twocol"><div><h3 class="label" style="margin-bottom:6px">ราคาลดมากสุดในรอบนี้</h3>${(sm.price_drops || []).length ? `<ul class="list-plain">${sm.price_drops.slice(0, 5).map(x => `<li><span><a href="${esc(lnk(x))}"${ext(x)}>${esc(x.title)}</a><br><span class="mute" style="font-size:12.5px">${esc(u.dshort(x.start))} · ${esc(x.source)}</span></span><span class="v"><s>${fmt(x.was)}</s>${fmt(x.now)}</span></li>`).join("")}</ul>` : '<p class="mute">ไม่มี</p>'}</div>
+        <div><h3 class="label" style="margin-bottom:6px">โปรแกรมใหม่</h3>${(sm.programs_new || []).length ? `<ul class="list-plain">${sm.programs_new.slice(0, 5).map(x => `<li><span><a href="${esc(lnk(x))}"${ext(x)}>${esc(x.title)}</a><br><span class="mute" style="font-size:12.5px">${esc(x.country)} · ${esc(x.source)}</span></span><span class="v">${x.price ? fmt(x.price) : ""}</span></li>`).join("")}</ul>` : '<p class="mute">ไม่มี</p>'}</div></div>`}
+    </section>
+
+    <section class="sec">${secHead("สำรวจตามประเทศ", `<a class="lnk" href="#tours">ดูทัวร์ทั้งหมด</a>`)}<div class="dest">${dest.map(([r, a]) => `<div class="reg"><h3>${esc(r)}</h3>${a.slice(0, 7).map(([k, v]) => `<a href="#tours" data-country="${esc(k)}"><b>${esc(k)}</b><span>${v.n} โปรแกรม · เริ่ม ${fmt(v.min)}</span></a>`).join("")}</div>`).join("")}</div></section>
+
+    ${pk.length ? `<section class="sec">${secHead("Deal ที่คัดตามเกณฑ์", `<button class="lnk" data-modal="rank">เกณฑ์จัดอันดับ</button>`)}<div class="picks">${pk.map(([p, d]) => { const parts = R.PARTS.map((x, i) => [x[1], d.sp[i], x[2]]).sort((a, b) => b[1] / b[2] - a[1] / a[2]).slice(0, 3); return `<article class="pick"><span class="label">${esc(p.country)} · ${esc(p.source)}</span>
+      <h3 class="h3"><a href="${V.href.dep(p.key, d.start)}">${esc(p.title)}</a></h3><div class="mute" style="font-size:13px">${esc(u.dshort(d.start))} · ${p.days ? p.days + " วัน" : ""} · อีก ${d.days_left} วัน</div>
+      <div class="fig"><b>฿${fmt(d.price)}</b>${d.price_old ? `<s>${fmt(d.price_old)}</s><em>−${d.discount}%</em>` : ""}</div>
+      <ul class="why">${parts.map(x => `<li><span>${esc(x[0])}</span><span>${x[1]}/${x[2]}</span></li>`).join("")}<li><span><b>Deal Score</b></span><span><b>${d.rank}/100</b></span></li></ul></article>`; }).join("")}</div></section>` : ""}
+
+    <section class="sec">${secHead("แหล่งข้อมูล", `<a class="lnk" href="#sources">ดูความครอบคลุมและข้อจำกัด</a>`)}
+      <div class="tw"><table><tr><th>เว็บ</th><th class="r">โปรแกรม</th><th class="r">ไฟไหม้</th><th class="pl">สถานะ</th></tr>${srcs.map(([k, v]) => `<tr><td>${esc(V.srcName(k))}</td><td class="r mono">${fmt(v.programs)}</td><td class="r mono">${fmt(v.fire)}</td><td class="pl">${v.ok ? '<span class="mk ok">ปกติ</span>' : v.stale ? '<span class="mk warn">ใช้ข้อมูลรอบก่อน</span>' : '<span class="mk bad">ผิดพลาด</span>'}</td></tr>`).join("")}</table></div></section></div>`;
+    V.footer();
+  };
+})();
+
+/* TOUR FIRE — 12 tours: หน้าค้นหาและกรอง (แถบกรอง + รายการแถวดีล) */
+(function () {
+  const S = TF.S, u = TF.u, V = TF.views, esc = u.esc, fmt = u.fmt, ic = TF.ic, R = TF.rank, SE = TF.search;
+  const chk = (attr, val, label, n, on) => `<label class="chk${n === 0 && !on ? " z" : ""}"><input type="checkbox" data-${attr}="${esc(val)}"${on ? " checked" : ""}><span>${esc(label)}</span><span class="n">${n || 0}</span></label>`;
+  V.toursShell = function () {
+    const F = S.F;
+    u.$("#main").innerHTML = `<div class="wrap"><div class="page-h"><span class="label">ค้นหาและกรอง</span><h1 class="h1">ทัวร์ทั้งหมด</h1></div>
+     <form class="sform" id="tsearch" style="margin-top:0;margin-bottom:var(--s5)" role="search"><div class="field"><label for="q">ค้นหา</label><input id="q" value="${esc(F.q)}" placeholder="จุดหมาย เมือง สายการบิน รหัสทัวร์ หรือพิมพ์เป็นประโยค เช่น ไม่ลงร้าน 5 วัน งบ 20000" autocomplete="off"></div>
+       <div class="field"><label for="from">ออกเดินทางตั้งแต่</label><input type="date" id="from" value="${esc(F.from)}"></div><div class="field"><label for="to">ถึงวันที่</label><input type="date" id="to" value="${esc(F.to)}"></div><div class="field"><label for="pmax">งบสูงสุด (บาท)</label><input type="number" inputmode="numeric" min="0" step="500" id="pmax" value="${esc(F.pmax)}" placeholder="ไม่จำกัด"></div></form>
+     <div class="understood mute" id="understood" style="font-size:13px;margin:-8px 0 var(--s3)"></div><div id="presets" class="quick" style="margin:0 0 var(--s4)"></div>
+     <div class="tlayout"><aside class="fcol" id="fcol" aria-label="ตัวกรอง"><div class="shead"><b>ตัวกรอง</b><button class="btn pri sm" id="sdone">ดูผลลัพธ์</button></div><div id="facets"></div></aside>
+      <section><div class="tabs" id="dealtabs" role="tablist"></div><div class="resbar"><h2 id="rc"></h2><div style="display:flex;gap:var(--s3);align-items:center"><button class="btn sm only-small" id="fab">${ic("filter")}ตัวกรอง <span id="fabn"></span></button>
+        <select class="sel" id="sort" aria-label="เรียงตาม"><option value="score">คะแนนดีล</option><option value="date">ออกเดินทางเร็วสุด</option><option value="price">ราคาถูกสุด</option><option value="disc">ลดมากสุด</option><option value="scarce">ที่นั่งใกล้เต็ม</option></select></div></div>
+       <div class="activef" id="active"></div><div id="list"></div></section></div></div>`;
+    u.$("#sort").value = S.F.sort;
+  };
+  V.presets = function () {
+    const F = S.F, t = u.today(), a = n => u.iso(u.addDays(t, n)), P = [["ทั้งหมด", "", ""], ["7 วันนี้", a(0), a(7)], ["14 วัน", a(0), a(14)], ["30 วัน", a(0), a(30)]];
+    const w = t.getDay(), toSat = (6 - w + 7) % 7; P.push(["สุดสัปดาห์นี้", a(toSat), a(toSat + 1)]);
+    for (let k = 0; k < 4; k++) { const d = new Date(t.getFullYear(), t.getMonth() + k, 1); P.push([u.MONF[d.getMonth()], u.iso(d), u.iso(new Date(d.getFullYear(), d.getMonth() + 1, 0))]); }
+    for (const h of TF.HOLIDAYS) if (h.to >= u.iso(t)) P.push([h.label, h.from, h.to]);
+    V._presets = P;
+    const el = u.$("#presets"); if (el) el.innerHTML = '<span class="label" style="align-self:center">ช่วงเวลา</span>' + P.map(([l, s, e], i) => `<button class="lnk${F.from === s && F.to === e ? " cur" : ""}" data-pi="${i}" style="${F.from === s && F.to === e ? "color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--fire)" : ""}">${esc(l)}</button>`).join("");
+  };
+  V.facets = function () {
+    const F = S.F, cc = SE.facet("country", p => p.country), sc = SE.facet("source", p => p.source), ac = SE.facet("airline", p => p._air), cic = SE.facet("city", p => p.destination), dc = SE.facet("days", p => SE.bucketDays(p.days)), nc = SE.facet("nights", p => SE.bucketNights(p.nights));
+    const regs = {}; for (const p of S.D.programs) (regs[p.region] ??= new Set()).add(p.country);
+    const ro = Object.keys(regs).sort((a, b) => [...regs[b]].reduce((x, c) => x + (cc.get(c) || 0), 0) - [...regs[a]].reduce((x, c) => x + (cc.get(c) || 0), 0));
+    const cH = ro.map(r => { const cs = [...regs[r]].filter(c => cc.get(c) || F.country.has(c)).sort((a, b) => (cc.get(b) || 0) - (cc.get(a) || 0)); return cs.length ? `<div class="freg">${esc(r)}</div>` + cs.map(c => chk("c", c, c, cc.get(c), F.country.has(c))).join("") : ""; }).join("");
+    const cities = [...cic].sort((a, b) => b[1] - a[1]).slice(0, S.showCities ? 60 : 8), airs = [...ac].sort((a, b) => b[1] - a[1]).slice(0, S.showAir ? 60 : 8);
+    const seg = (items, cur, attr) => `<div class="seg">${items.map(([v, l, n]) => `<button class="${cur === v ? "on" : ""}" data-${attr}="${esc(v)}">${esc(l)}${n != null && v ? ` <span class="mono" style="opacity:.6;font-size:11px">${n}</span>` : ""}</button>`).join("")}</div>`;
+    const bands = [["≤10,000", "", "10000"], ["10–20k", "10000", "20000"], ["20–40k", "20000", "40000"], ["40k+", "40000", ""]];
+    u.$("#facets").innerHTML = `
+    <div class="fgrp"><h3>ประเทศ ${F.country.size ? '<button class="lnk" data-clr="country">ล้าง</button>' : ""}</h3>${cH || '<span class="mute" style="font-size:13px">ไม่มีผลตามตัวกรอง</span>'}</div>
+    ${cities.length ? `<div class="fgrp"><h3>เมือง / จุดหมาย ${F.city.size ? '<button class="lnk" data-clr="city">ล้าง</button>' : ""}</h3>${cities.map(([c, n]) => chk("city", c, c, n, F.city.has(c))).join("")}${cic.size > 8 ? `<button class="lnk" style="font-size:13px;margin-top:6px" data-more="cities">${S.showCities ? "แสดงน้อยลง" : "แสดงทั้งหมด (" + cic.size + ")"}</button>` : ""}</div>` : ""}
+    <div class="fgrp"><h3>ช่วงราคา (บาท/ท่าน)</h3><div class="range"><div class="field"><label for="pmin">ตั้งแต่</label><input id="pmin" type="number" inputmode="numeric" min="0" value="${esc(F.pmin)}"></div><div class="field"><label for="pmax2">ถึง</label><input id="pmax2" type="number" inputmode="numeric" min="0" value="${esc(F.pmax)}"></div></div>
+      <div class="seg" style="margin-top:var(--s3)">${bands.map(([l, a, b]) => `<button class="${F.pmin === a && F.pmax === b ? "on" : ""}" data-pa="${a}" data-pb="${b}">${l}</button>`).join("")}</div></div>
+    <div class="fgrp"><h3>ส่วนลด</h3>${seg([[0, "ทั้งหมด"], [10, "≥10%"], [20, "≥20%"], [30, "≥30%"], [40, "≥40%"]].map(([v, l]) => [String(v), l]), String(F.dmin), "m")}</div>
+    <div class="fgrp"><h3>จำนวนวัน</h3>${seg([["", "ทั้งหมด"], ["1-3", "1–3"], ["4-5", "4–5"], ["6-7", "6–7"], ["8-99", "8+"]].map(([v, l]) => [v, l, dc.get(v)]), F.days, "d")}<h3 style="margin-top:var(--s4)">จำนวนคืน</h3>${seg([["", "ทั้งหมด"], ["0-2", "0–2"], ["3-4", "3–4"], ["5-6", "5–6"], ["7-99", "7+"]].map(([v, l]) => [v, l, nc.get(v)]), F.nights, "n")}</div>
+    <div class="fgrp"><h3>สถานะที่นั่ง</h3>${seg([["", "ทั้งหมด"], ["low", "เหลือน้อยขึ้นไป"], ["almost", "ใกล้เต็ม"]], F.seat, "seat")}<p class="mute" style="font-size:12px;margin:8px 0 0">จำนวนที่นั่งจริงมีเฉพาะบางเว็บ ที่เหลือใช้สถานะที่เว็บแสดง</p></div>
+    ${airs.length ? `<div class="fgrp"><h3>สายการบิน ${F.airline.size ? '<button class="lnk" data-clr="airline">ล้าง</button>' : ""}</h3>${airs.map(([a, n]) => chk("air", a, a, n, F.airline.has(a))).join("")}${ac.size > 8 ? `<button class="lnk" style="font-size:13px;margin-top:6px" data-more="air">${S.showAir ? "แสดงน้อยลง" : "แสดงทั้งหมด (" + ac.size + ")"}</button>` : ""}</div>` : ""}
+    <div class="fgrp"><h3>ตัวเลือก</h3><label class="chk"><input type="checkbox" id="ofire"${F.fire ? " checked" : ""}><span>เฉพาะรอบไฟไหม้ / ลดราคา</span></label><label class="chk"><input type="checkbox" id="odirect"${F.direct ? " checked" : ""}><span>บินตรง</span></label><label class="chk"><input type="checkbox" id="onoshop"${F.noshop ? " checked" : ""}><span>ไม่ลงร้าน</span></label></div>
+    <div class="fgrp"><h3>แหล่งข้อมูล ${F.source.size ? '<button class="lnk" data-clr="source">ล้าง</button>' : ""}</h3>${[...new Set(S.D.programs.map(p => p.source))].sort().map(s => chk("s", s, s, sc.get(s), F.source.has(s))).join("")}</div>`;
+  };
+  V.dealTabs = function () {
+    const F = S.F, saved = F.badge, counts = {};
+    for (const [c] of R.TABS) { if (!c) continue; F.badge = c; let n = 0; for (const p of S.D.programs) if (SE.view(p, "badge") && p._deps.some(d => SE.depOK(d, F) && d.badges && d.badges.includes(c))) n++; counts[c] = n; } F.badge = saved;
+    u.$("#dealtabs").innerHTML = R.TABS.map(([c, l]) => `<button role="tab" aria-selected="${F.badge === c}" class="${F.badge === c ? "on" : ""}" data-badge="${c}" ${c ? `title="${esc(R.BADGES[c].tip)}"` : ""}>${l}${c ? `<sup>${counts[c]}</sup>` : ""}</button>`).join("") + `<button data-modal="rank" style="margin-left:auto;color:var(--marine)">เกณฑ์จัดอันดับ</button>`;
+  };
+  V.active = function () {
+    const F = S.F, Q = SE.pq(), T = [];
+    if (F.from || F.to) T.push(["date", `${F.from ? u.dfull(F.from) : "…"} – ${F.to ? u.dfull(F.to) : "…"}`]);
+    F.country.forEach(c => T.push(["c:" + c, c])); F.city.forEach(c => T.push(["city:" + c, c])); F.airline.forEach(a => T.push(["air:" + a, a])); F.source.forEach(s => T.push(["s:" + s, s]));
+    if (F.pmin !== "" || F.pmax !== "") T.push(["price", `฿${F.pmin ? fmt(F.pmin) : 0} – ${F.pmax ? fmt(F.pmax) : "ไม่จำกัด"}`]);
+    if (F.dmin) T.push(["disc", "ลด ≥" + F.dmin + "%"]); if (F.days) T.push(["days", F.days.replace("-99", "+").replace("-", "–") + " วัน"]); if (F.nights) T.push(["nights", F.nights.replace("-99", "+").replace("-", "–") + " คืน"]);
+    if (F.seat) T.push(["seat", F.seat === "almost" ? "ใกล้เต็ม" : "เหลือน้อยขึ้นไป"]); if (F.direct) T.push(["direct", "บินตรง"]); if (F.noshop) T.push(["noshop", "ไม่ลงร้าน"]);
+    if (F.badge) T.push(["badge", R.BADGES[F.badge].label]); if (!F.fire) T.push(["fireoff", "รวมรอบราคาปกติ"]);
+    u.$("#active").innerHTML = T.map(([k, l]) => `<span class="tag">${esc(l)}<button data-rm="${esc(k)}" aria-label="ลบตัวกรอง ${esc(l)}">${ic("close")}</button></span>`).join("") + (T.length > 1 ? '<button class="lnk" style="font-size:13px" data-rm="*">ล้างทั้งหมด</button>' : "");
+    u.$("#fabn").textContent = T.length ? `(${T.length})` : "";
+    u.$("#understood").innerHTML = Q.why.length ? `ระบบเข้าใจว่า: ${Q.why.map(w => `<b style="color:var(--ink)">${esc(w)}</b>`).join(" · ")}${Q.text ? ` · คำค้น “${esc(Q.text)}”` : ""}` : "";
+  };
+  V.list = function () {
+    const rows = SE.results(); V._rows = rows;
+    const nd = rows.reduce((s, [, d]) => s + d.length, 0), cn = new Set(rows.map(([p]) => p.country)).size;
+    u.$("#rc").innerHTML = `${fmt(rows.length)} โปรแกรม<small>${fmt(nd)} รอบเดินทาง · ${cn} ประเทศ</small>`;
+    u.$("#list").innerHTML = rows.length ? `<div class="rows">${rows.slice(0, S.shown).map(([p, d]) => V.row(p, d)).join("")}</div>${rows.length > S.shown ? `<button class="btn more-row" id="more">แสดงเพิ่ม (เหลืออีก ${fmt(rows.length - S.shown)})</button><div id="sentinel" style="height:1px"></div>` : ""}`
+      : V.empty("ไม่พบทัวร์ตามเงื่อนไขนี้", "ลองขยายช่วงวันที่ เพิ่มงบ หรือลดตัวกรองบางข้อ", '<button class="btn pri" data-rm="*">ล้างตัวกรองทั้งหมด</button>');
+  };
+  V.tours = function () { if (!u.$("#tsearch")) V.toursShell(); V.update_tours(); };
+  V.update_tours = function () {
+    V.dealTabs(); V.facets(); V.active(); V.list();
+    const F = S.F; for (const [id, v] of [["q", F.q], ["from", F.from], ["to", F.to], ["pmax", F.pmax]]) { const el = u.$("#" + id); if (el && el !== document.activeElement && el.value !== v) el.value = v; }
+    V.presets(); TF.app.observe();
+  };
+})();
+
+/* TOUR FIRE — 13 detail: หน้ารายละเอียดโปรแกรม และหน้ารายละเอียดรอบเดินทาง */
+(function () {
+  const S = TF.S, u = TF.u, V = TF.views, esc = u.esc, fmt = u.fmt, ic = TF.ic, R = TF.rank;
+  const monthLabel = s => { const d = u.pd(s); return u.MONF[d.getMonth()] + " " + (d.getFullYear() + 543); };
+  const stamp = () => S.updated ? new Date(S.updated).toLocaleString("th-TH", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "-";
+  const scoreBars = d => d && d.sp ? R.PARTS.map((x, i) => `<div class="scorebar"><span>${x[1]}</span><i style="--w:${d.sp[i] / x[2] * 100}%"></i><b>${d.sp[i]}/${x[2]}</b></div>`).join("") + `<div class="scorebar" style="border-top:1px solid var(--ink)"><span><b>Deal Score</b></span><i style="--w:${d.rank}%"></i><b>${d.rank}/100</b></div>` : "";
+  const histBox = (key, start) => `<div class="hist" data-hist="${esc(key)}|${esc(start)}"><p class="mute" style="font-size:13px">${TF.data.hasHistory ? "กำลังโหลด…" : "ไม่มีประวัติราคา: โหมดนี้ไม่ได้เชื่อมต่อฐานข้อมูลที่บันทึกประวัติ"}</p></div>`;
+  V.loadHist = function () {
+    for (const el of u.$$("[data-hist]")) {
+      if (el.dataset.done) continue; el.dataset.done = 1; const [k, s] = el.dataset.hist.split("|"); if (!TF.data.hasHistory || !s) continue;
+      TF.data.history(k, s).then(h => {
+        if (!h || !h.points || !h.points.length) { el.innerHTML = '<p class="mute" style="font-size:13px">ยังไม่มีประวัติราคาของรอบนี้</p>'; return; }
+        const pts = h.points; if (pts.length < 2) { el.innerHTML = `<p style="font-size:14px">เริ่มบันทึกเมื่อ ${esc(new Date(pts[0].ts).toLocaleString("th-TH"))} ที่ <b class="mono">฿${fmt(pts[0].price)}</b></p><p class="mute" style="font-size:13px">มีเพียง 1 จุด จึงยังไม่แสดงแนวโน้ม (บันทึกเมื่อราคาเปลี่ยน)</p>`; return; }
+        const mn = Math.min(...pts.map(x => x.price)), mx = Math.max(...pts.map(x => x.price)), W = 480, H = 96, x = i => 8 + i * (W - 16) / (pts.length - 1), y = v => mx === mn ? H / 2 : 10 + (H - 24) * (1 - (v - mn) / (mx - mn));
+        el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="ประวัติราคา ${pts.length} จุด"><polyline fill="none" stroke="var(--ink)" stroke-width="1.5" points="${pts.map((q, i) => x(i) + "," + y(q.price)).join(" ")}"/>${pts.map((q, i) => `<rect x="${x(i) - 2.5}" y="${y(q.price) - 2.5}" width="5" height="5" fill="var(--fire)"/>`).join("")}</svg><p class="mute" style="font-size:12.5px;margin-top:6px">${pts.length} จุดจริง · ต่ำสุด ฿${fmt(mn)} · สูงสุด ฿${fmt(mx)} · ล่าสุด ฿${fmt(pts[pts.length - 1].price)}</p>`;
+      });
+    }
+  };
+  V.notFound = (what, back) => { u.$("#main").innerHTML = `<div class="wrap">${V.empty(what, "ข้อมูลนี้อาจหมดรอบ ถูกถอดออกจากเว็บต้นทาง หรือลิงก์ไม่ถูกต้อง", `<a class="btn pri" href="${back || "#tours"}">กลับไปค้นหาทัวร์</a>`)}</div>`; V.footer(); };
+  const noteBlock = p => (p.stale ? `<div class="callout"><b>ข้อมูลของเว็บ ${esc(p.source)} ไม่ใช่ข้อมูลใหม่:</b> รอบล่าสุดดึงข้อมูลจากเว็บนี้ไม่สำเร็จ จึงแสดงข้อมูลจากรอบก่อน โปรดตรวจกับเว็บต้นทาง</div>` : "") +
+    (p._deps.some(d => d.flags) ? '<div class="callout">บางรอบมีค่าที่ขัดแย้งกันตามที่เว็บต้นทางแสดง (เช่น วันกลับก่อนวันไป) ระบบเก็บค่าตามต้นฉบับและติดธงไว้ ไม่แก้ไข</div>' : "") +
+    (!p.days || !p.airline ? '<div class="callout">ฟิลด์ที่เว็บต้นทางไม่ระบุ (เช่น สายการบิน หรือจำนวนวัน) แสดงเป็นว่าง ระบบไม่เดาค่า</div>' : "");
+  /* ============ โปรแกรม ============ */
+  V.program = function (key) {
+    const p = S.byKey.get(key); if (!p) return V.notFound("ไม่พบโปรแกรมนี้");
+    const open = V.open(p), all = p._deps.slice().sort((a, b) => a.start < b.start ? -1 : a.start > b.start ? 1 : a.price - b.price);
+    const best = open.length ? open.reduce((a, d) => d.price < a.price ? d : a) : all[0], top = open.length ? open.reduce((a, d) => (d.rank || 0) > (a.rank || 0) ? d : a) : all[0], next = open[0] || all[0];
+    const ms = TF.cmp.matchesOf(p), rows = TF.cmp.priceRows(p), fav = TF.fav.has(key), inC = TF.cmp.has(key);
+    const groups = []; for (const d of all) { const m = monthLabel(d.start); (groups.length && groups[groups.length - 1][0] === m ? groups[groups.length - 1][1] : (groups.push([m, []]), groups[groups.length - 1][1])).push(d); }
+    const similar = S.D.programs.filter(q => q.key !== key && q.country === p.country && q.days && p.days && Math.abs(q.days - p.days) <= 1 && V.open(q).length && q.source !== p.source).sort((a, b) => Math.max(...V.open(b).map(d => d.rank || 0)) - Math.max(...V.open(a).map(d => d.rank || 0))).slice(0, 3);
+    u.$("#main").innerHTML = `<div class="wrap page-bottom-pad"><div class="crumb"><a href="#">หน้าแรก</a> › <a href="#tours" data-country="${esc(p.country)}">${esc(p.country)}</a>${p.destination && p.destination !== p.country ? " › " + esc(p.destination) : ""}</div>
+     <div class="dgrid"><div><header class="dhead"><div class="kick">${esc(p.country)}${p.destination && p.destination !== p.country ? " · " + esc(p.destination) : ""} · ข้อมูลจาก ${esc(p.source)}</div><h1 class="h1">${esc(p.title || p.code || p.id)}</h1>
+       ${p.image ? `<figure class="hero-img"><img src="${esc(p.image)}" alt="ภาพประกอบโปรแกรม ${esc(p.title || "")}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><figcaption>ภาพจาก ${esc(p.source)} · <a class="lnk" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">ดูที่เว็บต้นทาง</a></figcaption></figure>` : ""}
+       <div class="marks" style="display:flex;gap:6px 16px;flex-wrap:wrap;margin-bottom:var(--s4)">${V.marks(open)}</div>
+       <dl class="facts-dl"><div><dt>ระยะเวลา</dt><dd>${p.days ? p.days + " วัน" + (p.nights ? " " + p.nights + " คืน" : "") : "ไม่ระบุ"}</dd></div><div><dt>สายการบิน</dt><dd>${esc(p.airline || "ไม่ระบุ")}</dd></div><div><dt>เที่ยวบิน</dt><dd>${p.direct ? "บินตรง" : "ไม่ระบุว่าบินตรง"}</dd></div><div><dt>ร้านรัฐบาล</dt><dd>${p.no_shop ? "ไม่ลงร้าน" : "ไม่ระบุ"}</dd></div><div><dt>รอบที่ยังไม่เต็ม</dt><dd class="mono">${open.length}/${all.length}</dd></div><div><dt>รหัสต้นทาง</dt><dd class="mono" style="font-size:14px">${esc(p.code || p.id)}</dd></div></dl></header>
+      ${noteBlock(p)}
+      <section class="dsec"><h2>รอบเดินทาง</h2>${groups.map(([m, ds]) => `<div class="month">${esc(m)}</div><div class="tw"><table class="dtab"><tr><th>ออกเดินทาง</th><th>กลับ</th><th>อีก</th><th>ที่นั่ง</th><th class="r">ราคา/ท่าน</th><th class="r">ราคาเดิม</th></tr>${ds.map(d => { const st = V.seat(d); return `<tr style="${d.seat === "full" ? "opacity:.5" : ""}"><td class="d"><a href="${V.href.dep(key, d.start)}">${d.fire ? '<span class="mk fire" style="margin-right:6px"></span>' : ""}${esc(u.dshort(d.start))}</a></td><td class="mono" style="font-size:13px">${esc(u.dshort(d.end))}</td><td class="mono" style="font-size:13px">${d.days_left} วัน</td><td class="${st.lo ? "s-lo" : ""}" style="${st.lo ? "color:var(--warn);font-weight:600" : ""}">${esc(st.t)}</td><td class="p">฿${fmt(d.price)}</td><td class="r mono" style="font-size:13px">${d.price_old ? `<s class="mute">${fmt(d.price_old)}</s> <span style="color:var(--fire)">−${d.discount}%</span>` : "-"}</td></tr>`; }).join("")}</table></div>`).join("")}</section>
+      ${p.highlights || p.perks || (p.hotels || []).length ? `<section class="dsec"><h2>ไฮไลท์และที่พัก</h2>${p.highlights ? `<p style="margin-bottom:var(--s3)">${esc(p.highlights)}</p>` : ""}${p.perks ? `<p class="mute" style="margin-bottom:var(--s3)">${esc(p.perks)}</p>` : ""}${(p.hotels || []).length ? `<p><span class="label">ที่พัก</span><br>${esc(p.hotels.slice(0, 4).join(" · "))}</p>` : ""}</section>` : ""}
+      <section class="dsec"><h2>เปรียบเทียบข้ามเว็บ</h2>${ms.length ? `<p class="mute" style="font-size:13.5px;margin-bottom:var(--s3)">โปรแกรมคล้ายกันจากเว็บอื่น ระบบจับคู่อัตโนมัติจากข้อความ วันออกเดินทาง จำนวนวัน และสายการบิน โปรดตรวจสอบเองก่อนตัดสินใจ</p><div class="tw"><table><tr><th>โปรแกรม</th><th>เว็บ</th><th>วัน</th><th class="r">ความมั่นใจ</th></tr>${ms.slice(0, 5).map(m => { const [c, l] = TF.cmp.confLevel(m.conf); return `<tr><td><a href="${V.href.tour(m.key)}">${esc(m.p.title).slice(0, 70)}</a><br><span class="mute" style="font-size:12.5px">${esc(TF.cmp.reasons(m.why).join(" · "))}</span></td><td>${esc(m.p.source)}</td><td class="mono">${m.p.days || "?"}</td><td class="r"><b class="mono">${Math.round(m.conf * 100)}%</b><br><span class="mute" style="font-size:12px">${l}</span></td></tr>`; }).join("")}</table></div>
+        ${rows.length ? `<h3 class="label" style="margin:var(--s5) 0 6px">ราคาในวันออกเดินทางเดียวกัน</h3><div class="tw"><table><tr><th>วันออกเดินทาง</th><th class="r">${esc(p.source)}</th><th class="r">เว็บอื่น</th></tr>${rows.map(r => `<tr><td class="mono">${esc(u.dshort(r.start))}</td><td class="r mono">฿${fmt(r.mine)}</td><td class="r mono">${r.others.map(o => `${esc(o.src)} ฿${fmt(o.price)}`).join("<br>")}</td></tr>`).join("")}</table></div>` : ""}
+        <button class="btn" style="margin-top:var(--s4)" data-cmpmatch="${esc(key)}">${ic("compare")}เปรียบเทียบกับที่จับคู่ได้</button>` : '<p class="mute">ไม่พบโปรแกรมใกล้เคียงจากเว็บอื่น (ไม่ได้แปลว่าไม่มี เพียงระบบไม่มั่นใจพอที่จะจับคู่)</p>'}</section>
+      <section class="dsec"><h2>คะแนนความคุ้มค่า (รอบที่ดีที่สุด)</h2>${scoreBars(top)}<p class="mute" style="font-size:12.5px;margin-top:8px">กลุ่มเทียบราคา: ${esc(p.peer ? p.peer.group : "-")}${p.peer && p.peer.n < 8 ? " — ข้อมูลน้อยกว่า 8 รอบ จึงให้คะแนนราคากลาง" : p.peer ? ` · ${p.peer.n} รอบ` : ""} · <button class="lnk" data-modal="rank">อ่านเกณฑ์ทั้งหมด</button></p></section>
+      ${best ? `<section class="dsec"><h2>ประวัติราคา (รอบ ${esc(u.dshort(best.start))})</h2>${histBox(key, best.start)}</section>` : ""}
+      ${similar.length ? `<section class="dsec"><h2>โปรแกรมใกล้เคียงในประเทศเดียวกัน</h2><div class="rows">${similar.map(q => V.row(q, V.open(q), { noTicks: true })).join("")}</div></section>` : ""}
+      <section class="dsec"><h2>แหล่งที่มาของข้อมูล</h2><p style="font-size:14px">ข้อมูลโปรแกรมนี้มาจาก <b>${esc(p.source)}</b> ตรวจล่าสุด ${esc(stamp())} · รหัสต้นทาง <span class="mono">${esc(p.id)}</span><br>${V.srcLink(p, "เปิดหน้าต้นฉบับ")} · <a class="lnk" href="#sources">ดูข้อจำกัดของแหล่งนี้</a></p></section></div>
+     <aside><div class="side-p"><span class="label">${open.length > 1 ? "เริ่มต้น/ท่าน" : "ราคา/ท่าน"}</span><div><span class="big">฿${fmt(best.price)}</span></div>${best.price_old ? `<div><s>฿${fmt(best.price_old)}</s><span class="off">−${best.discount}%</span></div>` : ""}
+       <p class="mute" style="font-size:13px;margin-top:var(--s3)">รอบที่ออกเร็วสุด ${esc(u.dshort(next.start))} · อีก ${next.days_left} วัน · ที่นั่ง ${esc(V.seat(next).t)}</p>
+       <a class="btn pri" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">ดูและจองที่ ${esc(p.source)} ${ic("ext")}</a>
+       <div style="display:flex;gap:var(--s2);margin-top:var(--s3)"><button class="btn sm${fav ? " on" : ""}" style="flex:1;justify-content:center" data-fav-p="${esc(key)}">${ic("heart", fav ? "fill" : "")}${fav ? "บันทึกแล้ว" : "บันทึก"}</button><button class="btn sm${inC ? " on" : ""}" style="flex:1;justify-content:center" data-cmp-p="${esc(key)}">${ic(inC ? "check" : "compare")}${inC ? "เลือกแล้ว" : "เปรียบเทียบ"}</button></div>
+       <p class="src">TOUR FIRE รวบรวมข้อมูลเพื่อเปรียบเทียบ ไม่ได้รับจองหรือขายทัวร์ การจองและเงื่อนไขเป็นของ ${esc(p.source)} · ราคาตามที่เว็บต้นทางแจ้ง ณ ${esc(stamp())}</p></div></aside></div></div>
+     <div class="sticky-cta"><span class="big">฿${fmt(best.price)}</span><a class="btn pri" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">ไปจองที่ ${esc(p.source)} ${ic("ext")}</a></div>`;
+    V.footer(); V.loadHist();
+  };
+  /* ============ รอบเดินทาง ============ */
+  V.departure = function (key, date) {
+    const p = S.byKey.get(key); if (!p) return V.notFound("ไม่พบโปรแกรมนี้");
+    const same = p._deps.filter(d => d.start === date).sort((a, b) => a.price - b.price); if (!same.length) return V.notFound("ไม่พบรอบเดินทางวันที่ " + date, V.href.tour(key));
+    const d = same[0], dp = V.dparts(date), st = V.seat(d), all = p._deps.slice().sort((a, b) => a.start < b.start ? -1 : 1), idx = all.findIndex(x => x.start === date), prev = all[idx - 1], nxt = all.slice(idx + 1).find(x => x.start !== date);
+    const others = []; for (const m of TF.cmp.matchesOf(p)) for (const o of m.p._deps.filter(x => x.start === date && x.seat !== "full")) others.push({ m, o });
+    const fav = TF.fav.has(key), inC = TF.cmp.has(key), nearby = all.filter(x => x.start !== date && x.seat !== "full").sort((a, b) => Math.abs(u.pd(a.start) - u.pd(date)) - Math.abs(u.pd(b.start) - u.pd(date))).slice(0, 6).sort((a, b) => a.start < b.start ? -1 : 1);
+    u.$("#main").innerHTML = `<div class="wrap page-bottom-pad"><div class="crumb"><a href="#">หน้าแรก</a> › <a href="#tours" data-country="${esc(p.country)}">${esc(p.country)}</a> › <a href="${V.href.tour(key)}">${esc(p.title).slice(0, 48)}</a> › รอบ ${esc(u.dshort(date))}</div>
+     <header class="dhead"><div class="kick">รอบเดินทาง · ${esc(p.country)}${p.destination && p.destination !== p.country ? " · " + esc(p.destination) : ""} · ${esc(p.source)}</div><h1 class="h1"><a href="${V.href.tour(key)}" style="text-decoration:none">${esc(p.title)}</a></h1></header>
+     <div class="ticket"><div><div class="bigd">${dp.d}</div><div class="bigm">${u.MONF[u.pd(date).getMonth()]} ${dp.y}</div><div class="bigw">วัน${["อาทิตย์", "จันทร์", "อังคาร", "พุธ", "พฤหัสบดี", "ศุกร์", "เสาร์"][u.pd(date).getDay()]} · อีก ${d.days_left} วัน</div></div>
+       <dl class="tt" style="margin:0"><div><dt>ราคา/ท่าน (ผู้ใหญ่)</dt><dd>฿${fmt(d.price)}</dd></div>${d.price_old ? `<div><dt>ราคาเดิม</dt><dd style="color:var(--mute)"><s>฿${fmt(d.price_old)}</s></dd></div><div><dt>ส่วนลด</dt><dd style="color:var(--fire)">−${d.discount}%</dd></div>` : '<div><dt>ราคาเดิม</dt><dd class="t mute">เว็บไม่แจ้ง</dd></div>'}
+        ${d.child != null ? `<div><dt>ราคาเด็ก (ตามที่เว็บแจ้ง)</dt><dd>฿${fmt(d.child)}</dd></div>` : ""}<div><dt>ที่นั่ง</dt><dd class="t" style="${st.lo ? "color:var(--warn);font-weight:600" : ""}">${esc(st.t)}${d.seats_left == null ? ' <span class="mute" style="font-weight:400;font-size:12px">(สถานะจากเว็บ ไม่ทราบจำนวน)</span>' : ""}</dd></div><div><dt>กลับ</dt><dd class="t">${esc(u.dfull(d.end))}</dd></div><div><dt>ระยะเวลา</dt><dd class="t">${p.days ? p.days + " วัน" + (p.nights ? " " + p.nights + " คืน" : "") : "ไม่ระบุ"}</dd></div></dl></div>
+     <div style="display:flex;gap:var(--s3);flex-wrap:wrap;margin:var(--s5) 0"><a class="btn pri" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">ดูและจองที่ ${esc(p.source)} ${ic("ext")}</a><button class="btn${fav ? " on" : ""}" data-fav-p="${esc(key)}">${ic("heart", fav ? "fill" : "")}${fav ? "บันทึกโปรแกรมแล้ว" : "บันทึกโปรแกรม"}</button><button class="btn${inC ? " on" : ""}" data-cmp-p="${esc(key)}">${ic(inC ? "check" : "compare")}${inC ? "เลือกเปรียบเทียบแล้ว" : "เปรียบเทียบ"}</button></div>
+     ${noteBlock(p)}${same.length > 1 ? `<section class="dsec"><h2>ตัวเลือกราคาในวันเดียวกัน (${same.length})</h2><p class="mute" style="font-size:13px">เว็บต้นทางแสดงหลายราคาสำหรับวันเดียวกัน (เช่น คนละเที่ยวบิน/ห้องพัก/เงื่อนไข) — แสดงราคาต่ำสุดด้านบน</p><div class="tw"><table><tr><th>ราคา/ท่าน</th><th>ราคาเดิม</th><th>ที่นั่ง</th></tr>${same.map(x => `<tr><td class="mono">฿${fmt(x.price)}</td><td class="mono">${x.price_old ? fmt(x.price_old) : "-"}</td><td>${esc(V.seat(x).t)}</td></tr>`).join("")}</table></div></section>` : ""}
+     <div class="dgrid" style="margin-top:0"><div>
+      <section class="dsec"><h2>เหตุผลของคะแนน</h2>${scoreBars(d)}${d.badges ? `<div style="display:flex;gap:6px 16px;flex-wrap:wrap;margin-top:var(--s3)">${d.badges.map(V.mk).join("")}</div>` : ""}</section>
+      <section class="dsec"><h2>รอบเดียวกันจากเว็บอื่น</h2>${others.length ? `<div class="tw"><table><tr><th>เว็บ</th><th>โปรแกรม</th><th class="r">ราคา</th><th class="r">ต่างจากรอบนี้</th></tr>${others.map(({ m, o }) => { const df = o.price - d.price; return `<tr><td>${esc(m.p.source)}</td><td><a href="${V.href.dep(m.key, date)}">${esc(m.p.title).slice(0, 60)}</a><br><span class="mute" style="font-size:12px">ความมั่นใจ ${Math.round(m.conf * 100)}%</span></td><td class="r mono">฿${fmt(o.price)}</td><td class="r mono" style="color:${df < 0 ? "var(--ok)" : df > 0 ? "var(--ink-2)" : "var(--mute)"}">${df === 0 ? "เท่ากัน" : (df < 0 ? "ถูกกว่า " : "แพงกว่า ") + "฿" + fmt(Math.abs(df))}</td></tr>`; }).join("")}</table></div><p class="mute" style="font-size:12.5px">จับคู่อัตโนมัติ อาจเป็นคนละโปรแกรม โปรดตรวจสอบรายละเอียดก่อนเปรียบเทียบราคา</p>` : '<p class="mute">ไม่พบรอบวันเดียวกันของโปรแกรมที่คล้ายกันจากเว็บอื่น</p>'}</section>
+      <section class="dsec"><h2>ประวัติราคาของรอบนี้</h2>${histBox(key, date)}</section></div>
+      <aside><section class="dsec" style="margin-top:0"><h2>รอบอื่นของโปรแกรมนี้</h2>${nearby.map(x => `<a href="${V.href.dep(key, x.start)}" style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--rule-soft);text-decoration:none"><span class="mono" style="font-size:14px">${esc(u.dshort(x.start))}</span><span class="mono">฿${fmt(x.price)}</span></a>`).join("") || '<p class="mute">ไม่มีรอบอื่น</p>'}
+        <div class="pn">${prev ? `<a class="lnk" href="${V.href.dep(key, prev.start)}">‹ ${esc(u.dshort(prev.start))}</a>` : "<span></span>"}${nxt ? `<a class="lnk" href="${V.href.dep(key, nxt.start)}">${esc(u.dshort(nxt.start))} ›</a>` : "<span></span>"}</div><p style="margin-top:var(--s4)"><a class="lnk" href="${V.href.tour(key)}">ดูโปรแกรมและทุกรอบ</a></p></section></aside></div>
+     <p class="mute" style="font-size:12.5px;margin-top:var(--s6)">ข้อมูลจาก ${esc(p.source)} ตรวจล่าสุด ${esc(stamp())} · ราคาและที่นั่งอาจเปลี่ยนได้ทุกเมื่อ โปรดยืนยันกับผู้จัดก่อนจอง</p></div>
+     <div class="sticky-cta"><span class="big">฿${fmt(d.price)}</span><a class="btn pri" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">ไปจองที่ ${esc(p.source)} ${ic("ext")}</a></div>`;
+    V.footer(); V.loadHist();
+  };
+})();
+
+/* TOUR FIRE — 14 pages: Deal · ปฏิทิน · เปรียบเทียบ · รายการโปรด/แจ้งเตือน */
+(function () {
+  const S = TF.S, u = TF.u, V = TF.views, esc = u.esc, fmt = u.fmt, ic = TF.ic, R = TF.rank, SE = TF.search;
+  const head = (label, title, lede) => `<div class="page-h"><span class="label">${label}</span><h1 class="h1">${title}</h1>${lede ? `<p class="lede" style="margin-top:var(--s3)">${lede}</p>` : ""}</div>`;
+  /* ---------------- Deal ---------------- */
+  const DEALS = [
+    ["recommended", "แนะนำ", d => -(d.rank || 0)], ["cheapest", "ถูกที่สุดในกลุ่ม", d => d.price], ["biggest_discount", "ลดมาก", d => -d.discount],
+    ["last_minute", "ใกล้วันเดินทาง", d => d.days_left * 1000 - (d.rank || 0)], ["almost_full", "ที่นั่งใกล้เต็ม", d => (d.seats_left != null && d.seats_left < 99 ? d.seats_left : d.seat === "almost_full" ? 4 : 8)], ["best_value", "คุ้มค่า", d => -(d.rank || 0)]
+  ];
+  V.deals = function () {
+    const blocks = DEALS.map(([code, label, key]) => {
+      const c = []; for (const p of S.D.programs) { const ds = V.open(p).filter(d => (d.badges || []).includes(code)); if (ds.length) c.push([p, ds.reduce((a, d) => key(d) < key(a) ? d : a)]); }
+      c.sort((a, b) => key(a[1]) - key(b[1])); return [code, label, c];
+    });
+    u.$("#main").innerHTML = `<div class="wrap">${head("Deal ที่คัดตามเกณฑ์", "ดีลที่เข้าเกณฑ์ ไม่ใช่ดีลที่ใครเลือกให้", `ทุกรายการในหน้านี้ถูกคัดด้วยเงื่อนไขตายตัวที่เปิดเผย คำนวณจากข้อมูลจริงของแต่ละรอบเดินทาง เกณฑ์ของแต่ละหัวข้ออยู่ใต้ชื่อหัวข้อ · <button class="lnk" data-modal="rank">อ่านวิธีคิดคะแนนทั้งหมด</button>`)}
+      ${blocks.map(([code, label, c]) => `<section class="sec" style="padding-top:var(--s7)"><div class="sec-h"><span class="label">${esc(label)}</span><span class="mono mute" style="font-size:13px">${fmt(c.length)} รายการ</span></div><p class="mute" style="font-size:13.5px;margin:-8px 0 var(--s3)">${esc(R.BADGES[code].tip)}</p>
+        ${c.length ? `<div class="rows">${c.slice(0, 6).map(([p, d]) => V.row(p, [d], { noTicks: true })).join("")}</div>${c.length > 6 ? `<p style="margin-top:var(--s4)"><button class="lnk" data-dealall="${code}">ดูทั้ง ${fmt(c.length)} รายการในหน้าค้นหา</button></p>` : ""}` : V.empty("ยังไม่มีรายการในหัวข้อนี้", "ไม่มีรอบเดินทางที่เข้าเกณฑ์ในข้อมูลตอนนี้")}</section>`).join("")}</div>`;
+    V.footer();
+  };
+  /* ---------------- ปฏิทิน ---------------- */
+  V.calendar = function () {
+    const F = S.F, t = u.today(); if (S.cal.y == null) { S.cal.y = t.getFullYear(); S.cal.m = t.getMonth(); }
+    const { y, m } = S.cal, days = SE.calendar(), first = new Date(y, m, 1), n = new Date(y, m + 1, 0).getDate(), lead = first.getDay();
+    const mon = []; for (let k = 0; k < 6; k++) { const d = new Date(t.getFullYear(), t.getMonth() + k, 1), key = d.getFullYear() * 12 + d.getMonth(); let cnt = 0, mn = 1e12; for (const [iso, c] of days) { const dd = u.pd(iso); if (dd.getFullYear() * 12 + dd.getMonth() === key) { cnt += c.n; mn = Math.min(mn, c.min); } } mon.push({ y: d.getFullYear(), m: d.getMonth(), cnt, min: mn }); }
+    const mx = Math.max(1, ...mon.map(x => x.cnt));
+    let cells = u.WD.map(w => `<div class="h">${w}</div>`).join(""); for (let i = 0; i < lead; i++) cells += '<div class="day e"></div>';
+    let tot = 0, mmin = 1e12;
+    for (let d = 1; d <= n; d++) {
+      const iso = u.iso(new Date(y, m, d)), c = days.get(iso), past = new Date(y, m, d) < t, inr = F.from && F.to ? iso >= F.from && iso <= F.to : F.from === iso; if (c) { tot += c.n; mmin = Math.min(mmin, c.min); }
+      cells += `<button class="day${c ? " has" : ""}${inr ? " in" : ""}${past ? " past" : ""}" ${c ? `data-day="${iso}"` : "disabled"} aria-label="${d} ${u.MONF[m]}${c ? " ราคาต่ำสุด " + c.min + " บาท " + c.n + " รอบ" : " ไม่มีรอบ"}"><span class="dn">${String(d).padStart(2, "0")}</span>${c ? `<span class="p">${c.min >= 1e4 ? (c.min / 1000).toFixed(c.min % 1000 ? 1 : 0) + "k" : fmt(c.min)}</span><span class="c">${c.n} รอบ</span><span class="m">${c.fire ? '<i title="มีดีลไฟไหม้"></i>' : ""}${c.scarce ? '<i class="a" title="มีรอบที่นั่งใกล้เต็ม"></i>' : ""}</span>` : ""}</button>`;
+    }
+    const sel = []; if (F.from) for (const [iso, c] of days) if (iso >= F.from && iso <= (F.to || F.from)) for (const [p, d] of c.items) sel.push([p, d]); sel.sort((a, b) => a[1].price - b[1].price);
+    u.$("#main").innerHTML = `<div class="wrap">${head("ปฏิทินวันเดินทาง", "เลือกวันออกเดินทางจากราคาจริง", "ตัวเลขในแต่ละวันคือราคาต่ำสุดต่อท่านของรอบที่ออกเดินทางวันนั้น ตามตัวกรองที่ตั้งไว้ในหน้าค้นหา")}
+      <div class="sec-h" style="margin-top:0"><span class="label">จำนวนรอบรายเดือน (6 เดือนข้างหน้า)</span></div>
+      <div class="mbars">${mon.map(x => `<button data-calm="${x.y}-${x.m}" class="${x.y === y && x.m === m ? "on" : ""}" aria-label="${u.MONF[x.m]} ${x.cnt} รอบ"><b>${x.cnt || ""}</b><i style="height:${Math.max(2, x.cnt / mx * 100)}px"></i></button>`).join("")}</div>
+      <div class="mlab">${mon.map(x => `<span>${u.MON[x.m]}${x.min < 1e12 ? `<br><span class="mono">฿${fmt(x.min)}</span>` : ""}</span>`).join("")}</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin:var(--s6) 0 var(--s3);flex-wrap:wrap;gap:var(--s3)"><div style="display:flex;align-items:center;gap:var(--s2)"><button class="ib" data-cal="-1" aria-label="เดือนก่อน" style="transform:scaleX(-1)">${ic("chevron")}</button><h2 class="h2" style="min-width:190px;text-align:center">${u.MONF[m]} ${y + 543}</h2><button class="ib" data-cal="1" aria-label="เดือนถัดไป">${ic("chevron")}</button><button class="btn sm" data-cal="0">เดือนนี้</button></div><span class="mute" style="font-size:13px">${fmt(tot)} รอบ${tot ? ` · ถูกสุด <b class="mono" style="color:var(--ink)">฿${fmt(mmin)}</b>` : ""}</span></div>
+      <div class="cal">${cells}</div><div class="legend"><span><span class="mk fire">มีดีลไฟไหม้</span></span><span><span class="mk warn">มีรอบที่นั่งใกล้เต็ม</span></span><span>แถบเข้ม = ช่วงที่เลือก (คลิกวันเริ่ม แล้วคลิกวันสิ้นสุด)</span>${F.from ? '<button class="lnk" data-rm="date">ล้างช่วงวันที่</button>' : ""}</div>
+      ${F.from ? `<section class="dsec"><h2>รอบเดินทาง ${esc(u.dfull(F.from))}${F.to && F.to !== F.from ? " – " + esc(u.dfull(F.to)) : ""} · ${sel.length} รอบ เรียงตามราคา</h2><div class="tw"><table class="dtab"><tr><th>วันที่</th><th>โปรแกรม</th><th>ประเทศ</th><th>ที่นั่ง</th><th class="r">ราคา/ท่าน</th><th>เว็บ</th></tr>${sel.slice(0, 60).map(([p, d]) => `<tr><td class="d"><a href="${V.href.dep(p.key, d.start)}">${d.fire ? '<span class="mk fire" style="margin-right:6px"></span>' : ""}${esc(u.dshort(d.start))}</a></td><td style="white-space:normal;min-width:220px"><a href="${V.href.tour(p.key)}" style="text-decoration:none">${esc(p.title).slice(0, 70)}</a></td><td>${esc(p.country)}</td><td>${esc(V.seat(d).t)}</td><td class="p">฿${fmt(d.price)}${d.discount ? ` <span style="color:var(--fire);font-size:12.5px">−${d.discount}%</span>` : ""}</td><td>${esc(p.source)}</td></tr>`).join("")}</table></div>${sel.length > 60 ? `<p class="mute" style="font-size:13px;margin-top:8px">แสดง 60 จาก ${sel.length} รอบ · <a class="lnk" href="#tours">ดูทั้งหมดในหน้าค้นหา</a></p>` : ""}</section>` : ""}</div>`;
+    V.footer();
+  };
+  /* ---------------- เปรียบเทียบ ---------------- */
+  V.compare = function () {
+    const ps = S.cmp.map(k => S.byKey.get(k)).filter(Boolean);
+    if (!ps.length) { u.$("#main").innerHTML = `<div class="wrap">${head("เปรียบเทียบ", "เปรียบเทียบโปรแกรม")}${V.empty("ยังไม่ได้เลือกโปรแกรม", "กดปุ่มเปรียบเทียบที่แถวทัวร์ เลือกได้สูงสุด " + TF.cmp.MAX + " โปรแกรม", '<a class="btn pri" href="#tours">ไปเลือกทัวร์</a>')}</div>`; V.footer(); return; }
+    const live = p => V.open(p), minP = p => live(p).length ? Math.min(...live(p).map(d => d.price)) : null, sc = p => live(p).reduce((m, d) => Math.max(m, d.rank || 0), 0);
+    const bestP = Math.min(...ps.map(minP).filter(x => x != null)), bestS = Math.max(...ps.map(sc));
+    const row = (l, f, raw) => { const vals = ps.map(f); const diff = new Set(vals.map(v => String(v))).size > 1; return `<tr class="${diff ? "diff" : ""}"><td>${l}</td>${vals.map(v => `<td>${raw ? v : esc(v)}</td>`).join("")}</tr>`; };
+    const pairs = []; for (let i = 0; i < ps.length; i++) for (let j = i + 1; j < ps.length; j++) { const m = (S.D.matches[ps[i].key] || []).find(x => x.key === ps[j].key) || (S.D.matches[ps[j].key] || []).find(x => x.key === ps[i].key); pairs.push([ps[i], ps[j], m]); }
+    const sug = TF.cmp.matchesOf(ps[0]).filter(m => !S.cmp.includes(m.key)).slice(0, 4);
+    u.$("#main").innerHTML = `<div class="wrap">${head("เปรียบเทียบ", "เปรียบเทียบโปรแกรม", "แถวที่เน้นพื้นเหลืองอ่อนคือค่าที่ต่างกัน · ค่าสีเขียวคือดีที่สุดในแถว · ข้อมูลทั้งหมดตามที่เว็บต้นทางแสดง ช่องว่างหมายถึงเว็บไม่ระบุ")}
+     <div style="margin-bottom:var(--s4)"><button class="btn sm" data-clrcmp>ล้างการเลือก</button></div>
+     <div class="cmp"><table><tr><th></th>${ps.map(p => `<th><a href="${V.href.tour(p.key)}" style="text-decoration:none">${esc(p.title).slice(0, 80)}</a><br><button class="lnk" style="font:400 12px var(--sans)" data-uncmp="${esc(p.key)}">เอาออก</button></th>`).join("")}</tr>
+      ${row("เว็บต้นทาง", p => p.source)}${row("ประเทศ", p => p.country)}${row("จุดหมาย", p => p.destination || "")}
+      ${row("ราคาเริ่มต้น/ท่าน", p => { const v = minP(p); return v == null ? "-" : `<span class="mono ${v === bestP ? "best" : ""}">฿${fmt(v)}</span>`; }, 1)}
+      ${row("ราคาเดิม / ส่วนลด", p => { const d = live(p).reduce((a, x) => !a || x.price < a.price ? x : a, null); return d && d.price_old ? `฿${fmt(d.price_old)} (−${d.discount}%)` : "ไม่มีข้อมูลราคาเดิม"; })}
+      ${row("ออกเดินทางใกล้สุด", p => live(p).length ? u.dfull(live(p)[0].start) + " (อีก " + live(p)[0].days_left + " วัน)" : "-")}${row("จำนวนรอบ", p => live(p).length + " รอบที่ยังไม่เต็ม")}
+      ${row("ระยะเวลา", p => p.days ? p.days + " วัน" + (p.nights ? " " + p.nights + " คืน" : "") : "")}${row("สายการบิน", p => (p.airline || "") + (p.direct ? " · บินตรง" : ""))}
+      ${row("โรงแรม", p => (p.hotels || []).slice(0, 2).join(" · "))}${row("ไฮไลท์", p => p.highlights || "")}${row("เงื่อนไข", p => [p.no_shop && !(p.perks || "").includes("ไม่ลงร้าน") ? "ไม่ลงร้าน" : "", p.perks].filter(Boolean).join(" · "))}
+      ${row("Deal Score", p => { const v = sc(p); return `<span class="mono ${v === bestS ? "best" : ""}">${v}/100</span>`; }, 1)}${row("รหัสต้นทาง", p => p.id)}${row("ลิงก์ต้นฉบับ", p => `<a class="lnk" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">เปิดที่ ${esc(p.source)}</a>`, 1)}</table></div>
+     <section class="dsec"><h2>ความเหมือนของโปรแกรมที่เลือก</h2>${pairs.length ? pairs.map(([a, b, m]) => { const [c, l] = m ? TF.cmp.confLevel(m.conf) : ["l", "ระบบไม่พบความสัมพันธ์"]; return `<div class="kv" style="padding:10px 0;font-size:14px"><span>${esc(a.source)} ⇄ ${esc(b.source)}<br><span class="mute" style="font-size:12.5px">${m ? esc(TF.cmp.reasons(m.why).join(" · ")) : "อาจเป็นคนละโปรแกรม หรือข้อมูลไม่พอให้จับคู่ โปรดตรวจสอบเอง"}</span></span><span style="text-align:right"><b class="mono">${m ? Math.round(m.conf * 100) + "%" : ""}</b><br><span class="mute" style="font-size:12.5px">${l}</span></span></div>`; }).join("") : '<p class="mute">เลือกอย่างน้อย 2 โปรแกรมเพื่อดูความเหมือน</p>'}</section>
+     ${sug.length ? `<section class="dsec"><h2>โปรแกรมที่ระบบพบว่าคล้ายกับ “${esc(ps[0].title).slice(0, 40)}”</h2>${sug.map(m => { const [c, l] = TF.cmp.confLevel(m.conf); return `<div class="kv" style="padding:10px 0;font-size:14px;align-items:center"><span>${esc(m.p.title).slice(0, 64)}<br><span class="mute" style="font-size:12.5px">${esc(m.p.source)} · ${Math.round(m.conf * 100)}% ${l}</span></span><button class="btn sm" data-addcmp="${esc(m.key)}">เพิ่ม</button></div>`; }).join("")}</section>` : ""}</div>`;
+    V.footer();
+  };
+  /* ---------------- รายการโปรด + แจ้งเตือน ---------------- */
+  V.favorites = function () {
+    const f = Object.values(TF.fav.all()).sort((a, b) => a.savedAt < b.savedAt ? 1 : -1), c = TF.notify.cfg(), log = TF.notify.log(), countries = [...new Set(S.D.programs.map(p => p.country))].sort(), can = !!window.Notification;
+    u.$("#main").innerHTML = `<div class="wrap">${head("รายการโปรด", "รายการที่ติดตาม", "เก็บในเบราว์เซอร์เครื่องนี้เท่านั้น แสดงราคาที่บันทึกไว้เทียบกับราคาปัจจุบันจริง")}
+     ${f.length ? `<div style="margin-bottom:var(--s4)"><button class="btn sm" data-cmpfav>${ic("compare")}เปรียบเทียบรายการโปรด (สูงสุด ${TF.cmp.MAX})</button></div>` : ""}
+     ${f.length ? `<div class="rows">${f.map(x => { const p = S.byKey.get(x.key); if (!p) return `<div class="row" style="grid-template-columns:1fr auto"><div><div class="kick"><b>ไม่พบในข้อมูลล่าสุด</b></div><h3 class="ti">${esc(x.title)}</h3><p class="mute" style="font-size:13px">อาจหมดรอบหรือเว็บต้นทางถอดออก · บันทึกเมื่อ ${esc(new Date(x.savedAt).toLocaleDateString("th-TH"))} ที่ ฿${fmt(x.price)} · ${esc(x.source)}</p></div><button class="btn sm" data-unfav="${esc(x.key)}">ลบออก</button></div>`;
+        const now = TF.fav.bestNow(p), diff = x.price != null && now != null ? now - x.price : null, ds = V.open(p);
+        return (diff != null ? `<div class="mute" style="font-size:13px;padding-top:var(--s4);border-top:1px solid var(--rule)">บันทึกที่ <b class="mono" style="color:var(--ink)">฿${fmt(x.price)}</b> → ตอนนี้ <b class="mono" style="color:var(--ink)">฿${fmt(now)}</b> · <span class="mk ${diff < 0 ? "ok" : diff > 0 ? "bad" : ""}">${diff === 0 ? "ราคาเท่าเดิม" : (diff < 0 ? "ลดลง ฿" : "เพิ่มขึ้น ฿") + fmt(Math.abs(diff))}</span></div>` : "") + (ds.length ? V.row(p, ds) : `<div class="row" style="grid-template-columns:1fr"><span>${esc(p.title)} — รอบทั้งหมดเต็มหรือผ่านไปแล้ว</span></div>`); }).join("")}</div>`
+       : V.empty("ยังไม่มีรายการโปรด", "กดไอคอนหัวใจที่แถวทัวร์เพื่อติดตามราคา ระบบจะเทียบราคาที่บันทึกกับราคาล่าสุดให้", '<a class="btn pri" href="#tours">ไปค้นหาทัวร์</a>')}
+     <section class="dsec" style="margin-top:var(--s8)"><h2>แจ้งเตือน</h2><div class="callout">แจ้งเตือนทำงาน <b>เฉพาะตอนเปิดหน้านี้ไว้</b> ยังไม่มีการส่งอีเมล LINE หรือ Push เมื่อปิดเว็บ (ต้องมีบริการฝั่งเซิร์ฟเวอร์เพิ่ม)${S.mode === "snapshot" ? " · โหมดสแนปช็อต: ข้อมูลไม่เปลี่ยน จึงไม่เกิดการแจ้งเตือนใหม่" : ""}</div>
+      <div class="kv" style="font-size:14px;padding:9px 0"><span>ราคาลด/ขึ้นของรายการโปรด</span><span class="mk ok">เปิด</span></div><div class="kv" style="font-size:14px;padding:9px 0"><span>ที่นั่งใกล้เต็มของรายการโปรด</span><span class="mk ok">เปิด</span></div><div class="kv" style="font-size:14px;padding:9px 0"><span>ใกล้วันเดินทาง ≤3 วัน</span><span class="mk ok">เปิด</span></div><div class="kv" style="font-size:14px;padding:9px 0"><span>รายการโปรดหายจากข้อมูล</span><span class="mk ok">เปิด</span></div>
+      <h3 class="label" style="margin:var(--s5) 0 var(--s2)">ติดตามโปรแกรมใหม่ตามประเทศ</h3><div class="seg" style="width:auto">${countries.map(x => `<button class="${c.watch.includes(x) ? "on" : ""}" data-watch="${esc(x)}">${esc(x)}</button>`).join("")}</div>
+      <label class="chk" style="margin-top:var(--s4)"><input type="checkbox" id="desk"${c.desktop ? " checked" : ""}${can ? "" : " disabled"}><span>แจ้งเตือนผ่านเบราว์เซอร์ ${can ? "" : "(ไม่รองรับ)"}</span></label>
+      <h3 class="label" style="margin:var(--s6) 0 var(--s2)">ประวัติแจ้งเตือน (${log.length}) ${log.length ? '<button class="lnk" style="font-size:12px;margin-left:8px" data-clrlog>ล้าง</button>' : ""}</h3>
+      ${log.length ? log.map(a => `<div class="kv" style="font-size:14px;padding:9px 0"><span><span class="mk ${a.type === "drop" ? "ok" : a.type === "rise" || a.type === "gone" ? "bad" : "warn"}">${TF.notify.TYPE[a.type]}</span> ${esc(a.title)}</span><span class="mono" style="white-space:nowrap">${esc(new Date(a.ts).toLocaleString("th-TH", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }))}</span></div>`).join("") : '<p class="mute">ยังไม่มีการแจ้งเตือน บันทึกรายการโปรดแล้วรอข้อมูลอัปเดต</p>'}</section></div>`;
+    V.footer();
+  };
+})();
+
+/* TOUR FIRE — 15 sources: แหล่งข้อมูล ความครอบคลุม คุณภาพ และวิธีคิด (คำนวณจากข้อมูลจริงทั้งหมด) */
+(function () {
+  const S = TF.S, u = TF.u, V = TF.views, esc = u.esc, fmt = u.fmt, ic = TF.ic;
+  const SITE = { "Tourkrub": "https://tourkrub.co", "Tourwow": "https://tourwow.com", "eTravelWay": "https://www.etravelway.com", "Travelzeed": "https://www.travelzeed.com", "Next Trip": "https://www.nexttripholiday.com", "Mushroom Travel": "https://www.mushroomtravel.com" };
+  const HOW = {
+    "Tourkrub": "หน้า “ทัวร์ไฟไหม้” ทุกหน้า + หน้ารายละเอียดทุกโปรแกรม (ตารางรอบ ราคาเดิม/ใหม่ ราคาเด็ก) · ไม่มีจำนวนที่นั่ง",
+    "Tourwow": "หน้า “ทัวร์ไฟไหม้” รวมและรายประเทศ + หน้ารายละเอียด (รอบ ราคาเดิม สถานะที่นั่ง) · สถานะที่นั่งเป็นระดับ ไม่ใช่จำนวน",
+    "eTravelWay": "หน้า “ทัวร์ไฟไหม้” หน้าเดียวที่มีทุกรอบ พร้อมจำนวนที่นั่งจริง · ลิงก์ต้นทางเป็นไฟล์โปรแกรม (PDF)",
+    "Travelzeed": "หน้า /fire + โหลดเพิ่มทั้งหมด + หน้ารายละเอียดทุกโปรแกรม (ตารางรอบ ราคาเดิม/ใหม่ สถานะ จอง/เต็ม)",
+    "Next Trip": "เฉพาะโปรแกรมที่อยู่ในหน้าโปรโมชั่น (รวมรายประเทศบางหน้า) + หน้ารายละเอียด · มีจำนวนที่นั่ง",
+    "Mushroom Travel": "บางส่วนเท่านั้น: เว็บแสดงรายการละ 10 โปรแกรมและไม่เปิดหน้าถัดไป จึงได้เฉพาะ 10 อันดับแรกต่อหน้า/การเรียง"
+  };
+  const EXCL = [["Tourfiremai", "ติดระบบตรวจบอทของ Cloudflare — ไม่พยายามหลบ ต้องขอข้อมูลจากเว็บโดยตรง"], ["Unithai Travel", "หน้ารายการมีเฉพาะราคาเริ่มต้นและช่วงเดือน ไม่มีวันออกเดินทางที่แน่นอน และหาที่มาของข้อมูลรอบไม่พบ"],
+    ["Quality Express · Nidnoi Travel", "โหลดข้อมูลด้วย JavaScript และต้องดึงหลายพันหน้า ยังไม่ได้ทำ"], ["Navigator Travel", "มีวันเดินทางแต่มีเฉพาะราคาเริ่มต้น ไม่มีราคาแยกรายรอบ ยังไม่ได้ทำ"], ["Zego Travel", "ต้องล็อกอิน (ขายส่งให้เอเจนซี่) — ต้องสมัครและขอ API"], ["Facebook · Instagram · TikTok · LINE", "ไม่ดึง: ข้อกำหนดของแพลตฟอร์มไม่อนุญาต วิธีที่ถูกคือให้เจ้าของเพจส่งข้อมูลมาเอง"]];
+  const KIND = k => !k ? "" : k === "scraper" ? "โมดูล Python" : k.startsWith("feed:") ? "ฟีด " + k.slice(5).toUpperCase() : k;
+  const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+  V.sources = function () {
+    const D = S.D, st = D.status || {}, q = D.quality || {}, nm = q.normalize || {}, lg = D.update_log || [];
+    const meta = Object.fromEntries((q.sources_meta || []).map(m => [m.name, m])), excl = (q.excluded && q.excluded.length) ? q.excluded.map(e => [e.name, e.reason]) : EXCL;
+    const by = {}; for (const p of D.programs) { const o = by[p.source] ??= { p: 0, fire: 0, dep: 0, seats: 0, old: 0, air: 0, days: 0, code: 0, hl: 0, hotel: 0, stale: 0 }; o.p++; if (p.is_fire) o.fire++; if (p.airline) o.air++; if (p.days) o.days++; if (p.code) o.code++; if (p.highlights) o.hl++; if ((p.hotels || []).length) o.hotel++; if (p.stale) o.stale++; for (const d of p._deps) { if (d.seat === "full") continue; o.dep++; if (d.seats_left != null && d.seats_left < 99) o.seats++; if (d.price_old) o.old++; } }
+    const stOf = name => Object.entries(st).find(([k, v]) => v.name === name) || Object.entries(st).find(([k]) => name.toLowerCase().replace(/ /g, "").startsWith(k)) || [name, {}];
+    const cov = (l, a, n) => `<span>${l}</span><span>${pct(a, n)}%</span><div class="bar" style="grid-column:1/-1;--w:${pct(a, n)}%"></div>`;
+    const tbl = (o, cls) => Object.entries(o || {}).map(([k, v]) => `<div class="kv" style="font-size:13.5px"><span>${esc(k)}</span><span class="mk ${cls}" style="color:var(--ink)">${fmt(v)}</span></div>`).join("") || '<p class="mute" style="font-size:13px">ไม่มี</p>';
+    u.$("#main").innerHTML = `<div class="wrap"><div class="page-h"><span class="label">แหล่งข้อมูลและวิธีทำงาน</span><h1 class="h1">ข้อมูลมาจากไหน และเชื่อถือได้แค่ไหน</h1><p class="lede" style="margin-top:var(--s3)">ทุกโปรแกรมมีลิงก์กลับไปหน้าต้นฉบับ ระบบไม่แก้ราคา วันที่ หรือจำนวนที่นั่ง และไม่สร้างข้อมูลที่เว็บต้นทางไม่ได้ให้มา ตัวเลขความครอบคลุมด้านล่างคำนวณจากข้อมูลที่ถืออยู่ตอนนี้</p></div>
+     <section><div class="sec-h" style="margin-top:0"><span class="label">โหมดข้อมูลตอนนี้ — ${esc(V.MODES[S.mode][0])}</span></div><p style="font-size:14.5px;max-width:70ch">${esc(V.MODES[S.mode][1])}${S.modeNote ? " — " + esc(S.modeNote) : ""}</p>
+      <div class="tw"><table><tr><th>โหมด</th><th>เงื่อนไขจริง</th></tr><tr><td><span class="mk ok">LIVE</span></td><td>โหลดข้อมูลจากเซิร์ฟเวอร์/ฐานข้อมูลสำเร็จ <b>และ</b> การเชื่อมต่อสด (SSE/Realtime) เปิดอยู่</td></tr><tr><td><span class="mk warn">ไม่สด</span></td><td>เคยได้ข้อมูลแล้ว แต่ขาดการเชื่อมต่อสด — หน้าเว็บตรวจข้อมูลใหม่เป็นรอบแทน</td></tr><tr><td><span class="mk info">สแนปช็อต</span></td><td>ไฟล์ข้อมูลคงที่ ไม่อัปเดตเอง ปุ่มอัปเดตปิด</td></tr><tr><td><span class="mk bad">ออฟไลน์</span></td><td>ไม่มีข้อมูลเลย</td></tr></table></div>
+      <p style="margin-top:var(--s3);font-size:14px">ตรวจข้อมูลล่าสุด <b class="mono">${S.updated ? esc(new Date(S.updated).toLocaleString("th-TH")) : "-"}</b> · ${lg[0] ? `เปลี่ยนแปลงล่าสุด <b class="mono">${esc(new Date(lg[0].ts).toLocaleString("th-TH"))}</b> (${esc(TF.update.line(lg[0]))}) · ` : ""}<button class="lnk" data-modal="update">รายละเอียดการอัปเดตและประวัติ</button></p></section>
+     <section class="sec" style="padding-top:var(--s7)"><div class="sec-h"><span class="label">แหล่งข้อมูล ${Object.values(st).filter(x => x.ok).length}/${Object.keys(st).length} ปกติ</span></div>
+      ${Object.keys(by).sort((a, b) => by[b].p - by[a].p).map(name => { const o = by[name], [k, s] = stOf(name); return `<div class="srcblock"><div><h3>${esc(name)}</h3><p style="margin:6px 0">${s.ok ? '<span class="mk ok">ปกติ</span>' : s.stale ? '<span class="mk warn">ไม่ได้ข้อมูลใหม่ ใช้ของรอบก่อน</span>' : '<span class="mk bad">ผิดพลาด</span>'}</p>${(meta[name] || {}).kind ? `<p class="mute" style="font-size:12px;margin:0 0 4px">${esc(KIND(meta[name].kind))}</p>` : ""}${((meta[name] || {}).site || SITE[name]) ? `<a class="lnk" href="${esc((meta[name] || {}).site || SITE[name])}" target="_blank" rel="noopener noreferrer" style="font-size:13px">${esc(((meta[name] || {}).site || SITE[name]).replace(/^https?:\/\//, ""))} ${ic("ext")}</a>` : ""}${s.error ? `<p class="mute" style="font-size:12.5px;margin-top:6px">${esc(s.error)}</p>` : ""}</div>
+        <div><div class="kv" style="font-size:14px"><span>โปรแกรม</span><b class="mono">${fmt(o.p)}</b></div><div class="kv" style="font-size:14px"><span>โปรแกรมไฟไหม้</span><b class="mono">${fmt(o.fire)}</b></div><div class="kv" style="font-size:14px"><span>รอบที่ยังไม่เต็ม</span><b class="mono">${fmt(o.dep)}</b></div>${s.seconds != null ? `<div class="kv" style="font-size:14px"><span>เวลาดึงรอบล่าสุด</span><b class="mono">${s.seconds} วินาที</b></div>` : ""}<p class="mute" style="font-size:13px;margin-top:10px">${esc((meta[name] || {}).coverage || HOW[name] || "")}</p>${s.validation ? `<div class="callout" style="margin-top:var(--s3)"><b>ข้อมูลไม่ผ่านตรวจ ${fmt(s.validation.rejected)} จาก ${fmt(s.validation.programs_in)} โปรแกรม</b> (ถูกกัน ไม่ถูกแก้): ${Object.entries(s.validation.reasons || {}).slice(0, 3).map(([r, n]) => esc(r) + " × " + n).join(" · ")}</div>` : ""}</div>
+        <div class="cov"><span class="label" style="grid-column:1/-1">ความครบของข้อมูล (จากข้อมูลจริง)</span>${cov("รอบที่มีราคาเดิม", o.old, o.dep)}${cov("รอบที่ทราบจำนวนที่นั่ง", o.seats, o.dep)}${cov("โปรแกรมที่ระบุสายการบิน", o.air, o.p)}${cov("โปรแกรมที่ระบุจำนวนวัน", o.days, o.p)}${cov("โปรแกรมที่มีไฮไลท์", o.hl, o.p)}</div></div>`; }).join("")}</section>
+     <section class="dsec" style="margin-top:var(--s7)"><h2>เว็บที่ยังไม่มีข้อมูล และเหตุผล</h2><p class="mute" style="font-size:13.5px;max-width:70ch;margin-bottom:var(--s3)">เพิ่มแหล่งข้อมูลใหม่ได้ทีหลังโดยไม่ต้องแก้หน้าเว็บ: ตั้งค่าฟีด CSV/JSON ใน <span class="mono">sources.json</span> หรือสร้างโมดูลด้วย <span class="mono">python tourfire.py new-source</span> — แหล่งใหม่จะปรากฏในหน้านี้ ตัวกรอง และการจัดอันดับเองอัตโนมัติ · ผู้ดูแลระบบวางลิงก์ใหม่ได้ที่ <a class="lnk" href="#admin">หน้าจัดการแหล่งข้อมูล</a></p>${excl.map(([n, r]) => `<div class="excl"><b>${esc(n)}</b><span>${esc(r)}</span></div>`).join("")}</section>
+     <section class="dsec"><h2>คุณภาพข้อมูล</h2><div class="twocol"><div><h3 class="label" style="margin-bottom:6px">ผิดจริง — เก็บค่าตามต้นฉบับและติดธง ไม่แก้</h3>${tbl(q.invalid, "bad")}<h3 class="label" style="margin:var(--s5) 0 6px">ซ้ำ</h3><div class="kv" style="font-size:13.5px"><span>แถวรอบเดินทางที่เหมือนกันทุกช่อง</span><b class="mono">${fmt(q.duplicate_departure_rows)}</b></div><p class="mute" style="font-size:12.5px">ซ่อนเฉพาะการแสดงผล ข้อมูลต้นฉบับยังอยู่ครบใน API</p></div>
+       <div><h3 class="label" style="margin-bottom:6px">ไม่สมบูรณ์ — เว็บต้นทางไม่ระบุ ไม่เดาค่า</h3>${tbl(q.incomplete, "warn")}<h3 class="label" style="margin:var(--s5) 0 6px">การนำเข้า</h3><div class="kv" style="font-size:13.5px"><span>รอบเดินทางดิบ</span><b class="mono">${fmt(nm.departures_raw)}</b></div><div class="kv" style="font-size:13.5px"><span>ตัดเพราะผ่านไปแล้ว</span><b class="mono">${fmt(nm.past_dropped)}</b></div><div class="kv" style="font-size:13.5px"><span>โปรแกรมที่จับคู่ข้ามเว็บได้</span><b class="mono">${fmt(q.matched_programs)}</b></div></div></div></section>
+     <section class="dsec"><h2>วิธีจัดอันดับและจับคู่</h2><p style="max-width:70ch;font-size:14.5px"><b>Deal Score</b> 0–100 = ส่วนลด 40 + ราคาเทียบกลุ่ม 25 + ใกล้วันเดินทาง 15 + ที่นั่งใกล้เต็ม 10 + ความครบของข้อมูล 10 ใช้ข้อมูลจริงของแต่ละรอบ ไม่ปรับแต่งด้วยมือ · <button class="lnk" data-modal="rank">อ่านเกณฑ์ทั้งหมด</button></p>
+      <p style="max-width:70ch;font-size:14.5px;margin-top:var(--s3)"><b>การจับคู่ข้ามเว็บ</b> เปรียบเทียบข้อความโปรแกรม วันออกเดินทางที่ตรงกัน จำนวนวัน และสายการบิน แล้วแสดงเปอร์เซ็นต์ความมั่นใจกับเหตุผลทุกครั้ง ระบบยังไม่ได้วัดความแม่นยำด้วยชุดเฉลย จึงให้ผู้ใช้ตรวจสอบเองเสมอ</p></section></div>`;
+    V.footer();
+  };
+})();
+
+/* TOUR FIRE — 16 admin: วางลิงก์แหล่งข้อมูลใหม่ → ระบบตรวจจับและเริ่มดึงให้เอง (ใช้ได้เฉพาะโหมด Cloudflare + Supabase และต้องมีโทเค็นผู้ดูแล) */
+(function () {
+  const S = TF.S, u = TF.u, V = TF.views, esc = u.esc, fmt = u.fmt;
+  const ST = { pending: ["รอตรวจ", "info"], active: ["เปิดใช้งาน", "ok"], needs_review: ["รออนุมัติ", "warn"], failed: ["ใช้ไม่ได้", "bad"] };
+  const KINDS = { csv: "ไฟล์ CSV / Google Sheet", json: "JSON", auto_html: "หน้าเว็บ (อ่านอัตโนมัติ)" };
+  let rows = null, err = "", busy = false, msg = null;
+  const tok = () => { try { return sessionStorage.getItem("tf_admin") || ""; } catch (e) { return ""; } };
+  const setTok = v => { try { v ? sessionStorage.setItem("tf_admin", v) : sessionStorage.removeItem("tf_admin"); } catch (e) {} };
+  const dt = s => s ? new Date(s).toLocaleString("th-TH") : "-";
+  async function load() {
+    err = ""; try { rows = await TF.data.sb.get("tf_sources?select=id,url,name,kind,status,enabled,report,last_check_at,last_ok_at,last_error,added_at,note&order=added_at.desc"); }
+    catch (e) { rows = []; err = /42P01|404|relation/.test(String(e.message)) ? "ยังไม่มีตาราง tf_sources — ต้องรันไฟล์ 0002_sources.sql ใน Supabase ก่อน" : "อ่านรายการจากฐานข้อมูลไม่ได้: " + String(e.message || e).slice(0, 100); }
+    draw();
+  }
+  async function call(method, body) {
+    if (!tok()) { msg = ["bad", "ใส่โทเค็นผู้ดูแลก่อน"]; draw(); return null; }
+    busy = true; msg = ["info", "กำลังส่งคำสั่ง…"]; draw();
+    try {
+      const r = await fetch("/api/sources", { method, headers: { "Content-Type": "application/json", Authorization: "Bearer " + tok() }, body: JSON.stringify(body) });
+      const j = await r.json().catch(() => ({})); busy = false;
+      if (!r.ok) { msg = ["bad", j.error || ("ผิดพลาด " + r.status)]; draw(); return null; }
+      msg = ["ok", method === "POST" ? "เพิ่มลิงก์แล้ว — " + (j.started ? "เริ่มรอบดึงข้อมูลแล้ว ผลจะขึ้นในไม่กี่นาที" : "ระบบจะตรวจในรอบดึงข้อมูลถัดไป (ทุก 20 นาที)") : "ทำรายการแล้ว" + (j.started ? " — เริ่มรอบดึงข้อมูลแล้ว" : "")]; await load(); return j;
+    } catch (e) { busy = false; msg = ["bad", "ติดต่อ /api/sources ไม่ได้ (ต้องเปิดผ่าน Cloudflare Pages ที่ตั้งค่า Functions แล้ว)"]; draw(); return null; }
+  }
+  function card(r) {
+    const [lb, cl] = ST[r.status] || [r.status, "info"], rp = r.report || {}, rs = rp.reasons || [], lr = rp.last_run;
+    const acts = [r.status === "needs_review" ? ["approve", "อนุมัติให้ใช้ข้อมูลนี้"] : null, ["recheck", "ตรวจใหม่"], [r.enabled ? "disable" : "enable", r.enabled ? "ปิด" : "เปิด"]].filter(Boolean);
+    return `<div class="srcblock" data-id="${esc(r.id)}"><div><h3 style="font-size:18px">${esc(r.name || r.id)}</h3><p style="margin:6px 0"><span class="mk ${cl}">${lb}</span>${r.enabled ? "" : ' <span class="mk warn">ปิดอยู่</span>'}</p><p class="mute" style="font-size:12px;margin:0">${esc(KINDS[r.kind] || "ยังไม่ทราบชนิด")}</p><a class="lnk" style="font-size:12.5px;word-break:break-all" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.url.replace(/^https?:\/\//, "").slice(0, 60))}</a></div>
+      <div><div class="kv" style="font-size:13.5px"><span>ตรวจล่าสุด</span><b class="mono">${esc(dt(r.last_check_at))}</b></div><div class="kv" style="font-size:13.5px"><span>ดึงสำเร็จล่าสุด</span><b class="mono">${esc(dt(r.last_ok_at))}</b></div>
+       ${rp.programs_in != null ? `<div class="kv" style="font-size:13.5px"><span>ตรวจพบ</span><b class="mono">${fmt(rp.programs_ok)}/${fmt(rp.programs_in)} โปรแกรม · ${fmt(rp.departures)} รอบ</b></div>` : ""}
+       ${lr ? `<div class="kv" style="font-size:13.5px"><span>รอบล่าสุดดึงได้</span><b class="mono">${fmt(lr.programs)} โปรแกรม</b></div>` : ""}
+       ${r.last_error ? `<div class="callout">${esc(r.last_error)}</div>` : ""}${rs.length && r.status !== "active" ? `<ul style="margin:6px 0 0 18px;font-size:13px;color:var(--ink-2)">${rs.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+       ${(rp.samples || []).length ? `<p class="label" style="margin:var(--s3) 0 4px">ตัวอย่างที่อ่านได้ — เทียบกับหน้าเว็บต้นทางก่อนอนุมัติ</p>${rp.samples.slice(0, 3).map(s => `<div class="excl" style="grid-template-columns:1fr auto;padding:6px 0"><span>${esc(s.title)}${s.country ? " · " + esc(s.country) : ""}</span><span class="mono">${esc((s.first || {}).start || "")} ฿${fmt((s.first || {}).adult)}</span></div>`).join("")}` : ""}</div>
+      <div style="display:flex;flex-direction:column;gap:var(--s2);align-items:flex-start">${acts.map(([a, t]) => `<button class="btn sm" data-act="${a}" ${busy ? "disabled" : ""}>${t}</button>`).join("")}<button class="btn sm" data-act="delete" ${busy ? "disabled" : ""}>ลบ</button></div></div>`;
+  }
+  function draw() {
+    const el = u.$("#adminbox"); if (!el) return;
+    const list = rows == null ? '<p class="mute">กำลังโหลด…</p>' : err ? `<div class="callout">${esc(err)}</div>` : rows.length ? rows.map(card).join("") : '<p class="mute" style="font-size:14px">ยังไม่มีลิงก์ที่เพิ่มเข้ามา</p>';
+    el.innerHTML = `${msg ? `<div class="callout" role="status"><span class="mk ${msg[0]}">${msg[0] === "ok" ? "สำเร็จ" : msg[0] === "bad" ? "ไม่สำเร็จ" : "…"}</span> ${esc(msg[1])}</div>` : ""}<div class="sec-h"><span class="label">แหล่งที่เพิ่มเอง ${rows ? rows.length : ""}</span></div>${list}`;
+  }
+  V.admin = function () {
+    const sup = TF.data.SHELL === "supabase" && TF.data.sb.ok();
+    u.$("#main").innerHTML = `<div class="wrap"><div class="page-h"><span class="label">สำหรับผู้ดูแลระบบ</span><h1 class="h1">เพิ่มแหล่งข้อมูลใหม่ด้วยลิงก์</h1><p class="lede" style="margin-top:var(--s3)">วางลิงก์หน้าเว็บ ไฟล์ CSV/JSON หรือ Google Sheet ที่มีโปรแกรมทัวร์ ระบบจะตรวจว่าอ่านได้ไหม คัดข้อมูลที่ไม่ผ่านออก แล้วเริ่มดึงให้ทุก 20 นาที ระบบไม่แก้ราคาหรือวันที่ และถ้าไม่มั่นใจจะรอให้ผู้ดูแลตรวจตัวอย่างก่อนเปิดใช้</p></div>
+     ${sup ? `<section><form id="addf" class="sform" style="grid-template-columns:1fr 1fr auto;align-items:end;gap:var(--s4)" autocomplete="off"><div class="field" style="grid-column:1/-1"><label for="atok">โทเค็นผู้ดูแล (เก็บในแท็บนี้เท่านั้น ปิดแท็บแล้วหาย)</label><input id="atok" type="password" value="${esc(tok())}" autocomplete="off"></div>
+       <div class="field"><label for="aurl">ลิงก์แหล่งข้อมูล (https://)</label><input id="aurl" type="url" placeholder="https://example.com/fire-tour" required></div><div class="field"><label for="anm">ชื่อที่ใช้แสดง (ไม่บังคับ)</label><input id="anm" maxlength="60"></div><button class="btn pri" type="submit">เพิ่มลิงก์</button></form>
+      <p class="mute" style="font-size:12.5px;max-width:70ch;margin-top:var(--s3)">รองรับ: หน้าเว็บที่เซิร์ฟเวอร์ส่งรายการทัวร์พร้อมวันที่และราคาแยกรายรอบ · ไฟล์ CSV/JSON · ลิงก์ Google Sheet (ต้องแชร์แบบ “ทุกคนที่มีลิงก์ดูได้”) — ไม่รองรับหน้าที่โหลดข้อมูลด้วย JavaScript หรือมีเฉพาะราคาเริ่มต้น</p></section><section class="sec" style="padding-top:var(--s6)" id="adminbox"></section>`
+     : `<div class="callout"><b>หน้านี้ใช้ได้เมื่อติดตั้งแบบ Cloudflare + Supabase เท่านั้น</b> (โหมดปัจจุบัน: ${esc(TF.data.SHELL)}). ถ้าใช้งานบนเครื่องตัวเอง ให้วางลิงก์ด้วยคำสั่ง <span class="mono">python tourfire.py add-url "https://…"</span> — ดูวิธีทั้งหมดใน docs/ADD-A-SOURCE.md</div>`}</div>`;
+    V.footer(); if (!sup) return;
+    u.$("#addf").addEventListener("submit", async e => { e.preventDefault(); setTok(u.$("#atok").value.trim()); const j = await call("POST", { url: u.$("#aurl").value.trim(), name: u.$("#anm").value.trim() || undefined }); if (j) { u.$("#aurl").value = ""; u.$("#anm").value = ""; } });
+    u.$("#atok").addEventListener("change", e => setTok(e.target.value.trim()));
+    u.$("#adminbox").addEventListener("click", async e => {
+      const b = e.target.closest("[data-act]"); if (!b || busy) return; const id = b.closest("[data-id]").dataset.id, a = b.dataset.act;
+      if (a === "delete") { if (!confirm("ลบแหล่งนี้? ข้อมูลโปรแกรมของแหล่งนี้จะหายไปจากหน้าเว็บในรอบถัดไป")) return; await call("DELETE", { id }); } else await call("PATCH", { id, action: a });
+    });
+    rows = null; msg = null; draw(); load();
+  };
+})();
+
+/* TOUR FIRE — 99 app: Application Shell (router, events, orchestration) */
+(function () {
+  const S = TF.S, u = TF.u, V = TF.views, SE = TF.search, $ = u.$;
+  let loaded = false, io = null;
+  const ROUTES = { "": "home", tours: "tours", deals: "deals", calendar: "calendar", compare: "compare", favorites: "favorites", sources: "sources", admin: "admin", alerts: "favorites", status: "sources" };
+  function route() {
+    const h = location.hash.replace(/^#/, ""); S.route = {};
+    if (h.startsWith("t.")) { S.view = "program"; S.route.key = decodeURIComponent(h.slice(2)); }
+    else if (h.startsWith("d.")) { const r = h.slice(2), i = r.indexOf("."); S.view = "departure"; S.route.date = r.slice(0, i); S.route.key = decodeURIComponent(r.slice(i + 1)); }
+    else S.view = ROUTES[h] || "home";
+  }
+  function observe() {
+    if (io) io.disconnect(); const s = $("#sentinel"); if (!s || !window.IntersectionObserver) return;
+    io = new IntersectionObserver(es => { if (es[0].isIntersecting) more(); }, { rootMargin: "600px" }); io.observe(s);
+  }
+  function more() {
+    const rows = V._rows || [], from = S.shown; if (from >= rows.length) return; S.shown += 20;
+    const b = $("#more"), s = $("#sentinel"), box = $("#list .rows"); if (!b || !box) return;
+    box.insertAdjacentHTML("beforeend", rows.slice(from, S.shown).map(([p, d]) => V.row(p, d)).join(""));
+    if (S.shown >= rows.length) { b.remove(); s && s.remove(); } else b.textContent = `แสดงเพิ่ม (เหลืออีก ${u.fmt(rows.length - S.shown)})`;
+  }
+  const reset = () => { S.shown = 20; V.update_tours(); };
+  function chrome() { V.header(); V.tray(); }
+  function render() {
+    const main = $("#main");
+    if (!S.D.programs.length && S.view !== "admin") { main.innerHTML = S.mode === "offline" ? V.error("ยังไม่มีข้อมูลให้แสดง", S.modeNote || "ติดต่อแหล่งข้อมูลไม่ได้", '<button class="btn pri" id="retry">ลองใหม่</button><a class="btn" href="#sources">ดูสถานะระบบ</a>') : V.loading(); V.footer(); return; }
+    if (!loaded && S.D.programs.length) { loaded = true; TF.cmp.load(); }
+    const v = S.view; if (v === "home") V.home(); else if (v === "tours") V.tours(); else if (v === "program") V.program(S.route.key); else if (v === "departure") V.departure(S.route.key, S.route.date);
+    else V[v](); document.body.dataset.view = v;
+  }
+  TF.app = {
+    observe,
+    rerender(light) {
+      if (light) { V.statusChip(); TF.update.btn(); return; }
+      const y = window.scrollY; route(); chrome(); render(); V.footer(); if (S._scroll) { window.scrollTo(0, 0); S._scroll = false; } else window.scrollTo(0, y);
+    },
+    init() {
+      const th = u.store.get("tf.theme", null); if (th) document.documentElement.dataset.theme = th;
+      route(); chrome(); render(); TF.data.init();
+      addEventListener("hashchange", () => { S._scroll = true; $("#menusheet") && ($("#menusheet").hidden = true); TF.app.rerender(); });
+      setInterval(() => { V.statusChip(); TF.update.btn(); }, 1000);
+    }
+  };
+  /* ---------------- events ---------------- */
+  const F = () => S.F, deb = u.debounce(() => reset(), 160);
+  document.addEventListener("input", e => { const t = e.target; if (t.id === "q") { F().q = t.value.trim(); deb(); } else if (t.id === "pmax") { F().pmax = t.value; deb(); } });
+  document.addEventListener("submit", e => {
+    e.preventDefault(); const t = e.target;
+    if (t.id === "hsearch") { const f = F(); f.q = $("#hq").value.trim(); f.from = $("#hfrom").value; f.to = $("#hto").value; f.pmax = $("#hmax").value; S.shown = 20; location.hash = "#tours"; }
+  });
+  document.addEventListener("change", e => {
+    const t = e.target, f = F();
+    if (t.id === "from") { f.from = t.value; if (f.to && f.from > f.to) f.to = f.from; reset(); } else if (t.id === "to") { f.to = t.value; if (f.from && f.to < f.from) f.from = f.to; reset(); }
+    else if (t.id === "sort") { f.sort = t.value; reset(); }
+    else if (t.closest && t.closest("#facets")) {
+      const set = (S_, k, on) => on ? S_.add(k) : S_.delete(k);
+      if (t.dataset.c != null) set(f.country, t.dataset.c, t.checked); else if (t.dataset.city != null) set(f.city, t.dataset.city, t.checked); else if (t.dataset.air != null) set(f.airline, t.dataset.air, t.checked); else if (t.dataset.s != null) set(f.source, t.dataset.s, t.checked);
+      else if (t.id === "ofire") f.fire = t.checked; else if (t.id === "odirect") f.direct = t.checked; else if (t.id === "onoshop") f.noshop = t.checked;
+      else if (t.id === "pmin") f.pmin = t.value; else if (t.id === "pmax2") { f.pmax = t.value; const m = $("#pmax"); if (m) m.value = t.value; }
+      reset();
+    } else if (t.id === "desk") { if (t.checked) TF.notify.enableDesktop().then(ok => { if (!ok) t.checked = false; }); else { const c = TF.notify.cfg(); c.desktop = false; TF.notify.save(c); } }
+  });
+  function clearFilter(k) {
+    const f = F();
+    if (k === "*") { Object.assign(f, TF.defaultF()); const q = $("#q"); if (q) q.value = ""; }
+    else if (k === "date") { f.from = f.to = ""; } else if (k.startsWith("c:")) f.country.delete(k.slice(2)); else if (k.startsWith("city:")) f.city.delete(k.slice(5)); else if (k.startsWith("air:")) f.airline.delete(k.slice(4)); else if (k.startsWith("s:")) f.source.delete(k.slice(2));
+    else if (k === "price") f.pmin = f.pmax = ""; else if (k === "disc") f.dmin = 0; else if (k === "days") f.days = ""; else if (k === "nights") f.nights = ""; else if (k === "seat") f.seat = ""; else if (k === "direct") f.direct = false; else if (k === "noshop") f.noshop = false; else if (k === "badge") f.badge = ""; else if (k === "fireoff") f.fire = true;
+    if (S.view === "tours") reset(); else TF.app.rerender();
+  }
+  function syncButtons(key) {
+    const fav = TF.fav.has(key), inC = TF.cmp.has(key);
+    for (const el of u.$$(`.row[data-k="${CSS.escape(key)}"]`)) {
+      const f = el.querySelector("[data-fav]"), c = el.querySelector("[data-cmp]");
+      if (f) { f.classList.toggle("on", fav); f.setAttribute("aria-pressed", fav); f.innerHTML = TF.ic("heart", fav ? "fill" : ""); f.setAttribute("aria-label", fav ? "เอาออกจากรายการโปรด" : "บันทึกรายการโปรด"); }
+      if (c) { c.classList.toggle("on", inC); c.setAttribute("aria-pressed", inC); c.innerHTML = TF.ic(inC ? "check" : "compare"); }
+    }
+  }
+  document.addEventListener("click", e => {
+    const t = e.target, b = t.closest("button, a"), f = F();
+    if (!b) { if (!t.closest(".pop,#statbtn")) $("#pop") && $("#pop").classList.remove("on"); return; }
+    if (b.id === "statbtn") { const o = $("#pop").classList.toggle("on"); b.setAttribute("aria-expanded", o); return; }
+    if (!b.closest(".pop") && $("#pop")) $("#pop").classList.remove("on");
+    if (b.id === "themebtn") { const cur = document.documentElement.dataset.theme, dark = cur ? cur === "dark" : matchMedia("(prefers-color-scheme:dark)").matches, n = dark ? "light" : "dark"; document.documentElement.dataset.theme = n; u.store.set("tf.theme", n); return; }
+    if (b.id === "menubtn") { const m = $("#menusheet"); m.hidden = !m.hidden; return; }
+    if (b.id === "updbtn") { TF.update.run(); return; }
+    if (b.id === "retry") { TF.data.init(); return; }
+    if (b.id === "more") { more(); return; }
+    if (b.id === "fab") { $("#fcol").classList.add("on"); $("#scrim").classList.add("on"); return; }
+    if (b.id === "sdone") { $("#fcol").classList.remove("on"); $("#scrim").classList.remove("on"); return; }
+    if (b.dataset.country && b.tagName === "A") { f.country = new Set([b.dataset.country]); f.from = f.to = ""; S.shown = 20; return; }
+    if (b.dataset.pi != null) { const [, s, en] = V._presets[+b.dataset.pi]; f.from = s; f.to = en; reset(); return; }
+    if (b.dataset.rm) { clearFilter(b.dataset.rm); return; }
+    if (b.dataset.badge != null) { f.badge = b.dataset.badge; reset(); return; }
+    if (b.dataset.dealall) { Object.assign(f, TF.defaultF()); f.badge = b.dataset.dealall; S.shown = 20; location.hash = "#tours"; return; }
+    if (b.dataset.clr) { f[b.dataset.clr].clear(); reset(); return; }
+    if (b.dataset.more) { if (b.dataset.more === "cities") S.showCities = !S.showCities; else S.showAir = !S.showAir; V.facets(); return; }
+    if (b.dataset.m != null) { f.dmin = +b.dataset.m; reset(); return; }
+    if (b.dataset.d != null) { f.days = b.dataset.d; reset(); return; }
+    if (b.dataset.n != null) { f.nights = b.dataset.n; reset(); return; }
+    if (b.dataset.seat != null) { f.seat = b.dataset.seat; reset(); return; }
+    if (b.dataset.pa != null) { const same = f.pmin === b.dataset.pa && f.pmax === b.dataset.pb; f.pmin = same ? "" : b.dataset.pa; f.pmax = same ? "" : b.dataset.pb; const m = $("#pmax"); if (m) m.value = f.pmax; reset(); return; }
+    if (b.dataset.modal) { V.modal(b.dataset.modal); return; }
+    if (b.dataset.close != null) { $("#modal").classList.remove("on"); return; }
+    /* แถวดีล */
+    const row = b.closest(".row"), key = row && row.dataset.k, p = key && S.byKey.get(key);
+    if (b.dataset.fav != null && p) { const on = TF.fav.toggle(p); u.toast(on ? "บันทึกแล้ว — จะแจ้งเมื่อราคาเปลี่ยน (ขณะเปิดหน้านี้)" : "เอาออกจากรายการโปรดแล้ว", 3500); if (S.view === "favorites") V.favorites(); else syncButtons(key); chrome(); return; }
+    if (b.dataset.cmp != null && p) { TF.cmp.toggle(key); syncButtons(key); chrome(); return; }
+    /* หน้ารายละเอียด */
+    if (b.dataset.favP) { const pp = S.byKey.get(b.dataset.favP); if (pp) { TF.fav.toggle(pp); chrome(); S.view === "departure" ? V.departure(S.route.key, S.route.date) : V.program(S.route.key); } return; }
+    if (b.dataset.cmpP) { TF.cmp.toggle(b.dataset.cmpP); chrome(); S.view === "departure" ? V.departure(S.route.key, S.route.date) : V.program(S.route.key); return; }
+    if (b.dataset.cmpmatch) { const pp = S.byKey.get(b.dataset.cmpmatch); for (const m of TF.cmp.matchesOf(pp).slice(0, TF.cmp.MAX - 1)) if (!TF.cmp.has(m.key) && S.cmp.length < TF.cmp.MAX) TF.cmp.toggle(m.key); if (!TF.cmp.has(pp.key)) TF.cmp.toggle(pp.key); location.hash = "#compare"; return; }
+    /* ปฏิทิน */
+    if (b.dataset.cal != null) { const d = +b.dataset.cal; if (d === 0) S.cal.y = null; else { S.cal.m += d; if (S.cal.m < 0) { S.cal.m = 11; S.cal.y--; } if (S.cal.m > 11) { S.cal.m = 0; S.cal.y++; } } V.calendar(); return; }
+    if (b.dataset.calm) { const [y, m] = b.dataset.calm.split("-").map(Number); S.cal.y = y; S.cal.m = m; V.calendar(); return; }
+    if (b.dataset.day) { const d = b.dataset.day; if (!f.from || (f.from && f.to && f.from !== f.to) || d < f.from) { f.from = f.to = d; } else f.to = d; V.calendar(); return; }
+    /* เปรียบเทียบ / โปรด / แจ้งเตือน */
+    if (b.dataset.uncmp) { TF.cmp.toggle(b.dataset.uncmp); chrome(); if (S.view === "compare") V.compare(); else syncButtons(b.dataset.uncmp); return; }
+    if (b.dataset.clrcmp != null) { TF.cmp.clear(); chrome(); V.compare(); return; }
+    if (b.dataset.addcmp) { TF.cmp.toggle(b.dataset.addcmp); chrome(); V.compare(); return; }
+    if (b.dataset.cmpfav != null) { for (const k of Object.keys(TF.fav.all())) if (S.byKey.has(k) && !TF.cmp.has(k) && S.cmp.length < TF.cmp.MAX) TF.cmp.toggle(k); location.hash = "#compare"; return; }
+    if (b.dataset.unfav) { const pp = S.byKey.get(b.dataset.unfav); if (pp) TF.fav.toggle(pp); else { const a = TF.fav.all(); delete a[b.dataset.unfav]; u.store.set("tf.fav", a); } chrome(); V.favorites(); return; }
+    if (b.dataset.watch) { const c = TF.notify.cfg(), i = c.watch.indexOf(b.dataset.watch); i >= 0 ? c.watch.splice(i, 1) : c.watch.push(b.dataset.watch); TF.notify.save(c); V.favorites(); return; }
+    if (b.dataset.clrlog != null) { TF.notify.clearLog(); V.favorites(); return; }
+  });
+  document.addEventListener("click", e => { if (e.target.id === "scrim") { $("#fcol") && $("#fcol").classList.remove("on"); e.target.classList.remove("on"); } });
+  $("#modal").addEventListener("click", e => { if (e.target.id === "modal") $("#modal").classList.remove("on"); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") { $("#modal").classList.remove("on"); $("#pop") && $("#pop").classList.remove("on"); $("#fcol") && $("#fcol").classList.remove("on"); $("#scrim").classList.remove("on"); } });
+  addEventListener("DOMContentLoaded", TF.app.init); if (document.readyState !== "loading") TF.app.init();
+})();
+
+</script>
+</body>
+</html>

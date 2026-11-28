@@ -62,6 +62,8 @@ def parse_detail(h, today):
         e = date(s.year + (1 if TH_MON[m2] < s.month else 0), TH_MON[m2], int(d2))
         deps.append({"start": s.isoformat(), "end": e.isoformat(), "adult": num(price), "adult_old": num(old) if old else None, "seat": SEAT[seat]})
     d["departures"] = deps
+    try: from . import common as _C; d["image"] = _C.og_image(h)
+    except Exception: d["image"] = None
     return d
 
 def fetch(details=True):
