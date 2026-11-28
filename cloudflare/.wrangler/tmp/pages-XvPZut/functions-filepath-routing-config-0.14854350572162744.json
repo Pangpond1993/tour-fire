@@ -1,0 +1,29 @@
+{
+  "routes": [
+    {
+      "routePath": "/api/deals",
+      "mountPath": "/api",
+      "method": "GET",
+      "module": [
+        "api/deals.js:onRequestGet"
+      ]
+    },
+    {
+      "routePath": "/api/refresh",
+      "mountPath": "/api",
+      "method": "POST",
+      "module": [
+        "api/refresh.js:onRequestPost"
+      ]
+    },
+    {
+      "routePath": "/api/sources",
+      "mountPath": "/api",
+      "method": "",
+      "module": [
+        "api/sources.js:onRequest"
+      ]
+    }
+  ],
+  "baseURL": "/"
+}

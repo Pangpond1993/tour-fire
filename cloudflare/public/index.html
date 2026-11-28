@@ -265,6 +265,10 @@ td.pl,th.pl{padding-left:var(--s5)}
 .hero-img{margin:0 0 var(--s4);max-width:640px}.hero-img img{display:block;width:100%;max-height:360px;object-fit:cover;background:var(--rule-soft)}.hero-img figcaption{font-size:12px;color:var(--mute);margin-top:6px}
 @media(max-width:700px){.row .thm{width:88px;height:62px;margin-left:var(--s3)}}
 
+.upd-sum{width:24px;height:30px;margin-left:-4px}.upd-sum .ic{transform:rotate(90deg);width:14px;height:14px}.upd-sum[aria-expanded=true] .ic{transform:rotate(-90deg)}
+.upd-pop{width:min(420px,94vw)}.upd-c{display:grid;gap:0;max-height:320px;overflow:auto;border-top:1px solid var(--rule)}.upd-c a{display:grid;grid-template-columns:78px 1fr;gap:8px;padding:7px 0;border-bottom:1px solid var(--rule-soft);text-decoration:none;color:var(--ink);font-size:13px}.upd-c a:hover{background:var(--hover)}.upd-c b{font-weight:600}.upd-c span{color:var(--ink-2);min-width:0}
+@media(max-width:860px){.upd-sum{margin-left:0}}
+
 </style>
 </head>
 <body>
@@ -614,6 +618,7 @@ window.TF = window.TF || {};
   const NAME = { programs_new: "โปรแกรมใหม่", departures_new: "รอบเดินทางใหม่", price_drops: "ราคาลด", price_rises: "ราคาขึ้น", fire_new: "ดีลไฟไหม้ใหม่", programs_gone: "โปรแกรมที่หายไป", departures_closed: "รอบที่ปิด/หายไป", departures_departed: "รอบที่ออกเดินทางแล้ว", now_full: "รอบที่เต็มใหม่" };
   const MAIN = ["programs_new", "departures_new", "price_drops", "price_rises", "fire_new", "programs_gone"];
   const tm = s => s ? new Date(s).toLocaleString("th-TH", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "-";
+  const full = s => s ? new Date(s).toLocaleString("th-TH", { weekday: "short", day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" }) + " น." : "-";
   const U = TF.update = {
     pending: false, base: null, timer: null, poll: null,
     last: () => (S.D.update_log || [])[0] || null,
@@ -643,10 +648,22 @@ window.TF = window.TF || {};
     },
     /* เรียกทุกครั้งที่ได้ข้อมูลใหม่ */
     onData(hadData, prevUpdated, prevLogTs) {
-      U.btn();
+      U.btn(); U.pop();
       const lg = U.last(), newChange = lg && lg.ts !== prevLogTs && hadData;
       if (U.pending && S.updated !== U.base) U.done(newChange ? "อัปเดตแล้ว: " + U.line(lg) : "อัปเดตแล้ว: ไม่มีการเปลี่ยนแปลง");
       else if (hadData && newChange && !U.pending) u.toast("ข้อมูลอัปเดต: " + U.line(lg), 8000);
+    },
+    /* สรุปใต้ปุ่มอัปเดต: การเปลี่ยนแปลงล่าสุด แยกตามประเทศ (ตัวเลขจาก pipeline.summarize().by_country — ไม่คิดเอง) */
+    pop() {
+      const el = u.$("#updpop"); if (!el) return; const lg = U.last(), esc = u.esc;
+      if (!lg) { el.innerHTML = `<h4>การอัปเดตล่าสุด</h4><div class="kv" style="font-size:13px"><span>ตรวจข้อมูลล่าสุด</span><b class="mono" style="font-weight:500">${esc(full(S.updated))}</b></div><p>ยังไม่มีบันทึกการเปลี่ยนแปลง (รอรอบถัดไป)</p>`; return; }
+      const head = `<h4>สรุปการอัปเดตล่าสุด</h4><div class="kv" style="font-size:13px"><span>ตรวจข้อมูลล่าสุด</span><b class="mono" style="font-weight:500">${esc(full(S.updated))}</b></div><div class="kv" style="font-size:13px;margin-bottom:8px"><span>ข้อมูลเปลี่ยนเมื่อ</span><b class="mono" style="font-weight:500">${esc(full(lg.ts))}</b></div>`;
+      if (lg.first) { el.innerHTML = head + `<p>ชุดข้อมูลแรก: ${fmt(lg.totals.programs)} โปรแกรม — ยังไม่มีรอบก่อนหน้าให้เทียบ สรุปรายประเทศจะแสดงตั้งแต่รอบถัดไป</p>`; return; }
+      const bc = lg.by_country, c = lg.counts;
+      if (!bc) { el.innerHTML = head + `<p>${esc(U.line(lg))}</p><p class="mute">สรุปรายประเทศจะแสดงตั้งแต่รอบถัดไป</p><button class="lnk" data-modal="update">รายละเอียดทั้งหมด ›</button>`; return; }
+      const F = [["programs_new", "โปรแกรมใหม่", "+"], ["departures_new", "รอบใหม่", "+"], ["price_drops", "ราคาลด", ""], ["fire_new", "ไฟไหม้ใหม่", "+"], ["programs_gone", "หาย", "−"]];
+      const rows = Object.entries(bc).sort((a, b) => (b[1].programs_new || 0) - (a[1].programs_new || 0) || (b[1].price_drops || 0) - (a[1].price_drops || 0) || Object.values(b[1]).reduce((x, y) => x + y, 0) - Object.values(a[1]).reduce((x, y) => x + y, 0));
+      el.innerHTML = head + `<p style="margin:2px 0 8px">${esc(U.line(lg))}</p>` + (rows.length ? `<div class="upd-c">${rows.slice(0, 12).map(([cn, v]) => `<a href="#tours" data-country="${esc(cn)}"><b>${esc(cn)}</b><span>${F.filter(([k]) => v[k]).map(([k, l, s]) => `${l} ${s}${fmt(v[k])}`).join(" · ")}</span></a>`).join("")}</div>${rows.length > 12 ? `<p class="mute" style="font-size:12px">และอีก ${rows.length - 12} ประเทศ</p>` : ""}` : `<p class="mute">รอบนี้ไม่มีการเปลี่ยนแปลง</p>`) + `<button class="lnk" data-modal="update" style="margin-top:8px">รายละเอียดทั้งหมด ›</button>`;
     },
     banner() {
       const el = u.$("#updbanner"); if (!el) return; const lg = U.last();
@@ -827,7 +844,7 @@ window.TF = window.TF || {};
     const nav = [["", "หน้าแรก", "home"], ["tours", "ค้นหาทัวร์", "tours"], ["deals", "Deal", "deals"], ["calendar", "ปฏิทิน", "calendar"], ["compare", "เปรียบเทียบ", "compare", cm], ["favorites", "รายการโปรด", "favorites", fav], ["sources", "แหล่งข้อมูล", "sources"]];
     u.$("#hdr").innerHTML = `<div class="wrap in"><a class="brand" href="#" aria-label="TOUR FIRE หน้าแรก">${TF.logoMark}TOUR FIRE</a>
       <nav class="nav" aria-label="เมนูหลัก">${nav.map(([h, l, v, n]) => `<a href="#${h}"${cur === v ? ' aria-current="page"' : ""}>${l}${n ? `<sup>${n}</sup>` : ""}</a>`).join("")}</nav><span class="sp"></span>
-      <div class="tools" style="position:relative"><button class="upd-btn" id="updbtn" aria-label="อัปเดตข้อมูล">${ic("refresh")}<span>อัปเดต</span></button>
+      <div class="tools" style="position:relative"><button class="upd-btn" id="updbtn" aria-label="อัปเดตข้อมูล">${ic("refresh")}<span>อัปเดต</span></button><button class="ib upd-sum" id="updsum" aria-expanded="false" aria-haspopup="true" aria-label="สรุปการอัปเดตล่าสุด รายประเทศ" title="สรุปการอัปเดตล่าสุด">${ic("chevron")}</button><div class="pop upd-pop" id="updpop"></div>
         <button class="live-btn" id="statbtn" aria-expanded="false" aria-haspopup="true"><span class="dot ${S.mode}" id="sdot"></span><span class="lt" id="slab"></span></button><div class="pop" id="pop"></div>
         <button class="ib" id="themebtn" aria-label="สลับธีมสว่าง/มืด" title="สลับธีม">${ic("theme")}</button><button class="ib menu-btn" id="menubtn" aria-label="เมนู">${ic("menu")}</button></div></div>
       <div class="menu-sheet" id="menusheet" hidden><div class="wrap"><nav>${nav.map(([h, l, v, n]) => `<a href="#${h}"${cur === v ? ' aria-current="page"' : ""}>${l}${n ? ` (${n})` : ""}</a>`).join("")}</nav></div></div>`;
@@ -1340,9 +1357,11 @@ window.TF = window.TF || {};
   }
   document.addEventListener("click", e => {
     const t = e.target, b = t.closest("button, a"), f = F();
-    if (!b) { if (!t.closest(".pop,#statbtn")) $("#pop") && $("#pop").classList.remove("on"); return; }
-    if (b.id === "statbtn") { const o = $("#pop").classList.toggle("on"); b.setAttribute("aria-expanded", o); return; }
-    if (!b.closest(".pop") && $("#pop")) $("#pop").classList.remove("on");
+    if (!b) { if (!t.closest(".pop,#statbtn,#updsum")) { $("#pop") && $("#pop").classList.remove("on"); $("#updpop") && $("#updpop").classList.remove("on"); } return; }
+    if (b.id === "updsum") { TF.update.pop(); const o = $("#updpop").classList.toggle("on"); b.setAttribute("aria-expanded", o); $("#pop") && $("#pop").classList.remove("on"); return; }
+    if (b.id === "statbtn") { const o = $("#pop").classList.toggle("on"); b.setAttribute("aria-expanded", o); $("#updpop") && $("#updpop").classList.remove("on"); return; }
+    if (!b.closest(".pop") && $("#pop")) { $("#pop").classList.remove("on"); $("#updpop") && $("#updpop").classList.remove("on"); }
+    if (b.closest("#updpop") && (b.dataset.country || b.dataset.modal)) $("#updpop").classList.remove("on");
     if (b.id === "themebtn") { const cur = document.documentElement.dataset.theme, dark = cur ? cur === "dark" : matchMedia("(prefers-color-scheme:dark)").matches, n = dark ? "light" : "dark"; document.documentElement.dataset.theme = n; u.store.set("tf.theme", n); return; }
     if (b.id === "menubtn") { const m = $("#menusheet"); m.hidden = !m.hidden; return; }
     if (b.id === "updbtn") { TF.update.run(); return; }
