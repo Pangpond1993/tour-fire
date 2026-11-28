@@ -1,5 +1,0 @@
-# ดีพลอยด้วย CLI (ทางเลือก):  npx wrangler pages deploy public --project-name tour-fire
-name = "tour-fire"
-pages_build_output_dir = "public"
-compatibility_date = "2024-11-01"
-# ตัวแปร SUPABASE_URL / SUPABASE_ANON_KEY ตั้งใน Dashboard (Pages → Settings → Variables) หรือ: npx wrangler pages secret put SUPABASE_ANON_KEY --project-name tour-fire
