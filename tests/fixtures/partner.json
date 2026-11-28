@@ -1,0 +1,6 @@
+{"meta": {"updated": "2026-11-28"}, "data": {"items": [
+ {"code": "P-100", "name": "ทัวร์ไต้หวัน ไทเป 5 วัน", "page": "https://partner.example/p/P-100", "dest": {"country": "ไต้หวัน", "city": "ไทเป"}, "duration": {"days": 5, "nights": 4}, "flight": {"airline": "EVA Air", "direct": true},
+  "rounds": [{"go": "2026-12-12", "back": "2026-12-16", "thb": 18900, "was": 24900, "left": 4}, {"go": "2026-12-19", "back": "2026-12-23", "thb": 19900, "was": 24900, "left": 9}]},
+ {"code": "P-101", "name": "ทัวร์ฮ่องกง 3 วัน", "page": "https://partner.example/p/P-101", "dest": {"country": "ฮ่องกง"}, "duration": {"days": 3, "nights": 2}, "flight": {},
+  "rounds": [{"go": "2026-12-05", "back": "2026-12-07", "thb": 8900, "left": 0}]}
+]}}

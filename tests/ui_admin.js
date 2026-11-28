@@ -1,0 +1,33 @@
+// ทดสอบหน้า #admin (โหมด supabase) ด้วยเบราว์เซอร์จริง; Supabase REST และ /api/sources จำลองด้วย route
+const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
+const R = []; const ok = (n, c, x = '') => { R.push(c); console.log((c ? 'PASS ' : 'FAIL ') + n + (x ? '  — ' + x : '')); };
+const PUB = path.join(__dirname, '../cloudflare/public'), v7 = fs.readFileSync('/tmp/sb_v7.json', 'utf8');
+const srv = http.createServer((q, r) => { const f = path.join(PUB, q.url.split('?')[0] === '/' ? 'index.html' : q.url.split('?')[0]); if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'Content-Type': f.endsWith('.js') ? 'text/javascript' : 'text/html; charset=utf-8' }); r.end(fs.readFileSync(f)); }).listen(8125);
+const STUB = `window.supabase={createClient:()=>({channel:()=>{const ch={on:()=>ch,subscribe:cb=>{setTimeout(()=>cb('SUBSCRIBED'),50);return ch}};return ch}})};`;
+(async () => {
+  const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: 1280, height: 900 } }), p = await ctx.newPage(); const errs = [], sent = [];
+  p.on('pageerror', e => errs.push(e.message)); p.on('dialog', d => d.accept());
+  let rows = [{ id: 'a_1', url: 'https://a.example.com/x', name: 'ตัวอย่าง A', kind: 'csv', status: 'needs_review', enabled: true, last_check_at: '2026-11-28T10:00:00+00:00', last_error: 'พบโปรแกรมเพียง 2 รายการ', report: { programs_in: 2, programs_ok: 2, departures: 4, reasons: ['พบโปรแกรมเพียง 2 รายการ (ต้องการ ≥3 จึงเปิดเองได้)'], samples: [{ title: 'ญี่ปุ่น โอซาก้า 5 วัน', country: 'ญี่ปุ่น', first: { start: '2026-12-05', adult: 15900 } }] } }, { id: 'b_2', url: 'https://b.example.com/y', name: null, kind: 'auto_html', status: 'active', enabled: true, report: { programs_in: 9, programs_ok: 9, departures: 30, last_run: { programs: 9 } } }];
+  await p.route('**/config.js', r => r.fulfill({ contentType: 'text/javascript', body: 'window.TF_CONFIG={supabaseUrl:"https://test.supabase.co",supabaseAnonKey:"anon",useProxy:true,refresh:false}' }));
+  await p.route('https://test.supabase.co/rest/v1/tf_live*', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify([{ id: 1, version: 7, updated: '2026-11-28T10:00:00+00:00', running: false }]) }));
+  await p.route('https://test.supabase.co/rest/v1/tf_sources*', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify(rows) }));
+  await p.route('**/api/deals*', r => r.fulfill({ contentType: 'application/json', body: v7 }));
+  await p.route('https://cdn.jsdelivr.net/**', r => r.fulfill({ contentType: 'text/javascript', body: STUB }));
+  await p.route('**/api/sources', r => { const q = r.request(); sent.push({ m: q.method(), auth: q.headers().authorization, b: JSON.parse(q.postData() || '{}') }); if (sent.at(-1).auth === 'Bearer bad') return r.fulfill({ status: 401, contentType: 'application/json', body: '{"error":"โทเค็นผู้ดูแลไม่ถูกต้อง"}' }); r.fulfill({ status: 201, contentType: 'application/json', body: '{"ok":true,"started":true}' }); });
+  await p.goto('http://localhost:8125/#admin'); await p.waitForSelector('#addf'); await p.waitForSelector('.srcblock');
+  ok('แสดงรายการ 2 แหล่ง', (await p.locator('.srcblock').count()) === 2);
+  const t = await p.textContent('#adminbox'); ok('แสดงสถานะรออนุมัติ + เหตุผล + ตัวอย่างให้เทียบ', t.includes('รออนุมัติ') && t.includes('ต้องการ ≥3') && t.includes('ญี่ปุ่น โอซาก้า') && t.includes('15,900'));
+  ok('ปุ่มอนุมัติมีเฉพาะแหล่งที่รออนุมัติ', (await p.locator('[data-id="a_1"] [data-act=approve]').count()) === 1 && (await p.locator('[data-id="b_2"] [data-act=approve]').count()) === 0);
+  await p.fill('#atok', 'bad'); await p.fill('#aurl', 'https://new.example.com/f'); await p.click('#addf button[type=submit]'); await p.waitForTimeout(400);
+  ok('โทเค็นผิด → แสดงข้อความผิดพลาด', (await p.textContent('#adminbox')).includes('โทเค็นผู้ดูแลไม่ถูกต้อง') && sent[0].auth === 'Bearer bad');
+  await p.fill('#atok', 'good-token'); await p.click('#addf button[type=submit]'); await p.waitForTimeout(400);
+  ok('เพิ่มลิงก์ → POST พร้อม Bearer และแจ้งว่าเริ่มรอบดึงแล้ว', sent.at(-1).m === 'POST' && sent.at(-1).b.url === 'https://new.example.com/f' && (await p.textContent('#adminbox')).includes('เริ่มรอบดึงข้อมูลแล้ว'));
+  await p.click('[data-id="a_1"] [data-act=approve]'); await p.waitForTimeout(300); ok('อนุมัติ → PATCH action=approve', sent.at(-1).m === 'PATCH' && sent.at(-1).b.action === 'approve' && sent.at(-1).b.id === 'a_1');
+  await p.click('[data-id="b_2"] [data-act=delete]'); await p.waitForTimeout(300); ok('ลบ → DELETE', sent.at(-1).m === 'DELETE' && sent.at(-1).b.id === 'b_2');
+  ok('โทเค็นเก็บใน sessionStorage ไม่ใช่ localStorage', await p.evaluate(() => sessionStorage.getItem('tf_admin') === 'good-token' && !localStorage.getItem('tf_admin')));
+  await p.setViewportSize({ width: 390, height: 800 }); ok('มือถือ: ไม่มี horizontal scroll', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+  ok('ไม่มี JS error', errs.length === 0, errs.join('|'));
+  const p2 = await (await b.newContext()).newPage(); await p2.route('**/config.js', r => r.fulfill({ body: 'window.TF_CONFIG={}', contentType: 'text/javascript' })); await p2.goto('http://localhost:8125/#admin'); await p2.waitForTimeout(800);
+  ok('ยังไม่ตั้งค่า → ไม่มีฟอร์ม แสดงวิธีใช้ add-url', (await p2.locator('#addf').count()) === 0 && (await p2.textContent('#main')).includes('add-url'));
+  await b.close(); srv.close(); console.log('TOTAL', R.length, 'FAIL', R.filter(x => !x).length); process.exit(R.every(Boolean) ? 0 : 1);
+})();

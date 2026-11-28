@@ -1,0 +1,10 @@
+# Render.com Blueprint — ต้องใช้แผนที่มี persistent disk (ไม่ใช่ free)
+services:
+  - type: web
+    name: tour-fire
+    runtime: docker
+    healthCheckPath: /api/health
+    envVars:
+      - {key: REFRESH_INTERVAL, value: "600"}
+      - {key: TF_DATA_DIR, value: /data}
+    disk: {name: data, mountPath: /data, sizeGB: 1}

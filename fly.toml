@@ -1,0 +1,21 @@
+# Fly.io:  fly launch --no-deploy  &&  fly volumes create tf_data --size 1  &&  fly deploy
+app = "tour-fire"
+[build]
+  dockerfile = "Dockerfile"
+[env]
+  PORT = "8000"
+  TF_DATA_DIR = "/data"
+  REFRESH_INTERVAL = "600"
+[mounts]
+  source = "tf_data"
+  destination = "/data"
+[http_service]
+  internal_port = 8000
+  force_https = true
+  auto_stop_machines = false      # ต้องเปิดตลอดเพื่อดึงข้อมูลเรียลไทม์
+  min_machines_running = 1
+  [[http_service.checks]]
+    path = "/api/health"
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "240s"

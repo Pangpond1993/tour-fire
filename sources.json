@@ -1,0 +1,15 @@
+{
+  "_readme": "ตั้งค่าแหล่งข้อมูลที่นี่ — เพิ่มแหล่งใหม่โดยไม่ต้องแก้โค้ดหลักหรือหน้าเว็บ ดู docs/ADD-A-SOURCE.md",
+  "enabled": ["tourkrub", "tourwow", "etravelway", "travelzeed", "nexttrip", "mushroom"],
+  "feeds": [],
+  "budget_seconds": 1200,
+  "country_aliases": {},
+  "excluded": [
+    {"name": "Tourfiremai", "reason": "ติดระบบตรวจบอทของ Cloudflare — ไม่พยายามหลบ ต้องขอข้อมูลจากเว็บโดยตรง"},
+    {"name": "Unithai Travel", "reason": "หน้ารายการมีเฉพาะราคาเริ่มต้นและช่วงเดือน ไม่มีวันออกเดินทางที่แน่นอน และหาที่มาของข้อมูลรอบไม่พบ"},
+    {"name": "Quality Express · Nidnoi Travel", "reason": "โหลดข้อมูลด้วย JavaScript และต้องดึงหลายพันหน้า ยังไม่ได้ทำ"},
+    {"name": "Navigator Travel", "reason": "มีวันเดินทางแต่มีเฉพาะราคาเริ่มต้น ไม่มีราคาแยกรายรอบ ยังไม่ได้ทำ"},
+    {"name": "Zego Travel", "reason": "ต้องล็อกอิน (ขายส่งให้เอเจนซี่) — ต้องสมัครและขอ API"},
+    {"name": "Facebook · Instagram · TikTok · LINE", "reason": "ไม่ดึง: ข้อกำหนดของแพลตฟอร์มไม่อนุญาต วิธีที่ถูกคือให้เจ้าของเพจส่งข้อมูลมาเอง (ใช้ feed แบบ CSV/JSON ได้)"}
+  ]
+}

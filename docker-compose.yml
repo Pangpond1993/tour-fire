@@ -1,0 +1,11 @@
+services:
+  tourfire:
+    build: .
+    restart: unless-stopped
+    ports: ["8000:8000"]
+    environment:
+      REFRESH_INTERVAL: "600"     # วินาทีระหว่างรอบดึงข้อมูล (แนะนำ ≥ 600 เพื่อไม่รบกวนเว็บต้นทาง)
+    volumes:
+      - tourfire-data:/data       # ฐานข้อมูล tours.db + แคชการดึงข้อมูล (คงอยู่หลังรีสตาร์ท)
+volumes:
+  tourfire-data:
